@@ -1,0 +1,262 @@
+# EffectorHunt motif registry
+# ---------------------------------------------------------------------------
+# Everything here is user-editable. Nothing about RxLR or CRN is hard-coded in
+# the code - these are just the motifs that ship by default.
+#
+# anchor:
+#   n_term        window is [start, end] counted from residue 1
+#   cleavage      window is [cs+start, cs+end], cs = SignalP cleavage site.
+#                 Falls back to n_term when no cleavage site is available.
+#   after:<name>  window starts at the end of that motif and runs `within` aa
+#   c_term        window is the last `end` residues
+#   anywhere      no positional constraint
+#
+# class:          optional; ties the motif to an effector class
+# end: 0          with n_term/cleavage means "to the end of the sequence"
+
+motifs:
+
+  # --- RxLR ---------------------------------------------------------------
+  - name: RxLR
+    pattern: "R.LR"
+    anchor: cleavage
+    start: 0
+    end: 40
+    class: RXLR
+    require_anchor: true
+    description: >
+      Whisson et al. 2007 host-translocation motif, anchored to the signal
+      peptide cleavage site. require_anchor: true means a sequence with NO
+      cleavage site does not match at all. Without it, the window falls back to
+      residues 0-40 and fires on non-secreted ORFs at close to the background
+      rate - an RxLR effector is defined relative to its signal peptide, so a
+      match on a sequence with no signal peptide is not evidence of anything.
+
+  - name: EER
+    pattern: "[ED][ED][KR]"
+    anchor: after:RxLR
+    within: 60
+    class: RXLR
+    description: Acidic dEER motif, searched downstream of the canonical RxLR.
+
+  - name: EER_like
+    pattern: "[ED][ED][KR]"
+    anchor: after:RxLR_like
+    within: 60
+    class: RXLR_LIKE
+    description: >
+      Same acidic motif, anchored to the degenerate RxLR_like match instead.
+      A separate motif is needed because anchoring is per-motif: EER is
+      positioned relative to RxLR, and cannot also be positioned relative to
+      RxLR_like.
+
+  - name: RxLR_like
+    pattern: "[RQGHKN].LR"
+    anchor: cleavage
+    start: 0
+    end: 40
+    class: RXLR_LIKE
+    require_anchor: true
+    description: >
+      Degenerate host-translocation motif. [RQGH]XLR is the relaxed definition
+      used by Wood et al. 2020; K and N are added because characterised Bremia
+      effectors carry KIK / KvLN-type variants. NOTE this pattern also matches
+      canonical R.LR, so the RXLR_LIKE class is a SUPERSET of RXLR - subtract
+      the motif_RxLR column if you want the strictly non-canonical subset.
+
+      Rationale for having this at all: an in-house RxLR profile HMM was built
+      and failed (9% held-out recall, see models/README.md). The RxLR signal is
+      positional and degenerate, not a conserved fold, so a broader regex is
+      the correct instrument - not a broader profile.
+
+  - name: RxLR_wide
+    pattern: "R.LR"
+    anchor: cleavage
+    start: 0
+    end: 100
+    require_anchor: true
+    description: >
+      Same pattern as RxLR but a 100-residue window instead of 40. Deliberately
+      NOT tied to a class - it is a diagnostic column. If a candidate matches
+      RxLR_wide but not RxLR, the motif sits further from the cleavage site than
+      the canonical definition allows, and you can decide whether to widen the
+      window for your species.
+
+  # --- CRN ----------------------------------------------------------------
+  - name: LFLAK
+    pattern: "L.L[FYW]LA[KRW]|L[FYW]LA[KRW]"
+    anchor: n_term
+    start: 0
+    end: 100
+    class: CRN
+    description: >
+      N-terminal LxLFLAK domain: L-x-L-[FYW]-L-A-[KR]. Note the SEVEN residue
+      form - L, any, L, F, L, A, K - not the six-residue "LxFLAK" that some
+      summaries give.
+
+      Degeneracy at BOTH variable positions, each added on direct evidence
+      rather than guesswork:
+
+        position 4 -> [FYW]   Pfam PF20147's own consensus (hmmemit -c) reads
+                              LKLWLAK. A pattern rejecting the consensus of a
+                              curated CRN model is too narrow.
+        position 7 -> [KRW]   The two full-length CRNs in this assembly
+                              (CM047588.1_11225, CM047588.1_87144; 421/420 aa,
+                              99% model coverage, E=1e-57) read LELFLAW and
+                              LQLFLAW. Both carry HVLV..P downstream in correct
+                              order, so they are unambiguous CRNs.
+
+      In-house model consensuses read LQLFLAK. So position 4 varies in the
+      reference models and position 7 varies in this genome; locking either
+      one loses real effectors. LFLAK_strict keeps the literal spelling as a
+      diagnostic column - it matched 0 of 17 here.
+
+  - name: LFLAK_strict
+    pattern: "L.LFLAK|LFLAK"
+    anchor: n_term
+    start: 0
+    end: 100
+    description: >
+      The literal motif, deliberately tied to no class. Diagnostic only: a
+      candidate matching LFLAK but not LFLAK_strict has a variant N-terminus.
+
+  # CRN domain architecture, N to C:
+  #   [SP] - LFLAK domain (LxLFLAK) - [DI spacer, optional] - DWL domain
+  #        - HVLVxxP (marks end of DWL) - C-terminal effector domain
+  # The ordered motifs below encode that architecture. The unordered variants
+  # are kept because LFLAK matched none of 17 high-confidence CRN HMM hits in
+  # this dataset - anchoring everything to LFLAK would therefore discard all
+  # motif evidence for real CRNs. Ordered = stronger claim, unordered = safety
+  # net; both are reported so you can tell them apart.
+
+  - name: HVLVxxP
+    pattern: "HVLV..P"
+    anchor: anywhere
+    class: CRN
+    description: >
+      H-V-L-V-x-x-P, the conserved hydrophobic signature marking the end of the
+      DWL domain. Unordered: matches anywhere in the sequence.
+
+  - name: HVLVxxP_ordered
+    pattern: "HVLV..P"
+    anchor: after:LFLAK
+    within: 400
+    description: >
+      The same motif, but required to lie DOWNSTREAM of the LFLAK domain, as
+      the real architecture demands. Diagnostic column: a candidate matching
+      HVLVxxP_ordered has correct CRN domain order, which is a considerably
+      stronger claim than an isolated HVLV..P somewhere in the sequence.
+
+  # REMOVED: a "DWL" tripeptide motif.
+  #
+  # The DWL domain is a NAMED DOMAIN, not a literal D-W-L tripeptide at a fixed
+  # position. Searching for the string was a misreading of the domain name: it
+  # matched 0 of 17 high-confidence CRNs while adding two meaningless columns.
+  # The domain's boundary IS detectable - that is what HVLVxxP marks - and the
+  # domain itself is covered by the CRN profile HMMs, which is the right
+  # instrument for a domain. Do not reintroduce a 3-residue proxy for it.
+
+  # --- generic annotations (no class) --------------------------------------
+  - name: NLS_monopartite
+    pattern: "K[KR].[KR]"
+    anchor: anywhere
+    description: Crude monopartite nuclear localisation signal.
+
+  - name: KDEL
+    pattern: "[KH]DEL$"
+    anchor: c_term
+    end: 8
+    description: ER-retention signal. Its presence argues against secretion.
+
+
+# ---------------------------------------------------------------------------
+# Class rules: how motif matches combine into a class call.
+#   require_all - every one of these must match
+#   require_any - at least one of these must match
+#   forbid      - none of these may match
+# ---------------------------------------------------------------------------
+classes:
+
+  # Canonical: R.LR anchored to the cleavage site, plus a downstream acidic
+  # motif. High precision, and what most of the literature means by "RxLR".
+  RXLR:
+    require_all: [RxLR]
+    require_any: [EER]
+    forbid: [KDEL]
+    require_sp: true      # belt and braces alongside RxLR's require_anchor
+
+  # Relaxed: accepts [RQGHKN]XLR. A SUPERSET of RXLR - every RXLR is also an
+  # RXLR_LIKE. Select it with --classes RXLR_LIKE, or both to see the split:
+  #     --classes EFFECTORS RXLR RXLR_LIKE CRN WY
+  # The class_evidence and motif_* columns let you separate the two afterwards.
+  RXLR_LIKE:
+    require_all: [RxLR_like]
+    require_any: [EER_like]
+    forbid: [KDEL]
+    require_sp: true
+
+  # RxLR motif + signal peptide, WITHOUT requiring a downstream acidic motif.
+  #
+  # Most published RxLR counts are made this way - motif within the secretome,
+  # EER optional - so this is the class to compare against the literature.
+  # RXLR (which requires EER) is the conservative call; the difference between
+  # the two numbers is the population whose EER is absent or displaced.
+  #
+  # On P. sorghi P6 the published figure is 419 putative RxLR effectors while
+  # the EER-requiring class found 108. This class exists to test whether the
+  # EER requirement explains that gap.
+  RXLR_NOEER:
+    require_all: [RxLR]
+    forbid: [KDEL]
+    require_sp: true
+
+  # Same as RXLR_NOEER but with the 100-residue window (RxLR_wide) instead of
+  # the canonical 40. Exists to MEASURE whether widening is worth it, not as a
+  # recommended default.
+  #
+  # Evidence for: 3 of 19 missed curated H. arabidopsidis effectors
+  # (HaRxL44, HaRxL45, HaRxL89) carry R.LR between residues 40 and 100 past the
+  # cleavage site. Enabling this takes recall on that set from 110/129 (85%) to
+  # 113/129 (88%).
+  #
+  # Evidence against: unmeasured. A 2.5x wider window on ~2M ORFs may add many
+  # chance matches. Compare the RXLR_W100 count against RXLR_NOEER on a real
+  # genome before adopting it; if the excess is large, the three recovered
+  # effectors are not worth it.
+  RXLR_W100:
+    require_all: [RxLR_wide]
+    forbid: [KDEL]
+    require_sp: true
+
+  # CRN motifs CORROBORATE the HMM; they never assign the class alone.
+  #
+  # Measured on 1.88M ORFs: with require_hmm absent, `require_any:
+  # [LFLAK, HVLVxxP]` produced 694 CRNs, 679 of them with no HMM support -
+  # chance matches of a short degenerate pattern across a huge ORF set. With
+  # require_hmm: true the count returns to the 30 the HMMs actually support,
+  # and the motifs do what they should: raise confidence on hits that have
+  # independent evidence.
+  #
+  # Of 17 high-confidence CRN HMM hits, ZERO matched the strict LFLAK spelling
+  # and 10 matched HVLVxxP - hence require_any across both signatures rather
+  # than require_all on LFLAK.
+  CRN:
+    require_any: [LFLAK, HVLVxxP]
+    require_hmm: true
+  # Measured on this dataset: of 17 high-confidence CRNs, 4 matched LFLAK
+  # (all with the W/Y variant, none with the literal LFLAK spelling), 10
+  # matched HVLVxxP, and 3 had both in correct N->C order. DWL as a tripeptide
+  # matched none and was removed.
+
+
+# ---------------------------------------------------------------------------
+# Adding your own. Either edit this file, or do it on the command line:
+#
+#   effectorhunt classify -o results/ --classes MYCLASS \
+#     --motif 'LxAR=L.AR@cleavage:0-40#MYCLASS' \
+#     --motif 'DEER2=[DE][DE][KR]@after:LxAR:0-60#MYCLASS' \
+#     --motif-class 'MYCLASS=LxAR+DEER2'
+#
+# '+' means all required, '|' means any one required:
+#   --motif-class 'MYCLASS=LxAR+DEER2|HVLVxxP'
+# ---------------------------------------------------------------------------

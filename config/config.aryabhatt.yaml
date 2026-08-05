@@ -1,0 +1,58 @@
+# EffectorHunt config for aryabhatt1 (sutripa)
+# Usage:  python3 -m effectorhunt <command> -c config/config.aryabhatt.yaml ...
+#
+# Absolute paths matter here: hmmsearch lives in ~/bin, which is on your
+# interactive PATH but is NOT guaranteed under nohup, cron or a scheduler.
+# Pinning it here means a batch job behaves the same as an interactive one.
+
+tools:
+  getorf:    /usr/bin/getorf
+  transeq:   /usr/bin/transeq
+  hmmsearch: /home/sutripa/bin/hmmsearch
+  hmmbuild:  /home/sutripa/bin/hmmbuild     # only needed with --iterate > 1
+  # Leave signalp BLANK on purpose. SignalP 5.0 locates its own data files
+  # relative to how it was invoked, and handing it an absolute path makes it
+  # look for /usr/local/bin/usr/local/bin/signalp and die. EffectorHunt now
+  # invokes it by bare name; do not "fix" this by filling in the path.
+  signalp:
+  tmhmm:     /usr/local/bin/tmhmm
+  # NOT /usr/local/bin/EffectorP.py - that copy is orphaned. EffectorP looks for
+  # <its own directory>/weka-3-8-4/weka.jar, so it must be the script inside the
+  # real install. Confirm with:  find $HOME -name weka.jar 2>/dev/null
+  effectorp: /home/sutripa/tools/EffectorP-3.0/EffectorP.py
+
+  # unused on this machine
+  signalp6:
+  phobius:
+  deeptmhmm:
+
+params:
+  # ORF calling - your call: 90 nt floor, no ceiling
+  minsize: 90
+  maxsize:
+  find: 1
+  table: 0
+
+  sp_tool: signalp5
+  tm_tool: tmhmm2
+  organism: euk
+  max_tm_helices: 0
+  tm_ignore_first_n: 60
+
+  run_effectorp: true
+  effectorp_classes: [cytoplasmic, apoplastic]
+
+  hmm_evalue: 1.0e-5
+  hmm_dom_evalue: 1.0e-3
+  use_ga_when_available: true
+  hmm_iterations: 1          # raise on the command line with --iterate
+  hmm_incl_evalue: 1.0e-10
+  hmm_max_growth: 2.0
+
+  run_motif_regex: true
+  motif_assign: true
+
+  strict: false
+  threads: 16
+  chunk_size: 20000
+  keep_intermediate: true

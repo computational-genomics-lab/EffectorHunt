@@ -1,0 +1,67 @@
+# Changelog
+
+Check the running version with `python3 -m effectorhunt --version`. If it does
+not match the top entry here, the sync did not land.
+
+---
+
+## 0.6.0 — chunk-level resume, RXLR_LIKE, log append
+
+| file | change |
+|---|---|
+| `effectorhunt/predictors.py` | **chunk-level resume.** An interrupted run now skips chunks already completed by SignalP / TMHMM / EffectorP. Completeness is verified by parsing the output and requiring one result per input sequence, so a truncated file is redone rather than trusted. Previously a Ctrl-C at chunk 94/95 meant repeating all 95. |
+| `effectorhunt/pipeline.py` | `--force` deletes the relevant intermediate directory first, so it still means "redo" rather than "resume". |
+| `effectorhunt/utils.py` | log files are opened in **append** mode and stamped with the command line. A `classify` run was truncating the log of a `predict` job running against the same directory. |
+| `config/motifs.yaml` | new `RXLR_LIKE` class: `[RQGHKN].LR` + `EER_like`, both with `require_anchor` / `require_sp`. A superset of `RXLR`. |
+| `models/README.md` | why an in-house RxLR HMM was tried and abandoned (9% held-out recall — the RxLR signal is positional, not a conserved fold). |
+| `models/WY_domain.provenance.md` | **new** — full derivation and validation of the WY model. |
+| `scripts/` | `wy_from_supplement.py`, `wy_from_motif_table.py`, `shuffle_fasta.py`, `summarise_results.py`. |
+| `sync.sh` | **new** — rsync from the Windows working copy, protecting `models/*.hmm`. |
+
+## 0.5.0 — motif anchoring guards
+
+Fixes the false positives seen on real data: 7 RxLR calls on ORFs with no
+signal peptide.
+
+| file | change |
+|---|---|
+| `effectorhunt/motifs.py` | `MotifSpec.require_anchor` — a `cleavage`-anchored motif with no cleavage site now does not match at all, instead of falling back to a fixed N-terminal window. `ClassRule.require_sp` — a class can require a signal peptide. `classify()` takes `has_sp`. |
+| `config/motifs.yaml` | `RxLR` gets `require_anchor: true`; `RXLR` class gets `require_sp: true`. `RxLR_wide` keeps the old fallback as a diagnostic column. |
+| `effectorhunt/pipeline.py` | passes `has_sp` into `classify()`; `--sp-tool none` yields `None` (unknown), which does not block `require_sp` classes. |
+| `config/models.yaml` | new `WY` class (oomycete fold). `WYL` (PF18488) commented out — it is a bacterial CRISPR-associated domain, unrelated. CRN model descriptions corrected. |
+| `models/README.md` | WY model routes; concrete E-value calibration procedure using `esl-shuffle`. |
+| `tests/test_motifs.py` | +4 tests for `require_anchor` / `require_sp`. |
+
+## 0.4.0 — user-defined motifs, iterative HMM search
+
+| file | change |
+|---|---|
+| `effectorhunt/motifs.py` | rewritten as a generic engine: regex + anchor + window, class rules (`require_all` / `require_any` / `forbid`). Nothing about RxLR or CRN hard-coded. |
+| `config/motifs.yaml` | **new** — the default motif registry. |
+| `effectorhunt/hmm.py` | `--iterate N` (`hmmsearch -A` → `hmmbuild` → repeat) with a separate inclusion threshold, a growth cap, and `recruited_at_iter` on every hit. Missing model files became a warning rather than a fatal error. |
+| `effectorhunt/report.py` | motif columns generated from the registry; `class_evidence` column (`hmm` / `motif` / `both`). |
+| `effectorhunt/cli.py` | `--motif`, `--motif-class`, `--motifs`, `--list-motifs`, `--no-motif-assign`, `--iterate`, `--incl-evalue`, `--max-growth`. |
+| `effectorhunt/utils.py` | `PATH_SENSITIVE_TOOLS` — SignalP is invoked by bare name, because it breaks when given an absolute path. Failures now report **stdout as well as stderr** (EffectorP writes errors to stdout). |
+| `effectorhunt/predictors.py` | EffectorP checks for `weka*/weka.jar` beside the script and explains the fix; DeepTMHMM invocation no longer guesses a CLI flag. |
+| `effectorhunt/config.py` | `hmmbuild` tool path; motif and iteration parameters. |
+
+## 0.3.0 — three resumable stages
+
+| file | change |
+|---|---|
+| `effectorhunt/stages.py` | **new** — JSON manifests per stage, per-stage parameter tracking, staleness detection. Changing `--evalue` does not invalidate the secretome; changing `--sp-tool` does. |
+| `effectorhunt/pipeline.py` | split into `stage_secretome` / `stage_effectors` / `stage_classify`; per-sequence calls persisted as `calls_*.tsv` so stage 3 rebuilds reports without re-running SignalP. |
+| `effectorhunt/cli.py` | subcommands `secretome`, `effectors`, `classify`, `predict`, `status`. `-o` is always a root; each genome gets `<root>/<sample>/`. |
+| `effectorhunt/__main__.py` | **new** — `python3 -m effectorhunt` works without installing. |
+
+## 0.2.0 — model training
+
+| file | change |
+|---|---|
+| `effectorhunt/buildmodel.py` | **new** — `build-model`: CD-HIT → MSA → hmmbuild → hmmsearch → recruit → repeat. Requires a real `--db`; unions seeds with hits instead of replacing them; parses `--tblout` with an E-value cutoff. |
+| `MIGRATION.md` | **new** — the two bugs in the original Snakemake (TM filter inverted; hmmsearch hits scraped from the human-readable report), plus command equivalents. |
+
+## 0.1.0 — initial package
+
+`utils`, `config`, `orf`, `predictors`, `hmm`, `motifs`, `pipeline`, `report`,
+`cli`, `config/models.yaml`, `PREREQUISITES.md`, `README.md`, tests.

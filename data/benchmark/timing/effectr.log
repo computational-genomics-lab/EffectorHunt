@@ -1,0 +1,2355 @@
+input      : /home/sutripa/bench/benchmark_all.faa 
+mafft      : /usr/bin/mafft 
+hmmer dir  : /home/sutripa/bin 
+sequences  : 3419 
+class check: SeqFastadna 
+
+=== motif: RxLR ===
+  regex hits : 56 (0.36 s)
+No alignment file is provided. Starting alignment with MAFFT.
+---
+Starting MAFFT alignment.
+---
+Executing MAFFT
+Please be patient
+MAFFT alignment finished!
+Starting HMM
+---
+Creating HMM profile
+
+Working...    done.
+Pressed and indexed 1 HMMs (1 names).
+Models pressed into binary file:   hmmbuild.hmm.h3m
+SSI index for binary model file:   hmmbuild.hmm.h3i
+Profiles (MSV part) pressed into:  hmmbuild.hmm.h3f
+Profiles (remainder) pressed into: hmmbuild.hmm.h3p
+HMM profile created.
+
+Starting HMM searches
+# hmmsearch :: search profile(s) against a sequence database
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# query HMM file:                  hmmbuild.hmm
+# target sequence database:        /home/sutripa/bench/benchmark_all.faa
+# per-seq hits tabular output:     hmmsearch.txt
+# sequence reporting threshold:    score >= 0
+# random number seed set to:       12345
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Query:       MAFFT  [M=245]
+Scores for complete sequences (score includes all domains):
+   --- full sequence ---   --- best 1 domain ---    -#dom-
+    E-value  score  bias    E-value  score  bias    exp  N  Sequence                            Description
+    ------- ------ -----    ------- ------ -----   ---- --  --------                            -----------
+    1.1e-47  160.8   0.6    1.3e-47  160.5   0.6    1.0  1  HaRxL76                              
+    2.6e-47  159.6   7.6    2.9e-47  159.4   7.6    1.0  1  HaRxL4                               
+    2.2e-46  156.5   7.0    2.6e-46  156.3   7.0    1.0  1  HaRxL73                              
+    2.2e-46  156.5   7.0    2.6e-46  156.3   7.0    1.0  1  scaffold_41_ORF1019239_fr2           H. arabidopsidis WY=N
+      3e-42  143.0   3.6    3.6e-42  142.7   3.6    1.0  1  HaRxL9                               
+      3e-42  143.0   3.6    3.6e-42  142.7   3.6    1.0  1  HaRxL12                              
+    4.6e-41  139.1   0.0    5.4e-41  138.9   0.0    1.0  1  HaRxL59                              
+    1.2e-39  134.4  20.1    1.5e-39  134.1  20.1    1.1  1  HaRxL49                              
+      3e-38  129.9   0.3    3.4e-38  129.7   0.3    1.0  1  scaffold1462_size4143_ORF890927_fr4  Pe. tabacina WY=N
+    9.4e-38  128.3   0.0    1.1e-37  128.1   0.0    1.0  1  HaRxL11                              
+    1.9e-37  127.3   4.5    2.1e-37  127.1   4.5    1.0  1  HaRxL70                              
+    4.1e-37  126.2   0.0    4.6e-37  126.0   0.0    1.0  1  ATR1                                 
+    9.6e-37  125.0   0.6    1.1e-36  124.7   0.6    1.0  1  HaRxL61                              
+    2.5e-36  123.6  49.4    1.7e-32  111.0  49.4    2.6  1  scaffold_33_ORF1094488_fr5           H. arabidopsidis WY=N
+    6.7e-36  122.2   6.4    7.9e-36  122.0   6.4    1.0  1  HaRxL20                              
+    2.9e-35  120.1   4.2    3.2e-35  119.9   4.2    1.0  1  scaffold_25_ORF226760_fr4            Ph. cinnamomi WY=N
+      2e-34  117.4   1.3    2.2e-34  117.2   1.3    1.0  1  scaffold_30_ORF257006_fr3            Ph. cinnamomi WY=N
+    1.4e-33  114.6  27.7      4e-33  113.1  27.7    1.8  1  HaRxL51                              
+      2e-33  114.1   0.0    2.2e-33  113.9   0.0    1.0  1  HaRxL81                              
+    2.4e-33  113.8   0.1    2.6e-33  113.7   0.1    1.0  1  HaRxL21                              
+    2.4e-33  113.8   0.1    2.9e-33  113.6   0.1    1.1  1  HaRxL55                              
+    2.6e-33  113.7   0.2    2.9e-33  113.6   0.2    1.0  1  HaRxL106                             
+    3.2e-33  113.4   0.0    1.2e-32  111.6   0.0    1.8  1  Plvit013_ORF419765_fr1               Pl. viticola INRA-PV221 WY=N
+    9.5e-33  111.9   2.5    1.1e-32  111.7   2.5    1.0  1  HaRxL53                              
+    9.5e-33  111.9   2.5    1.1e-32  111.7   2.5    1.0  1  scaffold_15_ORF1314961_fr3           H. arabidopsidis WY=N
+    1.9e-32  110.8   4.2    2.2e-32  110.7   4.2    1.0  1  HaRxL56                              
+    5.6e-32  109.3   4.9      7e-32  109.0   4.9    1.1  1  scaffold_55_ORF902342_fr2            H. arabidopsidis WY=N
+    8.5e-32  108.7   0.0    9.5e-32  108.6   0.0    1.0  1  HaRxL64                              
+    4.1e-29   99.9   0.0    4.7e-29   99.8   0.0    1.0  1  HaRxL132                             
+      1e-28   98.7   4.3    1.2e-28   98.4   4.3    1.0  1  HaRxL79                              
+    5.8e-28   96.2   9.8    6.6e-28   96.0   9.8    1.0  1  HaRxL17                              
+    2.2e-27   94.3   1.7    2.9e-27   93.9   1.7    1.2  1  HaRxL8                               
+    5.1e-27   93.1   0.2    5.7e-27   92.9   0.2    1.0  1  HaRxL14                              
+    4.5e-26   90.0   4.6    7.1e-26   89.4   4.6    1.3  1  HaRxL3                               
+    5.9e-26   89.6   0.3    6.5e-26   89.5   0.3    1.0  1  scaffold890_size14943_ORF819520_fr6  Pe. tabacina WY=N
+    3.5e-20   70.7   0.0    4.3e-20   70.4   0.0    1.1  1  Peff_R13_v2-185_ORF275770_fr6        Pe. effusa WY=N
+    2.1e-18   64.9   0.1    3.5e-18   64.2   0.1    1.3  1  HaRxL58                              
+    2.6e-18   64.6   0.1    3.2e-18   64.3   0.1    1.1  1  HaRxL52                              
+      9e-17   59.5   9.4    1.1e-16   59.3   9.4    1.0  1  HaRxL30                              
+    5.2e-16   57.0   0.0    8.1e-16   56.4   0.0    1.3  1  HaRxL131                             
+    1.8e-15   55.3   0.1    2.7e-15   54.7   0.1    1.2  1  HaRxL77                              
+    2.9e-15   54.6   1.5      4e-15   54.2   1.5    1.2  1  scaffold_43_ORF322644_fr2            Ph. cinnamomi WY=N
+    5.4e-15   53.7   0.1    8.6e-15   53.1   0.1    1.3  1  HaRxL65                              
+    1.5e-14   52.3   0.2    1.6e-14   52.2   0.2    1.0  1  HaRxL80                              
+    5.7e-14   50.4   0.1    8.5e-14   49.8   0.1    1.3  1  scaffold_10_ORF409119_fr1            Ph. capsici WY=N
+      1e-13   49.5   0.0    1.4e-13   49.1   0.0    1.1  1  HaRxL69                              
+    1.2e-13   49.4   0.0    1.2e-13   49.4   0.0    1.0  1  HaRxL133                             
+    3.4e-13   47.8   0.2    5.3e-13   47.2   0.2    1.2  1  HaRxL18                              
+    1.9e-12   45.3   0.2      2e-12   45.3   0.2    1.1  1  HaRxL130                             
+    2.3e-12   45.1   0.0    2.8e-12   44.8   0.0    1.1  1  HaRxL67                              
+    3.2e-12   44.6   0.1    3.6e-12   44.5   0.1    1.0  1  HaRxL75                              
+    3.2e-12   44.6   0.0    4.1e-12   44.3   0.0    1.1  1  scaffold_19_ORF752694_fr4            Ph. capsici WY=N
+    2.4e-10   38.5   2.6    3.2e-10   38.1   2.6    1.4  1  scaffold_510_ORF993854_fr2           Ph. capsici WY=N
+    3.9e-10   37.8  11.3    6.7e-10   37.0  11.3    1.3  1  HaRxL38                              
+    1.5e-09   35.9   1.2    1.8e-09   35.6   1.2    1.1  1  HaRxL42                              
+    1.8e-09   35.6   2.8    3.5e-09   34.7   2.8    1.7  1  HaRxL71                              
+    2.2e-09   35.4   1.0    2.7e-09   35.1   1.0    1.2  1  HaRxL47                              
+    2.2e-09   35.3   1.3    2.8e-09   35.0   1.3    1.2  1  HaRxL41                              
+    2.2e-09   35.3   0.1    2.6e-09   35.1   0.1    1.1  1  HaRxL43                              
+    9.5e-09   33.3   7.4    2.1e-08   32.1   7.4    1.6  1  HaRxL39                              
+    1.2e-08   32.9   0.2    1.3e-08   32.8   0.2    1.0  1  HaRxL37                              
+    1.2e-08   32.9   5.0    1.3e-08   32.8   5.0    1.1  1  HaRxL135                             
+    1.2e-08   32.9   6.2    2.3e-08   32.0   6.2    1.5  1  HaRxL40                              
+    9.6e-08   30.0   4.1    1.3e-07   29.5   4.1    1.3  1  HaRxL5                               
+    6.8e-07   27.2   0.0      9e-07   26.8   0.0    1.1  1  Blac_SF5_v8_471_ORF1956776_fr4       B. lactucae WY=N
+    7.8e-07   27.0  12.3    2.3e-06   25.5   0.9    2.8  2  HaRxL44                              
+    1.8e-06   25.8   0.1      2e-06   25.7   0.1    1.0  1  Blac_SF5_v8_314_ORF1710015_fr6       B. lactucae WY=N
+    2.2e-06   25.5   0.1    2.4e-06   25.4   0.1    1.1  1  scaffold_22_ORF842584_fr4            Ph. capsici WY=N
+    3.3e-06   24.9   0.0    5.4e-06   24.3   0.0    1.5  1  HaRxL15                              
+    3.3e-06   24.9   0.0    5.4e-06   24.3   0.0    1.5  1  scaffold_310_ORF181061_fr1           H. arabidopsidis WY=N
+    3.4e-06   24.9   0.1    3.9e-06   24.7   0.1    1.2  1  HaRxL26                              
+    7.3e-05   20.5   1.3    9.3e-05   20.2   1.3    1.1  1  HaRxL34                              
+    0.00018   19.2   0.0    0.00025   18.8   0.0    1.3  1  HaRxL29                              
+    0.00038   18.2   2.9    0.00082   17.1   2.9    1.7  1  Plvit046_ORF1078594_fr1              Pl. viticola INRA-PV221 WY=N
+    0.00041   18.1   0.7    0.00047   17.9   0.7    1.4  1  scaffold_371_ORF795260_fr3           Ph. capsici WY=N
+    0.00053   17.7   0.0    0.00068   17.4   0.0    1.1  1  HaRxL68                              
+     0.0008   17.1   3.0     0.0041   14.8   3.0    2.1  1  HaRxL33                              
+     0.0011   16.7   3.1     0.0017   16.0   3.1    1.3  1  HaRxL60                              
+     0.0013   16.4   3.2     0.0019   15.9   3.2    1.5  1  HaRxL54                              
+     0.0015   16.2   2.6     0.0021   15.8   2.6    1.3  1  scaffold_29_ORF250901_fr4            Ph. cinnamomi WY=N
+     0.0021   15.8   7.5     0.0071   14.0   7.5    1.9  1  HaRxL57                              
+     0.0023   15.6   5.7     0.0033   15.1   5.7    1.2  1  shuffled_420_HaRxL41_rep10           
+     0.0024   15.5   1.4      0.015   13.0   0.2    2.7  1  Plvit013_ORF422698_fr3               Pl. viticola INRA-PV221 WY=N
+     0.0028   15.4   0.6     0.0078   13.9   0.5    1.6  2  HaRxL13                              
+     0.0032   15.2   0.5     0.0032   15.2   0.5    1.9  1  HaRxL128                             
+     0.0032   15.1   3.4     0.0058   14.3   3.4    1.4  1  HaRxL72                              
+     0.0034   15.1   4.7     0.0075   14.0   4.7    1.7  1  HaRxL48                              
+     0.0034   15.1   0.1     0.0067   14.1   0.1    1.7  1  HaRxL16                              
+     0.0034   15.1   0.1     0.0067   14.1   0.1    1.7  1  scaffold_9_ORF1403063_fr3            H. arabidopsidis WY=N
+     0.0056   14.4   0.0     0.0073   14.0   0.0    1.4  1  HaRxL10                              
+  ------ inclusion threshold ------
+      0.012   13.3   6.8      0.021   12.5   6.8    1.4  1  HaRxL45                              
+      0.013   13.2   0.0      0.014   13.1   0.0    1.4  1  HaRxL137                             
+      0.062   11.0   7.6      0.081   10.6   7.6    1.4  1  HaRxL23                              
+      0.066   10.9   2.7       0.15    9.7   2.7    2.1  1  HaRxL99                              
+       0.35    8.5   4.5       0.12   10.0   0.9    2.1  1  HaRxL100                             
+       0.53    7.9  12.5      0.079   10.6   0.4    2.2  2  scaffold_129_ORF624682_fr5           Ph. cinnamomi WY=N
+       0.72    7.5  10.2       0.44    8.1   0.2    2.4  2  Peff_R13_v2-728_ORF685449_fr4        Pe. effusa WY=N
+
+
+Domain annotation for each sequence (and alignments):
+>> HaRxL76  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  160.5   0.6   3.7e-49   1.3e-47       1     243 [.       1     276 [.       1     280 [. 0.98
+
+  Alignments for each domain:
+  == domain 1  score: 160.5 bits;  conditional E-value: 3.7e-49
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs.........lgsdddnnapakRlLRsaeaedddad....EERg.............tlesktakapllekk 76 
+              MRl+y++l+++aAll++sd++++ag++++v          ++++ddn a++kRlLR a+a+d+++d    EER+             +++s+t++a +++k 
+  HaRxL76   1 MRLTYTALATLAALLSCSDSVPTAGNPKAVLkhdvslvarGTGGDDNGADGKRLLRNAHAQDESQDsqlfEERSvavpeaatgaasaVVHSFTSEASPIAKN 102
+              ****************************************************************************************************** PP
+
+    MAFFT  77 iieklagkkkkagqeklykkaakaekkkrekrlasfekamkskkellae................vtglaaaranelltrsalaarlkqlleklaklvkkve 162
+              ++e++++ k+ agqek ++ ++++++k ++k+l  +  +mk++k+++++                v+g+++++++ ++++sa+a++   + ++ ++ +++ +
+  HaRxL76 103 VVEATTHVKDGAGQEKNWLLTKLESFKDWAKELSFIKGIMKWWKRWIHNpnhvdknakpvsstpsVEGEKITEKEAEVKKSATADKSLPPPPAYTPRLSEGN 204
+              ****************************************************************************************************** PP
+
+    MAFFT 163 ekkekeakarlevelskvikkkletklgeealellkklsaaskkekkslltlltklleelaakadllekaahkakqlaakv 243
+              +k  +e+ ++          +  ++      ++++ k +  s++ek  ++++++++++++++ a++++k+++++++l++++
+  HaRxL76 205 VKTAGETSKV---------PTDNGKLPVGTVTKTEGKSTVSSQNEKPIMTAGTHGTDSTKPQGAGNPSKNTEGGVPLKIDA 276
+              **66666666.........9999999999***********************************************99987 PP
+
+>> HaRxL4  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  159.4   7.6   8.3e-49   2.9e-47       1     223 [.       1     287 [.       1     288 [] 0.99
+
+  Alignments for each domain:
+  == domain 1  score: 159.4 bits;  conditional E-value: 8.3e-49
+   MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs.........lgsdddnnapakRlLRsaeaedddad....EERg..............tlesktakapllekk 76 
+             MRl+y++l+++aAll++sd++++ag++++v          ++++ddn a++kRlLR a+a+d+++d    EER+              + +++ ++a +++kk
+  HaRxL4   1 MRLTYTALATLAALLSCSDSVPTAGNPKAVLkhdvslvarGTGGDDNGADGKRLLRNAHAQDESQDsqlfEERSvhvpekatvvvasgVAHVIPSEASTIAKK 103
+             ******************************************************************************************************* PP
+
+   MAFFT  77 iieklagkkkkagqeklykkaakaekkkrekrlasfekamkskkellae.....................................vtglaaaranelltrsa 142
+             ++e+ ++ k+ agqek+++ ++++++kk+ ++   f+++m+  +++l+                                       + +a ++++ ++tr+a
+  HaRxL4 104 VVEANTHVKDGAGQEKYWLLTKLESFKKKLMESRKFQAIMEKLNTFLGRkptttagntntvkdegkatanggthtthddkppvttiIHPEAGGQSKFASTRGA 206
+             ******************************************************************************************************* PP
+
+   MAFFT 143 laarlkqlleklaklvkkveekkekeakarlevelskvikkkletklgeealellkklsaaskkekkslltlltklleela 223
+              a+r+k+ ++k +++v +++ k+e ++k++ e++ +++i++kl+t lg++ + +  + + +++++k +++++++ ++ +++
+  HaRxL4 207 VAERMKDATKKTQDKVAEWNKKLEQYKKKVKEDPKFQAIMEKLNTFLGRKPTTTAGNTNTVIDEGKATANGGTHTTHDTSQ 287
+             **************************************************************************9998875 PP
+
+>> HaRxL73  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  156.3   7.0   7.3e-48   2.6e-46       1     243 [.       1     467 []       1     467 [] 1.00
+
+  Alignments for each domain:
+  == domain 1  score: 156.3 bits;  conditional E-value: 7.3e-48
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs.........lgsdddnnapakRlLRsaeaedddad..............EERg.................. 61 
+              M+lsy++++l + + +t++a+s++ q+ep++          +s+++++++ kR+LR++e e+d++d              EER+                  
+  HaRxL73   1 MHLSYIIAVL-VSVGTTVQAISESQQLEPSAvvttnaaqsVESTQSDPRVSKRSLRVQEQEEDKKDgnddtygygfssinEERAvppsivgevtkrigmeap 101
+              ********99.******************************************************************************************* PP
+
+    MAFFT  62 ..........................................................................tlesktakapllekkiieklagkkkkag 89 
+                                                                                        t+++++a+a +++k++++ ++g+++  +
+  HaRxL73 102 davttaltamnklddlhalkslelsagaqagtpsaqdvakitllrnkvdvrrnnaatmdaisagkgvlnphgdlTTSLQYADAVSMYKSLFHEKTGMSMPRF 203
+              ****************************************************************************************************** PP
+
+    MAFFT  90 qeklykkaakaekkkrekrlasfekamkskkellae.......................................................vtglaaarane 136
+              +e+++k+a +a+k  ++++ +s+++ +k +kel+ +                                                       ++++ + ra++
+  HaRxL73 204 REFFAKNAPAAYKDLDADTIYSTYHLNKLRKELDPKtdaklystgkvvldkieknpialkhfgllkdtesqptqsvmfnsasivgtidekmEAVGLLIRARG 305
+              ****************************************************************************************************** PP
+
+    MAFFT 137 lltrsalaarlkqlleklaklvkkveekkekeakarlevelskvi.......................................................kk 183
+              l++  ++++++++l++k+a+++k+++++k+++a++r++v++++++                                                       k+
+  HaRxL73 306 LTKSLQQKKAAQELAQKIAPATKSDDITKWVDANGRSAVTWKWDMsimkqkagigpktardsdaykklnglimarladkgkakkntvrfqeiqdvkillkKN 407
+              ****************************************************************************************************** PP
+
+    MAFFT 184 kletklgeealellkklsaaskkekkslltlltklleelaakadllekaahkakqlaakv 243
+              k++++l++ea++ lk++ + + k+ +s++t+++k++++ +a+a+ll++a+h+++ql++++
+  HaRxL73 408 KIAQALLPEAVQSLKTRGEFETKILGSIATPTDKDKTDATAAAALLIRARHLWSQLQHGI 467
+              **********************************************************97 PP
+
+>> scaffold_41_ORF1019239_fr2  H. arabidopsidis WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  156.3   7.0   7.3e-48   2.6e-46       1     243 [.       1     467 []       1     467 [] 1.00
+
+  Alignments for each domain:
+  == domain 1  score: 156.3 bits;  conditional E-value: 7.3e-48
+                       MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs.........lgsdddnnapakRlLRsaeaedddad..............EER 60 
+                                 M+lsy++++l + + +t++a+s++ q+ep++          +s+++++++ kR+LR++e e+d++d              EER
+  scaffold_41_ORF1019239_fr2   1 MHLSYIIAVL-VSVGTTVQAISESQQLEPSAvvttnaaqsVESTQSDPRVSKRSLRVQEQEEDKKDgnddtygygfssinEER 82 
+                                 ********99.************************************************************************ PP
+
+                       MAFFT  61 g.................................................................................. 61 
+                                 +                                                                                  
+  scaffold_41_ORF1019239_fr2  83 Avppsivgevtkrigmeapdavttaltamnklddlhalkslelsagaqagtpsaqdvakitllrnkvdvrrnnaatmdaisag 165
+                                 *********************************************************************************** PP
+
+                       MAFFT  62 ..........tlesktakapllekkiieklagkkkkagqeklykkaakaekkkrekrlasfekamkskkellae......... 125
+                                           t+++++a+a +++k++++ ++g+++  ++e+++k+a +a+k  ++++ +s+++ +k +kel+ +         
+  scaffold_41_ORF1019239_fr2 166 kgvlnphgdlTTSLQYADAVSMYKSLFHEKTGMSMPRFREFFAKNAPAAYKDLDADTIYSTYHLNKLRKELDPKtdaklystg 248
+                                 *********************************************************************************** PP
+
+                       MAFFT 126 ..............................................vtglaaaranelltrsalaarlkqlleklaklvkkve 162
+                                                                               ++++ + ra++l++  ++++++++l++k+a+++k+++
+  scaffold_41_ORF1019239_fr2 249 kvvldkieknpialkhfgllkdtesqptqsvmfnsasivgtidekmEAVGLLIRARGLTKSLQQKKAAQELAQKIAPATKSDD 331
+                                 *********************************************************************************** PP
+
+                       MAFFT 163 ekkekeakarlevelskvi.......................................................kkkletklg 190
+                                 ++k+++a++r++v++++++                                                       k+k++++l+
+  scaffold_41_ORF1019239_fr2 332 ITKWVDANGRSAVTWKWDMsimkqkagigpktardsdaykklnglimarladkgkakkntvrfqeiqdvkillkKNKIAQALL 414
+                                 *********************************************************************************** PP
+
+                       MAFFT 191 eealellkklsaaskkekkslltlltklleelaakadllekaahkakqlaakv 243
+                                 +ea++ lk++ + + k+ +s++t+++k++++ +a+a+ll++a+h+++ql++++
+  scaffold_41_ORF1019239_fr2 415 PEAVQSLKTRGEFETKILGSIATPTDKDKTDATAAAALLIRARHLWSQLQHGI 467
+                                 ***************************************************97 PP
+
+>> HaRxL9  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  142.7   3.6     1e-43   3.6e-42       1     213 [.       1     278 [.       1     280 [. 0.99
+
+  Alignments for each domain:
+  == domain 1  score: 142.7 bits;  conditional E-value: 1e-43
+   MAFFT   1 MRlsylllllaaAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddad..............EERg..tlesktakapllekkiieklagkkkk 87 
+             MR+++ +l++++Al+ t++aa+ + q epv+           +RlLR+++++++da               EER+  ++ +k+ ++ ++++ i +k+ ++ ++
+  HaRxL9   1 MRVFCPRLFILTALYGTHGAAALLDQQEPVQ-----------HRLLRTQQSGAADAPlhgpppiqdgetdeEERSelGRLIKLGCVEFKALFISRKFPDDIET 92 
+             *******************************...........************************************************************* PP
+
+   MAFFT  88 agqeklykkaakaekkkrekrlasfekamkskkellae.......................vtglaaaranelltrsalaarlkqlleklaklvkkveekkek 167
+             +++++++ +++k+e+++re+++a++++++++kk+l++e                       v++++aa++n+ + r++l a +k+l+++++++ +++eek+++
+  HaRxL9  93 TAEMDQLEAKNKIEENAREEKHAQYMASDQYKKDLINEveryrrdpklaeanlqemarkekVAQEQAADRNQPSRRGILLAPFKKLAARKKEKKRQEEEKLYN 195
+             ******************************************************************************************************* PP
+
+   MAFFT 168 eakarlevelskvi.....................................kkkletklgeealellkklsaaskkekksllt 213
+             e++a+l++e+s+ +                                     +++ +++++ e+le+++ l++ s++++++++ 
+  HaRxL9 196 EMTAKLNRETSSLRaegvtveklremlrvppmhdfkyrtvaqpffassrgaERYTKVRQYIEYLETHPLLPQPSDQHQVAARV 278
+             ******************************************************************************98875 PP
+
+>> HaRxL12  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  142.7   3.6     1e-43   3.6e-42       1     213 [.       2     279 ..       2     281 .. 0.99
+
+  Alignments for each domain:
+  == domain 1  score: 142.7 bits;  conditional E-value: 1e-43
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddad..............EERg..tlesktakapllekkiieklagkkk 86 
+              MR+++ +l++++Al+ t++aa+ + q epv+           +RlLR+++++++da               EER+  ++ +k+ ++ ++++ i +k+ ++ +
+  HaRxL12   2 MRVFCPRLFILTALYGTHGAAALLDQQEPVQ-----------HRLLRTQQSGAADAPlhgpppiqdgetdeEERSelGRLIKLGCVEFKALFISRKFPDDIE 92 
+              *******************************...........************************************************************ PP
+
+    MAFFT  87 kagqeklykkaakaekkkrekrlasfekamkskkellae.......................vtglaaaranelltrsalaarlkqlleklaklvkkveekk 165
+              ++++++++ +++k+e+++re+++a++++++++kk+l++e                       v++++aa++n+ + r++l a +k+l+++++++ +++eek+
+  HaRxL12  93 TTAEMDQLEAKNKIEENAREEKHAQYMASDQYKKDLINEveryrrdpklaeanlqemarkekVAQEQAADRNQPSRRGILLAPFKKLAARKKEKKRQEEEKL 194
+              ****************************************************************************************************** PP
+
+    MAFFT 166 ekeakarlevelskvi.....................................kkkletklgeealellkklsaaskkekksllt 213
+              ++e++a+l++e+s+ +                                     +++ +++++ e+le+++ l++ s++++++++ 
+  HaRxL12 195 YNEMTAKLNRETSSLRaegvtveklremlrvppmhdfkyrtvaqpffassrgaERYTKVRQYIEYLETHPLLPQPSDQHQVAARV 279
+              ********************************************************************************98875 PP
+
+>> HaRxL59  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  138.9   0.0   1.5e-42   5.4e-41       1     243 [.       1     275 [.       1     280 [. 0.99
+
+  Alignments for each domain:
+  == domain 1  score: 138.9 bits;  conditional E-value: 1.5e-42
+    MAFFT   1 MRlsylllllaaAllatsd.aassagqaepvs...lgsdddnnapakRlLRsaeaedddadEERg............................tlesktaka 70 
+              MR+++++l++++A++++++ a  ++g++++ +   +++d +n  p++R+LR++e +d+   EER                             + +s  ++a
+  HaRxL59   1 MRVYCFVLVPSVAVAIMITnALETPGSSDLLAiarDATDRRNAIPTNRSLRAHEGTDH---EERIitrqfgnwlrklfpipstslggsskvkeLFYSTAQQA 99 
+              ******************99999999999999**************************...***************************************** PP
+
+    MAFFT  71 pllekkiieklagkkkkagqeklykkaakaekkkrekrlasfekamkskkellaevtglaaaranelltrsalaarlkqlleklaklvkkveekkekeakar 172
+              + ++k +   ++ + ++++ e l +++++ +++k++ r +s  +++ks++e +a+     a++++ +++++al++r++++++k+  ++k+v  ++++++ka+
+  HaRxL59 100 KGKDKIVTDVKDLRGAMQFLETLDNRVQLKAFQKLCVRRKSGDEVAKSRDEVAAG----LAGKYGDAAMAFALYRRAPSTMGKKSAAFKSVRDVMTARWKAN 197
+              *******************************************************....******************************************* PP
+
+    MAFFT 173 levelskvi.......kkkletklgeealellkklsaaskkekkslltlltklleelaakadllekaahkakqlaakv 243
+               e ++++++         + e+ ++++++ell++ s  +++ +k+l+t+l+++++++ ++++++++++h++kq+++k+
+  HaRxL59 198 AEITPEMIYkwltpnfPLTDEDLFKPAFTELLYGISSDEETAHKFLWTYLRGDYGRIGQVQFTSAGYDHIDKQAVRKF 275
+              ****************************************************************************98 PP
+
+>> HaRxL49  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  134.1  20.1   4.3e-41   1.5e-39       1     241 [.       1     289 [.       1     292 [. 0.93
+
+  Alignments for each domain:
+  == domain 1  score: 134.1 bits;  conditional E-value: 4.3e-41
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddad.............EERgtlesktakapllekkiieklagkkkkag 89 
+              MR++yl+l+l++Al++t++aa+s+gq+ep++           +RlLR+++++++dad             EERg    + +++++ +++i++k+ +++k+ +
+  HaRxL49   1 MRVRYLCLALLVALYTTHSAAVSLGQDEPTE-----------HRLLRVEAPGAADADnngnqegiegdtsEERG----GGPFEGFSMSAIFRKILNRFKSIK 87 
+              *******************************...........********************************....************************ PP
+
+    MAFFT  90 qeklykkaakaekkkrekrlasfekamkskkellae.......................................................vtglaaarane 136
+              q++l+k+aak+e+++rek+++ +++++++ +++l +                                                       +t+ aa++a+e
+  HaRxL49  88 QSMLEKAAAKQERLQREKVMEGVLHFRNRIETALVSftghedavrivmaweetasleilsnermyrkevaeiakrlkaasavraakyaaraATEAAARAATE 189
+              *******************************************************************99999999999999999999999999999999999 PP
+
+    MAFFT 137 lltrsalaarlkqlleklaklvkkveekkekeakarlevelskvikkkletklgeealellkklsaaskkekkslltlltklleelaakadllekaahkakq 238
+              +++r+a++a++++ +e++a++++++ ++    a  rl +e+ ++    l ++l++e  + l  l+++  +e+ ++l +++++ +  +++++ll++++++ + 
+  HaRxL49 190 AAVRAAKYAATRAATEAAARAATEAAVR----AAQRLLREQQQR-LLLLRQRLLREQQQRLLLLRQRLLREQQNMLLREQQQRLLREQQQRLLREQQQRLLR 286
+              9999999999999999999999888888....999999999999.888888888888888888888888888888888888888888888888888888777 PP
+
+    MAFFT 239 laa 241
+              +++
+  HaRxL49 287 EQQ 289
+              664 PP
+
+>> scaffold1462_size4143_ORF890927_fr4  Pe. tabacina WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  129.7   0.3   9.6e-40   3.4e-38       1     229 [.       1     225 [.       1     226 [] 0.99
+
+  Alignments for each domain:
+  == domain 1  score: 129.7 bits;  conditional E-value: 9.6e-40
+                                MAFFT   1 MRlsylllllaaAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddadEERg............. 61 
+                                          MR +++++l aa++la++d +s+a   ep++      n++p kRlLRs++a d +  EER+             
+  scaffold1462_size4143_ORF890927_fr4   1 MRPQCTIALGAAIVLASTD-VSAAIKVEPIQ-----ANDVPIKRLLRSETAVDVEG-EERVmplnvpnpnltka 67 
+                                          ******************9.***********.....********************.***************** PP
+
+                                MAFFT  62 ..tlesktakapllekkiieklagkkkkagqeklykkaakaekkkrekrlasfekamkskkellaevtglaaar 133
+                                            +  s+ta+++++e+ +++kl+++++k+ +++ y  a++++++ + ++ +sf+ +    ++++++        
+  scaffold1462_size4143_ORF890927_fr4  68 slSDVSLTAQKTFNEMVKGQKLDEFLDKSYTNFGYVVAQHNRHPGKGMTPMSFLRKKFGDEKIMKS-------- 133
+                                          ******************************************************************........ PP
+
+                                MAFFT 134 anelltrsalaarlkqlleklaklvkkveekkekeakarlevelskvikkkletklgeealellkklsaaskke 207
+                                           n+  +++++++ l++++e+ +++++ ++++k+++++++ + e+    +k++e+k  +  +el+ +l+aa++k+
+  scaffold1462_size4143_ORF890927_fr4 134 VNGFDHKGVQIGLLREWMERGKHISSVEKLQKKYKYRIKFTAEY----QKAIEKKIERLSKELEVNLPAAERKQ 203
+                                          ********************************************....************************** PP
+
+                                MAFFT 208 kkslltlltklleelaakadll 229
+                                          k++ +t+l+ l++ l++k++++
+  scaffold1462_size4143_ORF890927_fr4 204 KENEQTRLQALITPLPKKRWFV 225
+                                          ********************86 PP
+
+>> HaRxL11  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  128.1   0.0     3e-39   1.1e-37       1     213 [.       1     227 [.       1     228 [] 0.99
+
+  Alignments for each domain:
+  == domain 1  score: 128.1 bits;  conditional E-value: 3e-39
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddadEERg.............tlesktakapllekkiieklagkkkkag 89 
+              MRl++ + l++ All+++ +a+ +g++++v+lg+ +d+++pa+RlLR+ ++e++  +EER+              + ++++ +++l++++++  +g+ ++++
+  HaRxL11   1 MRLYVSAGLVSGALLVSAALALDSGELDTVALGALNDQRQPAGRLLRGGTDEGMTRNEERTspltstmestlqaAHGALHKAFTDLRLQLPKIENGEVDEKA 102
+              ****************************************************************************************************** PP
+
+    MAFFT  90 qeklykkaakaekkkrekrlasfekamkskkellae.....vtglaaaranelltrsalaarlkqlleklaklvkkveekkekeakarlevelskvikkkle 186
+              ++++++++a++ ++ ++k la+ ++++++++ +++      +t ++++++++l+t ++   +lk++ + l + ++ ++++++k+ + +le+ l    +k l+
+  HaRxL11 103 AKAFWSSPALPKWFESAKGLAEPSEFAAYHYLMIQLtpgdlATIIHHQATKPLITFRDAVPGLKNKPKILLRELEGAQFRWWKHNQYSLEHIL----TKFLG 200
+              *********************************************************************************************....***** PP
+
+    MAFFT 187 tklgeealellkklsaaskkekksllt 213
+                ++e  +++lkk++a++++++k++++
+  HaRxL11 201 LGNLEVEHPILKKYTAYVRDVMKDVWS 227
+              ***********************9997 PP
+
+>> HaRxL70  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  127.1   4.5     6e-39   2.1e-37       1     243 [.       1     261 [.       1     266 [] 0.98
+
+  Alignments for each domain:
+  == domain 1  score: 127.1 bits;  conditional E-value: 6e-39
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddad.............EERg...................tlesktaka 70 
+              MR+++ l+ll aAl++t++aa+s+gq++p++           +R+LR+++++++da+             EERg                   +++s+++ka
+  HaRxL70   1 MRVHIRLALL-AALYTTHSAAVSLGQDKPTE-----------HRYLRTEAPDAADANndenqegvasgmvEERGpewlqkltagleyalgkmlGNKSLINKA 90 
+              9****99998.********************...........************************************************************ PP
+
+    MAFFT  71 pllekkiieklagkkkkagqeklykkaakaekkkrekrlasfekamkskkellae...vtglaaaranelltrsalaarlkqlleklaklvkkveekkekea 169
+                +++ i++ +a+ +++++ ++ly++++ ++ + ++ ++ +f+ a +       e   +++++++r++ + t+++ a +  +++  ++ ++ +++++  +++
+  HaRxL70  91 AAKRLTIVQRQADTEANKEIQALYAAYKIQMDPVNKGEFPEFLSAVE-------EmymTNVINVMRRRIMKTKGLVAFNPDERINGMTAKFVRESARNSRLD 185
+              ******************************************88888.......356679****************************************** PP
+
+    MAFFT 170 karlevelskvi..kkkletklgeealellkklsaaskkekkslltlltklleelaakadllekaahkakqlaakv 243
+                rl + +++v+   ++le++l++ ++e+l+++++++k+ +++ lt+++ ++e+++a++dl++++++ka+++++kv
+  HaRxL70 186 LNRLLEADVSVGslGNALEIDLSALMKETLYRKKNTVKDDRMDPLTRTFLEYEWMKAEKDLIDAKMKKALVPTTKV 261
+              **************************************************************************98 PP
+
+>> ATR1  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  126.0   0.0   1.3e-38   4.6e-37       1     231 [.       1     310 [.       1     311 [] 0.99
+
+  Alignments for each domain:
+  == domain 1  score: 126.0 bits;  conditional E-value: 1.3e-38
+  MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs.....lgsdddnnapakRlLRsaeaedddadEERgtlesktakapllekkiieklagkkkkagqeklykkaak 99 
+            MR++y++l++++Al++ + + ss +++++v+     + +d++n+a  +R+LR+++a ddd  EER+      ++ p+   ++ie+++ + +++ + + ++k+++
+   ATR1   1 MRVCYFVLVPSVALAVIA-TESSETSGTIVHvfplrDVADHRNDALINRALRAQTALDDD--EERW------PFGPSAVEALIETIDRHGRVSLNDEAKMKKVV 95 
+            ****************99.7**************************************98..****......******************************** PP
+
+  MAFFT 100 aekkkrekrlasfekamkskkellae.........vtglaaaranelltrsalaarlkqlleklaklvkkveekkekeakarlevelskvi............. 181
+            +++kk+++r+  + ++ k++ e+ +          +t l  +++++ + r++l+ r +++l+k+a+ +++ ee++ +++k+r ++ ++ v              
+   ATR1  96 RTWKKLIERDDLIGEIGKHYFEAPGPlhdtydealATRLVTTYSDRGVARAILHTRPSDPLSKKAGQAHRLEEAVASLWKGRGYTSDNVVSsiatghdvdffap 199
+            ***************************************************************************************9999************* PP
+
+  MAFFT 182 .............................................................kkkletklgeealellkklsaaskkekkslltlltklleelaa 224
+                                                                         +k++ t++ e++l   ++ + a++  ++++++l+ +++eel++
+   ATR1 200 taftflvkcveseddannaifeyfgsnpsryfsavlhamekpdadsrvlesskkwmfqcyaQKQFPTPVFERTLAAYQSEDYAIRGARNHYEKLSLSQIEELVE 303
+            ******************************************************************************************************** PP
+
+  MAFFT 225 kadllek 231
+            +++++++
+   ATR1 304 EYSRIYS 310
+            ***9986 PP
+
+>> HaRxL61  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  124.7   0.6   3.1e-38   1.1e-36       1     213 [.       1     216 [.       1     220 [. 0.98
+
+  Alignments for each domain:
+  == domain 1  score: 124.7 bits;  conditional E-value: 3.1e-38
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddadEERg........tlesktakapllekkiieklagkkkkagqekly 94 
+              MRl+  + l++ All+   +a+s++ ++pv++g+  d+++ a+RlLR++++e  d++EER+        + es t+++++l++ki+  +  +++k++ ++++
+  HaRxL61   1 MRLYLSAGLVSSALLV---SAVSPWLLHPVAFGVLEDQRHTAGRLLRGSTDEKRDSEEERSmptttllqVEESVTNRFKDLKLKIPTLKKSEFEKGEVTAFL 99 
+              ****************...67********************************************************************************* PP
+
+    MAFFT  95 kkaakaekkkrekrlasfekamkskkellae..vtglaaaranelltrsalaarlkqlleklaklvkkveekkekeakarlevelskvikkkletklgeeal 194
+              ++++++++++rek+ a + +a++s ++l+ e  ++gla + ++ell+++ + +++ ++ +++a++++kv+++k++ ++   +v +    +k+l+ ++g++  
+  HaRxL61 100 SRPELRAWFYREKKAAITFAAFASFNQLESEitPKGLARMIQHELLQEDNFLWNMLSPSKRMARMLEKVQFEKWRSKMLTKAVVN----EKVLGLPVGTALD 197
+              *************************************************************************************....************* PP
+
+    MAFFT 195 ellkklsaaskkekksllt 213
+              +++ ++  +skk+++   +
+  HaRxL61 198 PIVVRYGLHSKKYEGVKGK 216
+              ************9976655 PP
+
+>> scaffold_33_ORF1094488_fr5  H. arabidopsidis WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  111.0  49.4   4.9e-34   1.7e-32       1     205 [.       1     317 [.       1     372 [. 0.71
+
+  Alignments for each domain:
+  == domain 1  score: 111.0 bits;  conditional E-value: 4.9e-34
+                       MAFFT   1 MRlsylllllaaAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddad.............EERgtlesktaka 70 
+                                 MR++yl+l+l++Al++t++aa+s+gq+ep++           +RlLR+++++++dad             EERg    + +++
+  scaffold_33_ORF1094488_fr5   1 MRVHYLCLALLVALYTTHSAAVSLGQDEPTE-----------HRLLRVEAPGAADADnngnqegiegdtsEERG----GGPFE 68 
+                                 *******************************...........********************************....***** PP
+
+                       MAFFT  71 pllekkiieklagkkkkagqeklykkaakaekkkrekrlasfekamkskkellae............................ 125
+                                 ++ +++i++k+ +++k+ +q++l+k+aak+e+++rek+++ +++++++ +++l +                            
+  scaffold_33_ORF1094488_fr5  69 GFSMSAIFRKILNRFKSIKQSMLEKAAAKQERLQREKVMEGVSHFRNRIETALVSftghedavrivmawektasleilsnerm 151
+                                 *********************************************************************************** PP
+
+                       MAFFT 126 .............................................................vtglaaaranelltrsalaarl 147
+                                                                                              +                     
+  scaffold_33_ORF1094488_fr5 152 yrkevveiakrlkaaaavraakyaaaaraateatarvateaaaraateaaarvateaaaraA--------------------- 213
+                                 *********************99999999999999996666666655555555444444441..................... PP
+
+                       MAFFT 148 kqlleklaklvkkveekkekeakarlevelskvi................................................. 181
+                                    +e++a++++++ +++  ea ar ++e+  +                                                  
+  scaffold_33_ORF1094488_fr5 214 ---TEAAARAATEAAARVATEAAARAATEAAVRAateaaaraateaaaraateaaarvateaaaraateaaaraateaaaraa 293
+                                 ...44444444444444444444444444433334333333341111111211111112222222222222222433333334 PP
+
+                       MAFFT 182 kkkletklgeealellkklsaask 205
+                                 +++ +++ +e+a +   +++a++ 
+  scaffold_33_ORF1094488_fr5 294 TEAAARAATEAAARAATEAAARAA 317
+                                 444444444444444444444444 PP
+
+>> HaRxL20  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  122.0   6.4   2.2e-37   7.9e-36       1     224 [.       1     311 [.       1     312 [] 1.00
+
+  Alignments for each domain:
+  == domain 1  score: 122.0 bits;  conditional E-value: 2.2e-37
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs.....lgsdddnnapakRlLRsaeaedddadEERg.................................... 61 
+              MRl++  +++ aA++a++d   s+++a++v+     +++++++ a + R+LRsa+  ++   EER+                                    
+  HaRxL20   1 MRLHISNIVAIAAFIACVD--KSSVEAKAVAefhsaRTGTTTDFALVERRLRSAQLKGG---EERAeggglktvgdvavkvmeklygrvsptllheqksets 97 
+              *******************..**************************************...**************************************** PP
+
+    MAFFT  62 .........tlesktakapllekkiieklagkkkkagqeklykkaakaekkkrekrlasfekamkskkellae............................v 126
+                       + ++k+++a++++kk+    ++++k+  ++++y+ a +ae++ r+k+ ++++k +++ ++l+++                             
+  HaRxL20  98 ivkklaaayEAKLKEMQAWDWKKKLDILRTEDLKSLSENEQYLGAIVAEQFIRSKVGNQVAKGRAYLDRLVKQwegksardvakivlpdkkeldvdrvvvlR 199
+              ****************************************************************************************************** PP
+
+    MAFFT 127 tglaaaranelltrsalaarlkqlleklaklvkkveekkekeakarlevelskvi..............kkkletklgeealellkklsaaskkekkslltl 214
+              +++++ +++e++t+++l+++l+++ +++++l+k v e+ ek++k++le++++++               ++++++ l+e+ +  +  ls++ +++   l ++
+  HaRxL20 200 HFIENSKTEEQVTNKVLIDALRTRYGSNTQLSKVVLEAIEKTDKKELETKSEYDLnrgkqeldvrdalvQDWVDQGLTERQVIGILPLSQKNPTISSGLFWT 301
+              ****************************************************************************************************** PP
+
+    MAFFT 215 ltklleelaa 224
+              ++ +l+++a+
+  HaRxL20 302 HDEFLKRKAQ 311
+              ******9987 PP
+
+>> scaffold_25_ORF226760_fr4  Ph. cinnamomi WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  119.9   4.2   9.2e-37   3.2e-35       1     201 [.       1     241 [.       1     243 [] 0.99
+
+  Alignments for each domain:
+  == domain 1  score: 119.9 bits;  conditional E-value: 9.2e-37
+                      MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs..lgsdddnnapakRlLRsaeaedddadEERg........tlesktakaplle 74 
+                                M ++ l+ll+a+All++sda +s +q+e+++   +++++    +kR+LR+ e+++d adEERg         ++++  ka+ ++
+  scaffold_25_ORF226760_fr4   1 MNKFPLVLLVALALLVSSDALLSDSQTELSKvgPATMSHAVYADKRSLRGLESTEDGADEERGitelsakvKQWAQSVKAWVTN 84 
+                                9999******************************************************************************** PP
+
+                      MAFFT  75 kkiieklagkkkkagqeklykkaakaekkkrekrlasfekamkskkellae...........vtglaaaranelltrsalaarl 147
+                                +k++++ a+++ + gq++  +ka+ ++kk +++   +++k+ ++ + l+++           +t++a+++  e++ + a++++ 
+  scaffold_25_ORF226760_fr4  85 SKLVQMAAKNMPTLGQKRRVAKASSLIKKGSSDAVLYANKVTPDEYFLAKGldsrlkfvadtPTAWANNKGLEQWFTYAKYYAQ 168
+                                ************************************************************************************ PP
+
+                      MAFFT 148 kqlleklaklvkkveekkekeakarlevelskvi...................kkkletklgeealellkkls 201
+                                + ++e++ kl+kk +++ + +a++++++e+ +++                   k   e++++++++e+++k++
+  scaffold_25_ORF226760_fr4 169 QRRVEQASKLIKKGSSNAVLYANKVTPDEYLLAKglnpklkyvgdnpvvwaknKGLEEWYTYSKYFEVMQKQT 241
+                                **********************************************************************987 PP
+
+>> scaffold_30_ORF257006_fr3  Ph. cinnamomi WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  117.2   1.3   6.3e-36   2.2e-34       1     225 [.       1     184 [.       1     186 [] 0.98
+
+  Alignments for each domain:
+  == domain 1  score: 117.2 bits;  conditional E-value: 6.3e-36
+                      MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs..lgsdddnnapakRlLRsaeaedddadEERgtlesktakapllekkiiekla 82 
+                                M+l+y++l+++ ++la+s+a+++ag+a+++s  +++ +d +   +R+LRs++ ++ ++ EER         +  l+k+ +ekl+
+  scaffold_30_ORF257006_fr3   1 MHLCYVVLMAVSTFLANSHAVLAAGHATVSSttTNTVNDAHPARQRQLRSYNMNNLED-EERF--------QVKLSKSSLEKLS 75 
+                                ******************************************************9887.****........************* PP
+
+                      MAFFT  83 gkkkkagqeklykkaakaekkkrekrlasfekamkskkellaevtglaaaranelltrsalaarlkqlleklaklvkkveekke 166
+                                ++++ + q++ ++ +a +++++re++l++++++++s+++ll++           +l+rs+l++   + l++++ ++++++++  
+  scaffold_30_ORF257006_fr3  76 QRLQAQIQSQTFNVDATLRRFTRERELQQIATYFASHNGLLGG-----------WLQRSTLDGLRGASLAHMRVVFTQWKTQ-- 146
+                                ****************************************999...........**********************999999.. PP
+
+                      MAFFT 167 keakarlevelskvikkkletklgeealellkklsaaskkekkslltlltklleelaak 225
+                                                      +++e l +l ++++a+kke ++++t++ ++l+++a +
+  scaffold_30_ORF257006_fr3 147 ---------------------GQTLENLTVLLNANPAVKKEYRFVATMYEGFLQMTARR 184
+                                .....................**********************************9876 PP
+
+>> HaRxL51  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  113.1  27.7   1.1e-34     4e-33       1     243 [.       1     262 [.       1     302 [] 0.74
+
+  Alignments for each domain:
+  == domain 1  score: 113.1 bits;  conditional E-value: 1.1e-34
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddad.............EERgtlesktakapllekkiieklagkkkkag 89 
+              MR++yl+l+l++Al++t++aa+s+gq+ep++           +RlLR+++++++dad             EERg    + +++++ +++i++k+ +++k+ +
+  HaRxL51   1 MRVHYLCLALLVALYTTHSAAVSLGQDEPTE-----------HRLLRVEAPGAADADnngnqegiegdtsEERG----GGPFEGFSMSAIFRKILNRFKSIK 87 
+              *******************************...........********************************....************************ PP
+
+    MAFFT  90 qeklykkaakaekkkrekrlasfekamkskkellae.........................................................vtglaaara 134
+              q++l+k+aak+e+++rek+++ +++++++ +++l +                                                         +        
+  HaRxL51  88 QSMLEKAAAKQERLQREKVMEGVSHFRNRIETFLVSftkhedvlsivmawektasleilsnermyieevmkiakrlkaaaavraanlraalyaA-------- 181
+              ************************************************************************6555555555544444444440........ PP
+
+    MAFFT 135 nelltrsalaarlkqlleklaklvkkveekkekeakarlevelskvikkkletklgeealellkklsaaskkekkslltlltklleelaakadllekaahka 236
+                            ++++ +a+++ ++ ++  +               ++   +  ++a+e    ++aa + + +++++++ ++ +e aa+a+++++aa++a
+  HaRxL51 182 -------------DARAAFAARAAADARAAFAA---------------RAATEAAVRAATEAAAAARAATEATARAATEATARAATEAAARAATEAAAAARA 255
+              .............55555555555555555222...............222222223333344444444444444444444444444444444444444444 PP
+
+    MAFFT 237 kqlaakv 243
+              +++aa++
+  HaRxL51 256 AKEAAAA 262
+              4443332 PP
+
+>> HaRxL81  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  113.9   0.0   6.3e-35   2.2e-33       1     115 [.       1     113 []       1     113 [] 0.99
+
+  Alignments for each domain:
+  == domain 1  score: 113.9 bits;  conditional E-value: 6.3e-35
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddad.............EERgtlesktakapllekkiieklagkkkkag 89 
+              MR++yl+l+l++Al++t++aa+s+gq+ep++           +RlLR+++++++dad             EERg    + +++++ +++i++k+ +++k+ +
+  HaRxL81   1 MRVHYLCLALLVALYTTHSAAVSLGQDEPTE-----------HRLLRVEAPGAADADnngnqegiegdtsEERG----GGPFEGFSMSAIFRKILNRFKSIK 87 
+              *******************************...........********************************....************************ PP
+
+    MAFFT  90 qeklykkaakaekkkrekrlasfeka 115
+              q++l+k+aak+e+++rek+++ ++++
+  HaRxL81  88 QSMLEKAAAKQERLQREKVMEGVSHF 113
+              **********************9985 PP
+
+>> HaRxL21  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  113.7   0.1   7.3e-35   2.6e-33       1     209 [.       1     405 [.       1     409 [] 0.90
+
+  Alignments for each domain:
+  == domain 1  score: 113.7 bits;  conditional E-value: 7.3e-35
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs.........lgsdddnnapakRlLRsaeaedddadEERg................tlesktakapllekki 77 
+              MRl +++l++++A+la + ++ss++++++v          ++++++n++++kRlLR+ e ++d   EER+                tl++++ + p+l kki
+  HaRxL21   1 MRLISFALATSTAILARD-TNSSRTRGSTVTnaslpaifrSSVGNHNDVVVKRLLRAREIAAD---EERTprklpsfdkviselfaTLHVEETYPPDLGKKI 98 
+              ****************99.6******************************************9...************************************ PP
+
+    MAFFT  78 ieklagkkkkagqeklykkaakaekkkrekrlasfekamkskkellae..................................vtglaaaranelltrsalaa 145
+              i+kl++++++a  ++++k+++ +++ +++   as +k++ ++  +++e                                  ++++++a+++++l ++ ++ 
+  HaRxL21  99 INKLRTFDREAIKHYYEKQYEDPIMATKKLIEASSLKHQRTHGPFDMEmyrefyhdhlhketwishwvqdglhkaelhpnvvFKMMINAEKRPVLGADSRSL 200
+              ****************************************************************************************************** PP
+
+    MAFFT 146 rlkqlleklaklvkkveekkekeakarlevelskvi.................................................................. 181
+               + + le+l+k++++ +ek+++++ a+l ++ls++i                                                                  
+  HaRxL21 201 FATTDLEALHKYIERFNEKEKSRTPASLRQTLSYCIrdeaglasflsiakqnsinapfvwkeqhrlfmgwighrktidqvadmmkipgqwkdakacpfldtl 302
+              ************************************999999999999999999999999999999999999988888888888888888888888888888 PP
+
+    MAFFT 182 ...........................................................................kkkletklgeealellkklsaaskkek 208
+                                                                                          ++ ++++++ + ++  +++++ + + 
+  HaRxL21 303 igyvtvfaqtypaastdivsclvikfghlyaamligeakevnidvfaelekvlfqswtkggtnplnfdqadffaeITVGADDKALIREHFAEHYRKETPSHL 404
+              888888888888888888888888888888888888877777777777777777777777777777777777777777777777777777777777776666 PP
+
+    MAFFT 209 k 209
+              +
+  HaRxL21 405 M 405
+              5 PP
+
+>> HaRxL55  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  113.6   0.1   8.1e-35   2.9e-33       1     233 [.       1     327 [.       1     329 [] 0.99
+
+  Alignments for each domain:
+  == domain 1  score: 113.6 bits;  conditional E-value: 8.1e-35
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs........lgsdddnnapakRlLRsaeaedddadEERg................................. 61 
+              MR +++ll++ +A++++++ a++ +++++ +        + +dd+ napa+R+LR+++a ++   EER+                                 
+  HaRxL55   1 MRPPIILLAS-TAVSVCITGAPEVTNSSTKEadisssvpFVGDDSINAPANRRLRAHDAVGG---EERApvpssltteilkktelavrklydgtnrpnslsm 98 
+              9999999998.***************************************************...************************************* PP
+
+    MAFFT  62 ....................................................tlesktakapllekkiieklagkkkkagqeklykkaakaekkkrekrlas 111
+                                                                  +l+ +++k p++++++++++ +  ++ +++k+y+  ++ + ++++ +l++
+  HaRxL55  99 hawrsvinadskimkhviavaerknqrvpqqtpngettgddmsglvltaqanHLQGEIDKLPIMKWMTGKTTGELVDVLKEHKFYNTFSYTRVQALTVVLEN 200
+              ****************************************************************************************************** PP
+
+    MAFFT 112 fekamkskkellae......................vtglaaaranelltrsalaarlkqlleklaklvkkveekkekeakarlevelskvikkkletklge 191
+              f++amk+k++l+                        +tg+++++ +++l++s+++++l +ll  l+  +k+++++                 +++l+t +++
+  HaRxL55 201 FNDAMKTKIKLFDTlvgvyggvakyarvlsiakagvLTGKMILPLQTELVKSLHWETLDDLLVLLKLDLKRDSLT-----------------YEALDTVVTC 285
+              ***************************************************************************.................********** PP
+
+    MAFFT 192 ealellkklsaaskkekkslltlltklleelaakadllekaa 233
+              +al+++ + + a   +++ l++++t+++ + a+k+++ e+++
+  HaRxL55 286 AALRYKLSVDDALYATFTGLRAMYTDEIVKDAIKKGRGEIIS 327
+              ************************************998875 PP
+
+>> HaRxL106  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  113.6   0.2   8.2e-35   2.9e-33       1     226 [.       1     281 [.       1     285 [] 0.98
+
+  Alignments for each domain:
+  == domain 1  score: 113.6 bits;  conditional E-value: 8.2e-35
+     MAFFT   1 MRlsyllllla.aAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddadEERg.............tlesktakapllekkiieklagkkk. 86 
+               M ++y+ llla +A++a+++ + s + + + +   +d++n++++R LRsa+ ++    EER              + +++t++a+ + ++ +++l++k++ 
+  HaRxL106   1 MSVRYAGLLLAaVAVSAHINEVNSIVFPGSLH---IDNRNGHVQRDLRSADNGN----EERNailetlsnhlasaFGYLWTKEAQEMTNSAWSALRNKESs 94 
+               889999999988********************...******************9....******************************************* PP
+
+     MAFFT  87 ....kagqeklykkaakaekkkrekrlasfekamkskkellaevtglaaaranelltrsalaarlkqlleklaklvkkveekkekeakarlevelskvi.. 181
+                   ++g +++y  +a+++ ++ e+rla +e++m s++ +l++v++ + +r+    ++++l+  +k+  ++ a++++  e+++++e +a+l ++++++i  
+  HaRxL106  95 lplySEGVAREYIETAALNTLTAEHRLARAEAYMVSMIVALRGVENPESLRNSADNLQQFLINVWKTGKKQPAQVFELLEHVPYEEGNASLVNDSKFAIwm 195
+               ***************************************************************************************************** PP
+
+     MAFFT 182 .........................................kkkletklgeealellkklsaaskkekkslltlltklleelaaka 226
+                                                        + + +++  +ea++l+++l++++k+ k++ l++++k+l++++ + 
+  HaRxL106 196 aymgktfdhqfknwadvqhneqlriegdkekkggpdyvegtESRGKKRGQTEAPDLEPGLTPKQKRLKRMELQRVKKILLNINLMG 281
+               ********************************************************************************998876 PP
+
+>> Plvit013_ORF419765_fr1  Pl. viticola INRA-PV221 WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  111.6   0.0   3.3e-34   1.2e-32       7     243 ..       7     609 ..       1     614 [. 0.98
+
+  Alignments for each domain:
+  == domain 1  score: 111.6 bits;  conditional E-value: 3.3e-34
+                   MAFFT   7 llllaaAllatsdaassagqaepvs.........lgsdddnnapakRlLRsaeaedddad.....EERg.................. 61 
+                             +    +All+ts++   a  +++ s         + s + +n + +R+LRs  +++d        EER+                  
+  Plvit013_ORF419765_fr1   7 VT---TALLITSSIRTGAEADQSDSrhlshhdglAPSSVITNSSPRRYLRSFRKQHDNFSlgaadEERMpvassksvenaftsssee 90 
+                             44...9*******55555555555555*****************************9999*************************** PP
+
+                   MAFFT  62 ...................................................tlesktakapllekkiieklagkkkkagqeklykka 97 
+                                                                                +l++k a + l+++++ +  a+ kk+ g++  ++++
+  Plvit013_ORF419765_fr1  91 aliairkaahltfdlnappeepvtgaleaynivrhedprtftasnpgvsssHLSNKRAAKALTSQEKASSSANPKKTVGRQPKKLRT 177
+                             *************************************************************************************** PP
+
+                   MAFFT  98 akaekkkrekrlasfekamkskkellae........................................................... 125
+                              +++k+++++   s+ ++m+++ +l ++                                                           
+  Plvit013_ORF419765_fr1 178 GAPSKVTKAQSSISRGEVMPAPRTLSKNdvqnvhdlylehlkrnsarfrptkdetremldlingtgnlvpslaktyaqyveelmkmd 264
+                             *************************************************************************************** PP
+
+                   MAFFT 126 ......................................................................................v 126
+                                                                                                                   +
+  Plvit013_ORF419765_fr1 265 seklkelsinyetalkpnlkelleqpsenfkdiqffllrllrlkrwmrmyrdffdfclinsevcsnfsamstlqielqvqkklaksS 351
+                             *************************************************************************************** PP
+
+                   MAFFT 127 tglaaaranelltrsalaarlkqlleklaklvkkveekkekeakarlevelskvi................................ 181
+                              + a++ a + +++s+l+++ +++l++++++v++++++++ +++++ +v+ ++++                                
+  Plvit013_ORF419765_fr1 352 VETALTSAVSGTEESVLTRAERTMLKEVVDAVNRANLEETDKQTIYETVGEVYRGddqltapdlfaliagassskastyymlktpsr 438
+                             *************************************************************************************** PP
+
+                   MAFFT 182 ....................................................................................... 181
+                                                                                                                    
+  Plvit013_ORF419765_fr1 439 pdeikklhlgrpdewsrdrtsitkllkemtlpvekttgqfaesivnedevakittihkafiedsqiryevtlemikkmwkisnwkrg 525
+                             *************************************************************************************** PP
+
+                   MAFFT 182 ......................kkkletklgeealellkklsaaskkekkslltlltklleelaakadllekaahkakqlaakv 243
+                                                   k+ let+lg++++e +kk +++s++ +++ll+l+t++l+ l +++d++ +++ k+++l++++
+  Plvit013_ORF419765_fr1 526 tsdpklstlpghylsryvrrlnKTELETALGSKWVEDVKKNQQVSEDNENYLLELETQYLLVLLETYDKFLPFCLKNRSLCGPL 609
+                             *********************************************************************************997 PP
+
+>> HaRxL53  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  111.7   2.5     3e-34   1.1e-32       1     180 [.       1     237 [.       1     238 [] 0.98
+
+  Alignments for each domain:
+  == domain 1  score: 111.7 bits;  conditional E-value: 3e-34
+    MAFFT   1 MRlsyllllla.aAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddad...EERg.............tlesktakapllekkiieklagkk 85 
+              M ++  l+l+a +Al+  +da+++   + ++s  ++dd++++++R+LR++e + +++    EER+             t + +ta++ l+e+++++kl+gk+
+  HaRxL53   1 MIAPGKLILTAaFALFLLDDADFATATLLLRS--TFDDRTREDARSLRASERAVGKNLkleEERMntstmssvlvnlaTSHPFTAHERLVEMEVLAKLSGKL 100
+              788888999999********************..******************************************************************** PP
+
+    MAFFT  86 kkagqeklykkaakaekkkrekrlasfekamkskkellae...........................................vtglaaaranelltrsala 144
+              +k++++k+++k++k +kkkr  r+ ++ + ++++++l+a+                                           ++ ++++r+++ +++++++
+  HaRxL53 101 TKSDNTKWLNKHVKSSKKKRDARYTQW-VDDTTPEGLEAAlhafdlkhnaaqqtlqefrehfavdqwkklgwdgthkwfedlnSELIGLKRYDWKILNNMYP 201
+              ***************************.************************************************************************** PP
+
+    MAFFT 145 arlkqlleklaklvkkveekkekeakarlevelskv 180
+              ++l+ +l++l++++++ +++++++ +++l+++++ v
+  HaRxL53 202 KELELMLGRLRGFIDDTVANSVYTRYKELHDGVYEV 237
+              ********************************9876 PP
+
+>> scaffold_15_ORF1314961_fr3  H. arabidopsidis WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  111.7   2.5     3e-34   1.1e-32       1     180 [.       1     237 [.       1     238 [] 0.98
+
+  Alignments for each domain:
+  == domain 1  score: 111.7 bits;  conditional E-value: 3e-34
+                       MAFFT   1 MRlsyllllla.aAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddad...EERg.............tlesk 66 
+                                 M ++  l+l+a +Al+  +da+++   + ++s  ++dd++++++R+LR++e + +++    EER+             t + +
+  scaffold_15_ORF1314961_fr3   1 MIAPGKLILTAaFALFLLDDADFATATLLLRS--TFDDRTREDARSLRASERAVGKNLkleEERMntstmssvlvnlaTSHPF 81 
+                                 788888999999********************..************************************************* PP
+
+                       MAFFT  67 takapllekkiieklagkkkkagqeklykkaakaekkkrekrlasfekamkskkellae........................ 125
+                                 ta++ l+e+++++kl+gk++k++++k+++k++k +kkkr  r+ ++ + ++++++l+a+                        
+  scaffold_15_ORF1314961_fr3  82 TAHERLVEMEVLAKLSGKLTKSDNTKWLNKHVKSSKKKRDARYTQW-VDDTTPEGLEAAlhafdlkhnaaqqtlqefrehfav 163
+                                 **********************************************.************************************ PP
+
+                       MAFFT 126 ...................vtglaaaranelltrsalaarlkqlleklaklvkkveekkekeakarlevelskv 180
+                                                    ++ ++++r+++ +++++++++l+ +l++l++++++ +++++++ +++l+++++ v
+  scaffold_15_ORF1314961_fr3 164 dqwkklgwdgthkwfedlnSELIGLKRYDWKILNNMYPKELELMLGRLRGFIDDTVANSVYTRYKELHDGVYEV 237
+                                 **********************************************************************9876 PP
+
+>> HaRxL56  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  110.7   4.2   6.1e-34   2.2e-32       1     208 [.       1     250 [.       1     252 [] 0.97
+
+  Alignments for each domain:
+  == domain 1  score: 110.7 bits;  conditional E-value: 6.1e-34
+    MAFFT   1 MRlsyllllla.aAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddad...EERg..........tlesktakapllekkiieklagkkkka 88 
+              M ++  l+l+a +Al+  +da++    a+++ +++ dd++a+++R+LR++e + d++    EER+          +++ + +++ + e+++i++l+gk++ka
+  HaRxL56   1 MIAPGKLILTAaFALFLLDDADFVTATATLRLRSTLDDRTAEGARSLRASERAVDKNLkleEERMnvsallpavgLRNQHAPDELTAEMAVIAQLSGKSTKA 102
+              788888999999****************************************************************************************** PP
+
+    MAFFT  89 gqeklykkaakaekkkrekrlasfekamkskkellae..................................................vtglaaaranelltr 140
+              ++ k+++++ak+++kk+e r+a+++ a+ ++++l a+                                                   +g++  +++++lt+
+  HaRxL56 103 DNIKWLANHAKLNRKKKESRYAEWYYARLTHDQLKAAytasgmdpkihsgveemleeylkyssvsllkaagwnqekmsikawldgveKRGGKKEYHEWMLTH 204
+              ****************************************************************************************************** PP
+
+    MAFFT 141 salaarlkqlleklaklvkkveekkekeakarlevelskvikkkletklgeealellkklsaaskkek 208
+              ++ ++rl+q l+++ + vk                      k++++  ++e++  +l  ls++ kk+ 
+  HaRxL56 205 RFSYDRLRQALQSAGCDVK----------------------KERVALTVLENYNSYLIDLSPTLKKGS 250
+              *******************......................888889999999999999999999875 PP
+
+>> scaffold_55_ORF902342_fr2  H. arabidopsidis WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  109.0   4.9     2e-33     7e-32       1     241 [.       1     195 [.       1     196 [] 0.99
+
+  Alignments for each domain:
+  == domain 1  score: 109.0 bits;  conditional E-value: 2e-33
+                      MAFFT   1 MRlsyllllla.aAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddadEERg...................... 61 
+                                MRlsyl++l++  All+++d+as+ ++++       +++nap++RlLR++++e     EER                       
+  scaffold_55_ORF902342_fr2   1 MRLSYLRVLSMgGALLFAADLASAVSESKGAP----APENAPTTRLLRGDDSE-----EERLsfkgiggwfgksksfkqeeelv 75 
+                                ********************************....*****************.....************************** PP
+
+                      MAFFT  62 tlesktakapllekkiieklagkkkkagqeklykkaakaekkkrekrlasfekamkskkellaevtglaaaranelltrsalaa 145
+                                ++es+++k+++++ +i    +++k+++++e+l+k++++a+++k++k+++s+e+++k++++++a+                    
+  scaffold_55_ORF902342_fr2  76 LIESILQKSGTNQVEI----NTEKSREVTESLFKSPEFATWSKKTKKTKSTEDQAKEYDKIVAH-------------------- 135
+                                ****************....********************************************.................... PP
+
+                      MAFFT 146 rlkqlleklaklvkkveekkekeakarlevelskvikkkletklgeealellkklsaaskkekkslltlltklleelaakadll 229
+                                                                     +k++t++g++   ++ + ++++ +++++ll+++ +++++l+ k++++
+  scaffold_55_ORF902342_fr2 136 ------------------------------------LRKKYTDKGARKIIMFMGSDKEVGEIQNNLLQASLRADSTLRLKREAE 183
+                                ....................................************************************************ PP
+
+                      MAFFT 230 ekaahkakqlaa 241
+                                ekaa++a+++a+
+  scaffold_55_ORF902342_fr2 184 EKAAVQALARAK 195
+                                *******98875 PP
+
+>> HaRxL64  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  108.6   0.0   2.7e-33   9.5e-32       1     212 [.       1     198 [.       1     201 [] 0.98
+
+  Alignments for each domain:
+  == domain 1  score: 108.6 bits;  conditional E-value: 2.7e-33
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs.....lgsdddnnapakRlLRsaeaedddadEERgtlesktakapllekkiieklagkkkkagqeklykka 97 
+              M +++lll++a++ +++ d++++++ ++pv+     l+++++++ ++kR+LR+a a++++a+EERg++ +++++ +lle+++i+kl+g+ + ++ +++y   
+  HaRxL64   1 MTKAFLLLVPALIASSSGDTHLAPVAGKPVKgtmsnLDPANQSKLDDKRRLRVAGATREYATEERGFMATGEDELKLLEQPLIAKLVGDPEDGVSTSMY--- 99 
+              99*************************************************************************************************... PP
+
+    MAFFT  98 akaekkkrekrlasfekamkskkellaevtglaaaranelltrsalaarlkqlleklaklvkkveekkekeakarlevelskvi.................. 181
+                                                    +++  ++ ++++ q ++k++++v+k+++++ +++++++++el+k++                  
+  HaRxL64 100 --------------------------------------SRVADWFSTGIWNQEVPKVKPIVDKDQIAEGMIWNGASHDELYKAGitskvyrqalfdgldvks 163
+              ......................................999************************************************************* PP
+
+    MAFFT 182 ....kkkletklgeealellkklsaaskkekksll 212
+                  k+k++++  ++a+e + + +++ + + +sl+
+  HaRxL64 164 ptylKDKKQVDIRCRAYENFRSVQPHLQAYIRSLH 198
+              ***************************99888776 PP
+
+>> HaRxL132  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   99.8   0.0   1.3e-30   4.7e-29       1     194 [.       1     179 [.       1     193 [. 0.90
+
+  Alignments for each domain:
+  == domain 1  score: 99.8 bits;  conditional E-value: 1.3e-30
+     MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs.....lgsdddnnapakRlLRsaeaedddadEERgtlesktakapllekkiieklagkkkkagqeklykk 96 
+               M +++lll++a++ +++ d++++++ ++pv+     l+++++++ ++kR+LR+a a++++a+EERg++ +++++ +lle+++i+kl+g+ + ++ +++y  
+  HaRxL132   1 MTKAFLLLVPALIASSSGDTHLAPVAGKPVKgtmsnLDPANQSKLDDKRRLRVAGATREYATEERGFMATGEDELKLLEQPLIAKLVGDPEDGVSTSMY-- 99 
+               99*************************************************************************************************.. PP
+
+     MAFFT  97 aakaekkkrekrlasfekamkskkellaevtglaaaranelltrsalaarlkqlleklaklvkkveekkekeakarlevelskvi................ 181
+                                                      +++  ++ ++++ q ++k++++v+kv+++k +++++++++el+ +                 
+  HaRxL132 100 ---------------------------------------SRVADWFGTGIWNQEVPKVKPIVDKVQIAKNMIWNGASHDELYNADithkvhkdalyddivl 161
+               .......................................999***************************************99998888886666666666 PP
+
+     MAFFT 182 .....kkkletklgeeal 194
+                     +  +  +  +a+
+  HaRxL132 162 fkipkDELAQLTVRQKAY 179
+               666655555555555555 PP
+
+>> HaRxL79  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   98.4   4.3   3.4e-30   1.2e-28       1     223 [.       1     198 [.       1     199 [. 0.97
+
+  Alignments for each domain:
+  == domain 1  score: 98.4 bits;  conditional E-value: 3.4e-30
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs.....lgsdddnnapakRlLRsaeaedddadEERgtlesktakapllekkiieklagkkkkagqeklykka 97 
+              M +++lll+++++ +a sda ++++ +++ +     +++++ +++++kR+LRs  ++ ++adEER+          ll+ +i+e l++k+k++ +       
+  HaRxL79   1 MTKCSLLLVPFLVAIAVSDALPARVAGTLPQsatsvQDKATESTVSGKRALRSKKDTKGAADEERA----------LLSPSILEPLSTKMKSSTD------- 85 
+              99*********88888899***********************************************..........*******************....... PP
+
+    MAFFT  98 akaekkkrekrlasfekamkskkellaevtglaaaranelltrsalaarlkqlleklaklvkkveekkekeakarlevelskvikkkletklgeealellkk 199
+                  +++++++ asf+++  s+kel  +   + +  + e+l+r++++ + + ++  +++l+ +  ++k+++ + +l+       +++l++++++e+le++ k
+  HaRxL79  86 ----WMAQTRKGASFSVSGVSQKELGES---KDVVVRLENLQRDFQKSTEQMTIDMARDLTFSGATRKVGRGITWLPL------NRVLQDRKYREWLETMSK 174
+              ....*********************999...***********************************************......****************** PP
+
+    MAFFT 200 lsaaskkekkslltlltklleela 223
+              ++a++ k +++++++ +++++ ++
+  HaRxL79 175 RDAYAAKLEELIAAAKKRVDGINP 198
+              **************9999987665 PP
+
+>> HaRxL17  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   96.0   9.8   1.9e-29   6.6e-28       4     227 ..       5     304 ..       1     305 [] 0.97
+
+  Alignments for each domain:
+  == domain 1  score: 96.0 bits;  conditional E-value: 1.9e-29
+    MAFFT   4 sylllllaaAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddadEERg..................tlesktakapllekkiieklagkkkk 87 
+               +++l +++++l+ +d+as ++ +e+ s+g+d+d+ + a+RlLR+a+ +++ + EER+                   +++++  a ++++ + ++ +++++ 
+  HaRxL17   5 LWFALIASVVFLVLVDLASGLNGLETLSSGADVDELTTATRLLRAAHLDRKLS-EERAfisgesigswwtkvtewlRVKFELIIAYIKQLRVKSNDVKDDAA 105
+              589***********************************************999.************************************************ PP
+
+    MAFFT  88 agqeklykkaakaekkkrekrlasfekamkskkellae..................................................vtglaaaranellt 139
+              +++++++k +a+a+k +r+k +as++++ +++ +++a+                                                  ++++++a+ +++l 
+  HaRxL17 106 TNDAAHAKDDAAANKAARAKDDASRATYEAARANYEAArayddatraqdvaaleaaraieatdiaaytganaeyeqsmflngfvktidLHNEKNAPIMTRLN 207
+              ****************************************************************************************************** PP
+
+    MAFFT 140 rsalaarlkqlleklaklvkkveekkekeakarlevelskvi.................kkkletklgeealellkklsaaskkekkslltlltklleelaa 224
+              +s+ +a+ +++++++a+ v++ +++        l v  ++++                 k+++e+ l+   ++ +++l+++++++kk+++  l ++ ++++a
+  HaRxL17 208 KSLDEAKKSSTFREIADGVNESKVA--------LVVHEKQDGyllwilhlkwaveakspKDVVERILKDLGTHDVPHLQERAEQVKKAYTIFLLYVERMSRA 301
+              ********************99999........55555555577788999**************************************************** PP
+
+    MAFFT 225 kad 227
+              +++
+  HaRxL17 302 THP 304
+              986 PP
+
+>> HaRxL8  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   93.9   1.7   8.2e-29   2.9e-27       1     221 [.       1     178 [.       1     179 [] 0.96
+
+  Alignments for each domain:
+  == domain 1  score: 93.9 bits;  conditional E-value: 8.2e-29
+   MAFFT   1 MRlsyllllla.aAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddadEERg......................tlesktakapllekkiiek 80 
+             MRlsyl++l++  All+++d+as+ ++++       +++nap++RlLR+++++     EER                       ++e++++k++l +  +++ 
+  HaRxL8   1 MRLSYLRVLSMgGALLFAADLASAVSESKGAP----APENAPTTRLLRGDDSG-----EERLsfkgiggwfgksksfkqekelvSIENILQKSGLDRVDLPKI 94 
+             ********************************....*****************.....******************************************998 PP
+
+   MAFFT  81 lagkkkkagqeklykkaakaekkkrekrlasfekamkskkellaevtglaaaranelltrsalaarlkqlleklaklvkkveekkekeakarlevelskvikk 183
+              +++kk  ++++l+k++++a+++k++k+++s+e+++k+++++la+                                                         +
+  HaRxL8  95 -VDMKKLREEAELFKSPKFATWSKKTKKTKSTEDQAKEYDKILAH--------------------------------------------------------LR 140
+             .77777777778*********************************........................................................9* PP
+
+   MAFFT 184 kletklgeealellkklsaaskkekkslltlltkllee 221
+             k++t  g+++  ++ + ++++++++k+ll+++++++++
+  HaRxL8 141 KKYTEEGAKRIIVVLGEDEKVREIQKNLLQASKRADST 178
+             *********************************99987 PP
+
+>> HaRxL14  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   92.9   0.2   1.6e-28   5.7e-27       1     126 [.       1     146 [.       1     170 [. 0.91
+
+  Alignments for each domain:
+  == domain 1  score: 92.9 bits;  conditional E-value: 1.6e-28
+    MAFFT   1 MRlsyllllla.aAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddadEERg......................tlesktakapllekkiie 79 
+              MRlsyl++l++  All+++d+as+ ++++       +++nap++RlLR++++e     EER                       ++es+++k+++++ +i  
+  HaRxL14   1 MRLSYLRVLSMgGALLFAADLASAVSESKGAP----APENAPTTRLLRGDDSE-----EERLsfkgiggwfgksksfkqeeelvLIESILQKSGTNQVEI-- 91 
+              ********************************....*****************.....******************************************.. PP
+
+    MAFFT  80 klagkkkkagqeklykkaakaekkkrekrlasfekamkskkellae..........v 126
+                +++k+++++e+l+k++++a+++k++k+++s+e+++k++++++a+           
+  HaRxL14  92 --NTEKSREVTESLFKSPEFATWSKKTKKTKSTEDQAKEYDKIVAHlrkkytdkgrQ 146
+              ..********************************************66444444440 PP
+
+>> HaRxL3  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   89.4   4.6     2e-27   7.1e-26       1     208 [.       1     518 []       1     518 [] 0.98
+
+  Alignments for each domain:
+  == domain 1  score: 89.4 bits;  conditional E-value: 2e-27
+   MAFFT   1 MRlsylllllaaAllatsd..........aassagqaepvs......lgsdddnnapakRlLRsaeaedddadEERg.......................... 61 
+             MR++ +++l+++A l+  +          ++ss+++a+++        +s+++++ + kRlLRsa +      EER+                          
+  HaRxL3   1 MRIYAAVVLPCTAYLCRGSpalhcvpnvhTVSSRTSASMTMmsvslaEESTSVDDEKNKRLLRSAKTSST---EERTsdvikseegikerelgvikseegiee 100
+             **********************************************************************...888888888888888888888888888888 PP
+
+   MAFFT  62 ....................................tlesktakapllekkiieklagkkkkagqeklykkaakaekkkrekrlasfekamkskkellae... 125
+                                                 ++ +kt++ pl+++++i++++++  +a++ ++++  +k+ +++++k + ++ k++++k+  l     
+  HaRxL3 101 rtldvsklaeeaesllakpisffrarswqqqqltseEVLAKTSRIPLNKSPVISTTVDENVVAHAREFWNGLSKPDMLALIKLFVERTKKNPDKNLSLFDmls 203
+             88***************************************************************************************************** PP
+
+   MAFFT 126 ...........................................................................................vtglaaaranel 137
+                                                                                                        +++++ +  +++
+  HaRxL3 204 aiygdinvtkmfaaakslddfrgraakklldeklnaimrrpcsvdrfvdvynikgddlftsslwkvmllkdfirksnaylrrhitladtlvTAYGGEKGLMRV 306
+             ******************************************************************************************************* PP
+
+   MAFFT 138 ltrsalaarlkqlleklaklvkkveekkekeakarlevelskvi........................................................... 181
+             l++ + +a+++++l ++ak + ++++++ ++++     e+ kv+                                                           
+  HaRxL3 307 LLKLDNDAEARHVLDEIAKRWYRKNLSVDGTMQLLELSEVDKVFdnrrvhyvegllkqcrkkegnqdweddfinadfkisdhtreeyidefmasfykketvdy 409
+             ******************************************************************************************************* PP
+
+   MAFFT 182 ..................................................................................kkkletklgeealellkklsa 202
+                                                                                               ++ ++++l++e ++ +k++++
+  HaRxL3 410 vkalvdfyddktlavmilkahssaegdaemtatirkansmlfryasdgervpkalnedeiaaevgplddvqradlhsfvfryNTLVNRRLASEEKKAKKRAAK 512
+             ******************************************************************************************************* PP
+
+   MAFFT 203 askkek 208
+             ++ +++
+  HaRxL3 513 NKSNHQ 518
+             999987 PP
+
+>> scaffold890_size14943_ORF819520_fr6  Pe. tabacina WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   89.5   0.3   1.9e-27   6.5e-26       1     226 [.       1     174 []       1     174 [] 0.97
+
+  Alignments for each domain:
+  == domain 1  score: 89.5 bits;  conditional E-value: 1.9e-27
+                                MAFFT   1 MRlsyllllla.aAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddadEERgtlesktakapll 73 
+                                          MR+  +l +++ + ll+tsd++s++ +++++s   +++++ +a R+LR+ +  d +  EERg     ++++ ++
+  scaffold890_size14943_ORF819520_fr6   1 MRVVDILSVVVvTKLLVTSDVFSTPANYSTHS--LISVDTPDAVRALRVGDESDIQ--EERG-----LSFVDPM 65 
+                                          998888888888********************..********************99..****.....******* PP
+
+                                MAFFT  74 ekkiieklagkkkkagqeklykkaakaekkkrekrlasfekamkskkellaevtglaaaranelltrsalaarl 147
+                                             ++ + a+  +k ++ ++++k+a ++k+++++rl +fe + ++                           + 
+  scaffold890_size14943_ORF819520_fr6  66 LRYTPGTAAHGAAKVAEIAEAAKVAEIAKVAKIERLLQFELISPY---------------------------GR 112
+                                          ***************************************999998...........................** PP
+
+                                MAFFT 148 kqlleklaklvkkveekkekeakarlevelskvikkkletklgeealellkklsaaskkekkslltlltkllee 221
+                                          k+ ++ + k   k+++                  k+ l+ k+ +e+++ +  +  ++kk +k++l+++t+l++e
+  scaffold890_size14943_ORF819520_fr6 113 KEYISVMLKTRLKWDVI-----------------KRLLANKVEPEYFKKFFLMYGEKKKSFKWTLEAYTSLYKE 169
+                                          *****************.................**************************************** PP
+
+                                MAFFT 222 laaka 226
+                                          la+ka
+  scaffold890_size14943_ORF819520_fr6 170 LAIKA 174
+                                          *9985 PP
+
+>> Peff_R13_v2-185_ORF275770_fr6  Pe. effusa WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   70.4   0.0   1.2e-21   4.3e-20       1     212 [.       1     174 [.       1     177 [] 0.93
+
+  Alignments for each domain:
+  == domain 1  score: 70.4 bits;  conditional E-value: 1.2e-21
+                          MAFFT   1 MRlsylllllaaAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddad...EERgtlesktakapllekki 77 
+                                    MR s+++ll  + l++ s+++s+++ a+++ ++++d  +++ +R+LRsa +++++ d   EER+                
+  Peff_R13_v2-185_ORF275770_fr6   1 MRTSWTILLHGVSLCIGSCVVSESTVATTSYQNVYDAAKVSSGRSLRSAVKDREATDavdEERA---------------- 64 
+                                    ****************************************************************................ PP
+
+                          MAFFT  78 ieklagkkkkagqeklykkaakaekkkrekrlasfekamkskkellae.vtglaaaranelltrsalaarlkqlleklak 156
+                                                                            +k+ ++ + ++ ++ + +n++l+++++  + +++l k  +
+  Peff_R13_v2-185_ORF275770_fr6  65 ---------------------------------------GDKYPFIEGlNELKIPLLSNRELLAFLRGVDERNKLTKFIG 105
+                                    .......................................33333333367777888888********************* PP
+
+                          MAFFT 157 lvkkveekkekeakarlevelskvi.............kkkletklgeealellkklsaaskkekksll 212
+                                    l ++  +++e+ a +    + ++ +             +k ++tk+++++ ++l+k ++++kke +s +
+  Peff_R13_v2-185_ORF275770_fr6 106 LRNDRLITPEEFADGLVKGGITPTWfrnyikleelndkEKDIWTKFLLHYEQHLYKGPEEKKKEATSST 174
+                                    ***************************************************************998766 PP
+
+>> HaRxL58  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   64.2   0.1     1e-19   3.5e-18       1     193 [.       1     162 [.       1     166 [. 0.95
+
+  Alignments for each domain:
+  == domain 1  score: 64.2 bits;  conditional E-value: 1e-19
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs.........lgsdddnnapakRlLRsaeaedddad....EERg...............tlesktakaplle 74 
+              M+l+y++++++aAll++s+++++ag++ +v          ++ +dd ++ ++RlLR +++++ +++    EER+                  + ++  p+++
+  HaRxL58   1 MHLAYTAVATLAALLSCSHSVPTAGDPRAVLkhdvslvarGTDGDDYRVNTNRLLRDSHVQGTSEEalllEERTgpgpvetagvsiakgIKVVSEKVGPIVD 102
+              ****************************************************************************************999999999999** PP
+
+    MAFFT  75 kkiieklagkkkkagqeklykkaakaekkkrekrlasfekamkskkellaevtglaaaranelltrsalaarlkqlleklaklvkkveekkekeakarleve 176
+              k+++e                                                             ++++++l + l++++ +v k    +  ++k+ lev+
+  HaRxL58 103 KHLGEL-----------------------------------------------------------GAVTSEILIHELKQKVSFVGKLLKLLGPIKKMLLEVP 145
+              ***999...........................................................788999999999999999999999************* PP
+
+    MAFFT 177 lskvikkkletklgeea 193
+              ++k i+k++++ +g + 
+  HaRxL58 146 AFKKIEKWFNKMTGGKP 162
+              **********9999876 PP
+
+>> HaRxL52  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   64.3   0.1     9e-20   3.2e-18       1     199 [.       1     127 [.       1     128 [] 0.98
+
+  Alignments for each domain:
+  == domain 1  score: 64.3 bits;  conditional E-value: 9e-20
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs........lgsdddnnapakRlLRsaeaedddadEERgtlesktakapllekkiieklagkkkkagqekly 94 
+              MR+++ +ll +aAl++ +++ ++++++e++          +s+ dn+++++R+LR+ +a ++d+ EER+                                 
+  HaRxL52   1 MRIHVRVLLGVAALVVGIHTTVALVRTETTNedtqlsgrIHSTGDNDVSCRRFLRTNDAHAKDE-EERV--------------------------------- 68 
+              **************************************************************99.****................................. PP
+
+    MAFFT  95 kkaakaekkkrekrlasfekamkskkellaevtglaaaranelltrsalaarlkqlleklaklvkkveekkekeakarlevelskvi.....kkkletklge 191
+                                                                 ++k++ ++++k+++k +++   +++  l +++ +v+      k+l++k ++
+  HaRxL52  69 ---------------------------------------------------DTKAVSAWVQKVLSKLKTSALIDWHLILDHDPGYVRgkypnDKVLGDKYYA 119
+              ...................................................9************************************************** PP
+
+    MAFFT 192 ealellkk 199
+              ++ +++++
+  HaRxL52 120 RWADIKYR 127
+              **998876 PP
+
+>> HaRxL30  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   59.3   9.4   3.1e-18   1.1e-16       1     223 [.       1     199 [.       1     200 [. 0.93
+
+  Alignments for each domain:
+  == domain 1  score: 59.3 bits;  conditional E-value: 3.1e-18
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs.....lgsdddnnapakRlLRsaeaedddadEERgtlesktakapllekkiieklagkkkkagqeklykka 97 
+              M +++lll+++++ +a sda +++  +++ +     +++++ +++++kR+L s e++ ++adEER+          l++ + +e l++k+k++ +       
+  HaRxL30   1 MTKCSLLLVPFLVAIAVSDALPARAAGTLPQsatsvQDKATESTVSGKRALQSKEDTKGAADEERA----------LISPSRLEPLSTKMKSSTD------- 85 
+              99*********888888999999999999999999*******************************..........*******************....... PP
+
+    MAFFT  98 akaekkkrekrlasfekamkskkellaevtglaaaranelltrsalaarlkqlleklaklvkkveekkekeakarlevelskvikkkletklgeealellkk 199
+                  +++++++ asf +++ ++kel+ +   + a  + e+l+r++++ + +  +e +++l+ +  ++k+++  +     + +  +++l+ ++ +e le++ k
+  HaRxL30  86 ----WMAQTRKGASFGVSRMRQKELVES---KDAVVRLENLQRNFQKSTERMIIEMARDLTFSGATRKVGRREIT----WLPL-NRVLQNRKDRELLETMSK 175
+              ....*********************777...************************************55444433....3333.****************** PP
+
+    MAFFT 200 lsaaskkekkslltlltklleela 223
+              ++a++ k +++++++ +k++  +a
+  HaRxL30 176 RDAYAAKLEELIAAAKKKVDDITA 199
+              ***************999987665 PP
+
+>> HaRxL131  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   56.4   0.0   2.3e-17   8.1e-16       1     215 [.       1     127 [.       1     129 [] 0.97
+
+  Alignments for each domain:
+  == domain 1  score: 56.4 bits;  conditional E-value: 2.3e-17
+     MAFFT   1 MRlsylllllaaAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddadEERgtlesktakapllekkiieklagkkkkagqeklykkaakae 101
+               MR++++l+ ++aA +a++ a+++ +++++v+   d++n+  a+R LR++ + ++   EERg                                        
+  HaRxL131   1 MRFRVVLIPFVAASIANC-ANVTGVDPQSVE---DVTNKFLAARGLRVQSDPHQ---EERG---------------------------------------- 54 
+               **********99999999.9***********...********************...****........................................ PP
+
+     MAFFT 102 kkkrekrlasfekamkskkellaevtglaaaranelltrsalaarlkqlleklaklvkkveekkekeakarlevelskvikkkletklgeealellkklsa 202
+                                                           +++ ++ek+ +++++ +++++++  ++++v++s  + + ++ + ++ea+ +++  ++
+  HaRxL131  55 -----------------------------------------GVPGVSGVVEKAEEVMSDIVHTPQNHVVINTYVGHSTPVARSVHPPPAPEAPAVHPPTAP 114
+               .........................................89********************************************************** PP
+
+     MAFFT 203 askkekkslltll 215
+               a+++++++++t+ 
+  HaRxL131 115 AAPPTHGTAETPN 127
+               ********99975 PP
+
+>> HaRxL77  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   54.7   0.1   7.6e-17   2.7e-15       1     203 [.       1     124 [.       1     128 [. 0.92
+
+  Alignments for each domain:
+  == domain 1  score: 54.7 bits;  conditional E-value: 7.6e-17
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddad.........EERgtlesktakapllekkiieklagkkkkagqekl 93 
+              MR+  ++ +l  +ll+t+d+++++g+  ++s     ++ ++++R+LRs +++d + d         EER                                 
+  HaRxL77   1 MRWINIVQALTIVLLSTTDIVAASGNKLTTS-----PTATDGHRQLRSLTTTDRQVDeptdvlatnEERL-------------------------------- 65 
+              *******************************.....**********************************................................ PP
+
+    MAFFT  94 ykkaakaekkkrekrlasfekamkskkellae...vtglaaaranelltrsalaarlkqlleklaklvkkveekkekeakarlevelskvikkkletklgee 192
+                                             e   ++ l++ ++ne++ ++a++a+++  +e ++k+                        k+++++k+g++
+  HaRxL77  66 -------------------------------EtpiLRSLGVDQTNEVVSQAAQTAGIPPGTEVVTKYY-----------------------KNGVKQKVGRW 113
+              ...............................55556779*****************************.......................77777788888 PP
+
+    MAFFT 193 alellkklsaa 203
+              ++ l+ + +a+
+  HaRxL77 114 FHNLVGEGPAR 124
+              88887777765 PP
+
+>> scaffold_43_ORF322644_fr2  Ph. cinnamomi WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   54.2   1.5   1.1e-16     4e-15       1     227 [.       1     140 [.       1     141 [] 0.93
+
+  Alignments for each domain:
+  == domain 1  score: 54.2 bits;  conditional E-value: 1.1e-16
+                      MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs...lgsdddnnapakRlLRsaeaedddadEERgtlesktakapllekkiiekl 81 
+                                MR+s++ +l  +All++++ ++sa +a  vs   ++s+ ++ ++ +R+LR+a++ed    EER+                    
+  scaffold_43_ORF322644_fr2   1 MRASVVFVL--LALLVCCNGIASAERAVKVStthTDSIKTRIGSRRRNLRGAAVED----EERA-------------------- 58 
+                                788777777..799999999999999999999************************....****.................... PP
+
+                      MAFFT  82 agkkkkagqeklykkaakaekkkrekrlasfekamkskkellaevtglaaaranelltrsalaarlkqlleklaklvkkveekk 165
+                                                                                            +la+r+ ++++++  l+++ve ++
+  scaffold_43_ORF322644_fr2  59 ----------------------------------------------------------LETLAERVTSMFKRNPSLSRQVENVQ 84 
+                                ..........................................................677999******************** PP
+
+                      MAFFT 166 ekeakarlevelskvikkkletklgeealellkklsaaskkekkslltlltklleelaakad 227
+                                ++ a+ ++ +      k +l  k +++   ++ +lsa+s k++k++  ++  l+ + + +++
+  scaffold_43_ORF322644_fr2  85 KNPAIVKSLE------KATLTEKSSSKLRAYFARLSANSSKVQKFFIFATILLFATGVVVTW 140
+                                **********......99*****************************999999988887777 PP
+
+>> HaRxL65  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   53.1   0.1   2.4e-16   8.6e-15       1     226 [.       1     146 [.       1     148 [] 0.96
+
+  Alignments for each domain:
+  == domain 1  score: 53.1 bits;  conditional E-value: 2.4e-16
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs.....lgsdddnnapakRlLRsaeaedddadEERgtlesktakapllekkiieklagkkkkagqeklykka 97 
+              M +++lll la+++++ s+a +  +++ p++     lg+++++ +++kR LR+a + +++++EERg                                    
+  HaRxL65   1 MAKRILLLGLALVVSTGSGAPMDHSSTRPSKlsmtdLGKAAQSETDDKRMLRVAITFGEANREERG------------------------------------ 66 
+              88999999999*******************************************************.................................... PP
+
+    MAFFT  98 akaekkkrekrlasfekamkskkellaevtglaaaranelltrsalaarlkqlleklaklvkkveekkekeakarlevelskvikkkletklgeealellkk 199
+                                                            ++ +++l+ek++ +vk+v ++k +++  +  ++       + ++ +++++ +  ++
+  HaRxL65  67 --------------------------------------------KPEGLVPSLVEKAVAVVKQVISSKPVKDVEAGGTD-----SVASKISNSLNMSPSSPE 119
+              ............................................67888999***********************9999.....799*************** PP
+
+    MAFFT 200 lsaaskkekkslltlltklleelaaka 226
+              +s+++k+ +  ++++lt+++ee+++ +
+  HaRxL65 120 KSPTHKPLNSKAESGLTGIWEESWFLN 146
+              ***********************9865 PP
+
+>> HaRxL80  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   52.2   0.2   4.5e-16   1.6e-14       1     164 [.       1     107 [.       1     127 [. 0.91
+
+  Alignments for each domain:
+  == domain 1  score: 52.2 bits;  conditional E-value: 4.5e-16
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs....lgsdddnnapakRlLRsaeaedddad....EERgtlesktakapllekkiieklagkkkkagqekly 94 
+              MR+++++ ++a A +a+s+++++++ + p +    l+ d+ ++++++R+LR++e+++++ +    EER+                                 
+  HaRxL80   1 MRFTVAAFAAA-AAIACSTSDVTPVPGAPYRsptlLTRDALHDGKGARFLRGYETDAAAINnnnaEERS--------------------------------- 68 
+              9*******995.555555579****999999**************************************................................. PP
+
+    MAFFT  95 kkaakaekkkrekrlasfekamkskkellaevtglaaaranelltrsalaarlkqlleklaklvkkveek 164
+                                             vt+l a++ n+ l+++ l+a++k++++ +++l+++  ++
+  HaRxL80  69 -------------------------------VTALSALHPNPTLKNKELPAAFKAPIRFVVGLIRRIGAE 107
+              ...............................*********************************998877 PP
+
+>> scaffold_10_ORF409119_fr1  Ph. capsici WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   49.8   0.1   2.4e-15   8.5e-14       1     206 [.       1     113 [.       1     114 [] 0.97
+
+  Alignments for each domain:
+  == domain 1  score: 49.8 bits;  conditional E-value: 2.4e-15
+                      MAFFT   1 MRlsylllllaaAllatsd.aassagqaepvslgsdddnnapakRlLRsaeaedddadEERgtlesktakapllekkiieklag 83 
+                                MR++ +++++a+A+++++  a+++a +a ++     d++na+  R+LRs++++     EER+                      
+  scaffold_10_ORF409119_fr1   1 MRFFMIAAVAAFAFASSCEtAIAEAPNAFLID----DNTNAVFSRYLRSTQTDS----EERA---------------------- 54 
+                                ***********9999999889999*******9....******************....****...................... PP
+
+                      MAFFT  84 kkkkagqeklykkaakaekkkrekrlasfekamkskkellaevtglaaaranelltrsalaarlkqlleklaklvkkveekkek 167
+                                                                                               + q+le+  ++v +v +k ++
+  scaffold_10_ORF409119_fr1  55 ---------------------------------------------------------------IAQVLESEDRAVANVMIKYQS 75 
+                                ...............................................................99******************* PP
+
+                      MAFFT 168 eakarlevelskvikkkletklgeealellkklsaaskk 206
+                                +++a+++ ++ k  + ++  ++g++ +++++kl++ +++
+  scaffold_10_ORF409119_fr1  76 LYRAKITPKQAKL-MLGVSGDVGHCVPKMVPKLPKSARR 113
+                                **********999.*********************9987 PP
+
+>> HaRxL69  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   49.1   0.0   3.9e-15   1.4e-13       1     180 [.       1     109 [.       1     112 [. 0.97
+
+  Alignments for each domain:
+  == domain 1  score: 49.1 bits;  conditional E-value: 3.9e-15
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs..lgsdddnnapakRlLRsaeaedddadEERgtlesktakapllekkiieklagkkkkagqeklykkaaka 100
+              MR++y++++++aA+++++   + a ++ +    + +  ++ +p+ R+LR++++ ++   EER+                                       
+  HaRxL69   1 MRINYFVVVSFAAIASMTAEGVKAIEPVVPLvhDITKYWHGVPVDRSLRTHQVRGY---EERV--------------------------------------- 60 
+              *************************999999*************************...****....................................... PP
+
+    MAFFT 101 ekkkrekrlasfekamkskkellaevtglaaaranelltrsalaarlkqlleklaklvkkveekkekeakarlevelskv 180
+                                             ++ ++ l+  a+ +r++q+++++ +++ ++++ +e+++  +l+ + s+v
+  HaRxL69  61 -------------------------------GNLGGSLEVVAFFDRISQPAKSIEDKAANADSILEHLTEDKLFGGISLV 109
+              ...............................89*****************************************999887 PP
+
+>> HaRxL133  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   49.4   0.0   3.3e-15   1.2e-13       1      66 [.       1      80 [.       1      91 [] 0.81
+
+  Alignments for each domain:
+  == domain 1  score: 49.4 bits;  conditional E-value: 3.3e-15
+     MAFFT  1 MRlsyllllla.aAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddadEERg......................tlesk 66
+              MRlsyl++l++  All+++d+as+ ++++       +++nap++RlLR+++++     EER                       ++e +
+  HaRxL133  1 MRLSYLRVLSMgGALLFAADLASAVSESKGAP----APENAPTTRLLRGDDSG-----EERLsfkgiggwigksgsfkqdkevrSIEDI 80
+              ********************************....*****************.....****777666666666665555555555555 PP
+
+>> HaRxL18  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   47.2   0.2   1.5e-14   5.3e-13       1     222 [.       1     143 [.       1     143 [. 0.98
+
+  Alignments for each domain:
+  == domain 1  score: 47.2 bits;  conditional E-value: 1.5e-14
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddad...................EERgtlesktakapllekkiieklag 83 
+              MR+++++++ +++l+++ ++++ ++                  R+LR  +a+++++d                   EERg                      
+  HaRxL18   1 MRATVIVAFGVLTLFTNNGVVAHRS-----------------PRNLRRVAAAGEENDvrmkalipttsisttfepeEERG---------------------- 63 
+              *******************999999.................9*************************************...................... PP
+
+    MAFFT  84 kkkkagqeklykkaakaekkkrekrlasfekamkskkellaevtglaaaranelltrsalaarlkqlleklaklvkkveekkekeakarlevelskvi...k 182
+                                                                            ++  l+ekl++++k+v +k++++ +a+ ++++  ++   k
+  HaRxL18  64 --------------------------------------------------------------ITGGLTEKLRGFLKDVYLKRYARLQAANMNQAIAIKglqK 103
+              ..............................................................********************************9999**** PP
+
+    MAFFT 183 kkletklgeealellkklsaaskkekkslltlltklleel 222
+              kk+ +++++++l+l k ++++ +++++s++tl+++ ++el
+  HaRxL18 104 KKIRVDKLRRYLRLDKVKNHHLDDGNVSWNTLCFWRMKEL 143
+              ***********************************99985 PP
+
+>> HaRxL130  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   45.3   0.2   5.7e-14     2e-12       1      77 [.       1      63 [.       1      80 [] 0.88
+
+  Alignments for each domain:
+  == domain 1  score: 45.3 bits;  conditional E-value: 5.7e-14
+     MAFFT  1 MRlsylllllaaAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddadEERgtlesktakapllekki 77
+              MRl++++lllaaA+ +t + a+ ag++ ++     d+++ p++R LR++++e     EER+       +++++  k+
+  HaRxL130  1 MRLRSAVLLLAAAVTSTKTDALQAGHPYSRG---VDNTDDPVQRHLRTDHSES----EERM-------YSGFNTYKV 63
+              *******************************...*******************....****.......555554444 PP
+
+>> HaRxL67  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   44.8   0.0     8e-14   2.8e-12       1     222 [.       1     133 [.       1     135 [] 0.98
+
+  Alignments for each domain:
+  == domain 1  score: 44.8 bits;  conditional E-value: 8e-14
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddad....................EERgtlesktakapllekkiiekla 82 
+              M+++++  +++ Al+++ +  ss++ aep++       +++a+R LR++  + ++a+                    EER                      
+  HaRxL67   1 MCHFFFSFAVVSALVTALS--SSSTIAEPSA-------PVQAQRTLRTEGGTIMSAEqgadlfhdtstlaeaqssiqEERR--------------------- 72 
+              9******************..**********.......*******************************************..................... PP
+
+    MAFFT  83 gkkkkagqeklykkaakaekkkrekrlasfekamkskkellaevtglaaaranelltrsalaarlkqlleklaklvkkveekkekeakarlevelskvikkk 184
+                                                                            +r++  ++++++++++v++                  +k+
+  HaRxL67  73 --------------------------------------------------------------YRISLFFSWVKNIFNDVVSF-----------------CKG 95 
+              ..............................................................9*******************.................*** PP
+
+    MAFFT 185 letklgeealellkklsaaskkekkslltlltklleel 222
+              +++   + + +++  + a+skk+k  + ++ +k+++e+
+  HaRxL67  96 HGILAITSTRKVFVDYVATSKKGKIEWDGWIRKAKLEK 133
+              ********************************999987 PP
+
+>> HaRxL75  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   44.5   0.1     1e-13   3.6e-12       1     169 [.       1     105 [.       1     114 [. 0.89
+
+  Alignments for each domain:
+  == domain 1  score: 44.5 bits;  conditional E-value: 1e-13
+    MAFFT   1 MRlsylllllaaAllatsd.aassagqaepvs......lgsdddnnapakRlLRsaeaedddad.EERgtlesktakapllekkiieklagkkkkagqekly 94 
+              MR++++ ++++aA l +++ a+s+a++  ++       ++ + + +++++R+LR++e+ ++++  EERg                                 
+  HaRxL75   1 MRITSVYVAIVAASLHAIGsAVSTATNVGATVlenkipAAIAPSLRTSEGRSLRTEEKRGQSDLgEERG--------------------------------- 69 
+              ***********777777776****************************************9888*****................................. PP
+
+    MAFFT  95 kkaakaekkkrekrlasfekamkskkellaevtglaaaranelltrsalaarlkqlleklaklvkkveekkekea 169
+                                                     +++l t++ ++a lk  +++l ++ +k+ ++++k  
+  HaRxL75  70 ---------------------------------------RGNLPTTDSFSASLKRFIRALFCMGSKKGMTRTKSS 105
+              .......................................999999999999999999999999999998877665 PP
+
+>> scaffold_19_ORF752694_fr4  Ph. capsici WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   44.3   0.0   1.2e-13   4.1e-12       1     205 [.       1     118 []       1     118 [] 0.93
+
+  Alignments for each domain:
+  == domain 1  score: 44.3 bits;  conditional E-value: 1.2e-13
+                      MAFFT   1 MRlsylllllaaAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddadEERgtlesktakapllekkiieklagk 84 
+                                MR+ ++ll++ a +  + +         +v        n++ kR+LR ++++d+   EER+                       
+  scaffold_19_ORF752694_fr4   1 MRFGFFLLAAIALFGLCES---------TVL-------NTQQKRNLRLSTTNDN---EERA----------------------- 42 
+                                9*******99888888887.........445.......7777***********9...****....................... PP
+
+                      MAFFT  85 kkkagqeklykkaakaekkkrekrlasfekamkskkellaevtglaaaranelltrsalaarlkqlleklaklvkkveekkeke 168
+                                                                                  ++ ++ ++ a+++++ ++ + +++k+++e ++++
+  scaffold_19_ORF752694_fr4  43 -------------------------------------------------IGNISKVDDVADDASKNFAFMINMFKEWDELSQAQ 77 
+                                .................................................99********************************* PP
+
+                      MAFFT 169 akarlevelskvi....kkkletklgeealellkklsaask 205
+                                 +ar++ +++++     + + ++++++ a +l+k+l+a++k
+  scaffold_19_ORF752694_fr4  78 IIARMFKQTTPDEfaamWIMYKVYQKLGADDLIKTLKAKAK 118
+                                *****************99999999999*****99999876 PP
+
+>> scaffold_510_ORF993854_fr2  Ph. capsici WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   38.1   2.6     9e-12   3.2e-10       1      61 [.       1      72 [.       1     102 [. 0.86
+
+  Alignments for each domain:
+  == domain 1  score: 38.1 bits;  conditional E-value: 9e-12
+                       MAFFT  1 MRlsylllllaaAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddad............EERg 61
+                                MRls++ll++ aA++a+ d a++a++a +v +++ +++   ++R+LR+  ++d+  +            EER+
+  scaffold_510_ORF993854_fr2  1 MRLSVILLVV-AAFVAALDPAAAANDANIVVAAPNVHESIATGRFLRARPVDDYPVKderdedddnekdEERM 72
+                                ********99.************************************6666666666666666678899**** PP
+
+>> HaRxL38  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   37.0  11.3   1.9e-11   6.7e-10       1     224 [.       1     231 [.       1     236 [. 0.85
+
+  Alignments for each domain:
+  == domain 1  score: 37.0 bits;  conditional E-value: 1.9e-11
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs.....lgsdddnnapakRlLRsaeaedddadEERgtlesktakapllekkiieklagkkkkagqeklykka 97 
+              M +++l  +++++ +a sda  ++  +++ +     +++++ +++++kR+L s e++ ++adEER+                     + +++  ++   k +
+  HaRxL38   1 MTKCSLFFVPFLVAIAVSDALQARAAGTLPRsatsvQDKATESTVSGKRALQSKEDTKGAADEERV--------------------LNGLQSRLESLSTKMK 82 
+              999********6666667766666666666678888******************************....................3333333333333444 PP
+
+    MAFFT  98 akaekkkrekrlasfekamkskkellae............................vtglaaaranelltrsalaarlk.qlleklaklvkkveekkekeak 170
+              +   +++r+ + asf+++  s+k++  +                            v+ + ++   + l ++al+a ++   +++ +++v+++ ++  +++ 
+  HaRxL38  83 STTDWMARTWKGASFSVSGVSQKGASFSvsgvsqkgasfsvsgvsqedlekakafvVELEDLQSELQKLNEDALTAMTRdREFSEPTRKVESWGIT--RLWP 182
+              5567****************************************************99999999999999999999655167**************..5555 PP
+
+    MAFFT 171 arlevelskvikkkletklgeealellkklsaaskkekkslltlltklleelaa 224
+              +   +      kk+ ++k+ +e+ +++ + +a++ k  ++++++ +k++  +aa
+  HaRxL38 183 KLESHI-----KKVQKKKKDREWQKVILTGNANAAKLAELMTEAKKKVDDITAA 231
+              555554.....**********************************999987765 PP
+
+>> HaRxL42  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   35.6   1.2   5.1e-11   1.8e-09       1      84 [.       1     105 [.       1     129 [. 0.82
+
+  Alignments for each domain:
+  == domain 1  score: 35.6 bits;  conditional E-value: 5.1e-11
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs.....lgsdddnnapakRlLRsaeaedddadEERg................tlesktakapllekkiiekl 81 
+              M +++lll+++++ +a sda +++  +++ +     +++++ +++++kR+L s e++ ++adEER+                ++ ++ta+ ++++ ++++ +
+  HaRxL42   1 MTKCSLLLVPFLVAIAVSDALPARAAGTLPQsatsvQDKATESTVSGKRALQSKEDTKGAADEERAlnrlqsvpewlstmtkSITNWTARTWSKAASKVALI 102
+              99*********888888999999999999999999*******************************888888888888888866666666666666666655 PP
+
+    MAFFT  82 agk 84 
+               ++
+  HaRxL42 103 KKN 105
+              544 PP
+
+>> HaRxL71  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   34.7   2.8   9.9e-11   3.5e-09       1     154 [.       1     194 [.       1     425 [. 0.84
+
+  Alignments for each domain:
+  == domain 1  score: 34.7 bits;  conditional E-value: 9.9e-11
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs...........lgsdddnnapakRlLRsaeaedddad..........EERg.................... 61 
+              M+lsy+++++ a ++at++a+s + q+ep               ++ +++++ kR+LR++e ed++++          E R+                    
+  HaRxL71   1 MHLSYIIAVV-ASVSATVSAISDSQQLEPPFvvttnaaqsesVVTTPSDPGSSKRSLRVQELEDKEENgdattdgddyEQRMsgnffssvgvkiktglgfga 101
+              ********99.9999999***********9999********************************77777888888888888******************** PP
+
+    MAFFT  62 tlesktakapllekkiieklagkkkkag..qeklykkaakaekkkrekrlasfekamkskkellaevtglaaaranelltrsalaarlkqllekl 154
+              t++s  + a  ++ ++++k ++ k+k+g   e+l +++a++  ++ +k +  + k +k+ +el+++   +aa+  ++++ +++l +rl ++ +kl
+  HaRxL71 102 TVSSPAQTALQKQPELLAKANTLKMKTGaqVESLSMQYAANVAPAMKKADPKRFKTDKYLEELFQG--SKAAKGLKGQTSEAILRERLLAPYRKL 194
+              999999999999999999999888855511567777777777777888888889999999999999..555555555555555555554444444 PP
+
+>> HaRxL47  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   35.1   1.0   7.6e-11   2.7e-09       1      62 [.       1     105 [.       1     157 [. 0.75
+
+  Alignments for each domain:
+  == domain 1  score: 35.1 bits;  conditional E-value: 7.6e-11
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs.....lgsdddnnapakRlLRsaeaedddadEERg.................................... 61 
+              M +++lll+++++ +a sda +++  +++ +     +++++ +++++kR+L s e++ ++adEER+                                    
+  HaRxL47   1 MTKCSLLLVPFLVAIAVSDALPARAAGTLPQsatsvQDKATESTVSGKRALQSKEDTKGAADEERAlnrlqsvpewlstmtksitnwtartwskaaskasel 102
+              99*********888888999999999999999999*******************************888888888888887744444444444444444444 PP
+
+    MAFFT  62 ..t 62 
+                +
+  HaRxL47 103 trV 105
+              440 PP
+
+>> HaRxL41  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   35.0   1.3     8e-11   2.8e-09       1      77 [.       1      98 [.       1     148 [. 0.68
+
+  Alignments for each domain:
+  == domain 1  score: 35.0 bits;  conditional E-value: 8e-11
+    MAFFT  1 MRlsylllllaaAllatsdaassagqaepvs.....lgsdddnnapakRlLRsaeaedddadEERg.......................tlesktakapllekk 76
+             M +++lll+++++ +a sda +++  +++ +     +++++ +++++kR+L s e + ++adEER+                                ++++ +
+  HaRxL41  1 MTKCSLLLVPFLVAIAVSDALPARAAGTLPQsatsvQDKATESTVSGKRALQSKEGTKGAADEERAlkwlqsvpewlstmiksitnwttR-------TWSKAAS 97
+             99*********888888999999999999999999*******************************666666666666666644333332.......2222222 PP
+
+    MAFFT 77 i 77
+             +
+  HaRxL41 98 K 98
+             2 PP
+
+>> HaRxL43  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   35.1   0.1   7.3e-11   2.6e-09       1     164 [.       1      82 [.       1      87 [] 0.94
+
+  Alignments for each domain:
+  == domain 1  score: 35.1 bits;  conditional E-value: 7.3e-11
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddad......EERgtlesktakapllekkiieklagkkkkagqeklykk 96 
+              MRl++ ++l+ a++   ++++ssa+ ++  +    + ++a+++R+LR  e+ ++  d      EER                                    
+  HaRxL43   1 MRLAVGCILVGAIVHLDTGVFSSAVKYDDQR----VATTAEETRFLRFKEKPANGGDfatgqgEERL----------------------------------- 63 
+              *******************************....********************************................................... PP
+
+    MAFFT  97 aakaekkkrekrlasfekamkskkellaevtglaaaranelltrsalaarlkqlleklaklvkkveek 164
+                                                               +++ +++++ +l++++ ++
+  HaRxL43  64 -------------------------------------------------TARGVMRAMDDLFNQKTAE 82 
+              .................................................8888888888888888776 PP
+
+>> HaRxL39  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   32.1   7.4   6.1e-10   2.1e-08       1     160 [.       1     190 [.       1     218 [. 0.65
+
+  Alignments for each domain:
+  == domain 1  score: 32.1 bits;  conditional E-value: 6.1e-10
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs.....lgsdddnnapakRlLRsaeaedddadEERgtlesktakapllekkiieklagkkkkagqeklykka 97 
+              M +++lll+++++ +a sda +++  +++ +     +++++ +++++kR+L s e++ ++adEER+         p + ++++e l++++kk+ +       
+  HaRxL39   1 MTKCSLLLVPFLVAIAVSDALPARAAGTLPQsatsvQDKATESTVSGKRALQSKEDTKGAADEERA---------PNWLQSVPEWLSTMMKKTTN------- 86 
+              99*********888888999999999999999999*******************************.........77777777777777777776....... PP
+
+    MAFFT  98 akaekkkrekrlasfekamkskkellae.............................................vtglaaaranelltrsalaarlkqllekl 154
+                  + +r+ +   f+ ++  +k+++ +                                             + +l  +++++  +r++++++ + +l++ 
+  HaRxL39  87 ----WTARTWKGTAFSMSRVPPKDMVEAkavltemeivrhhrsmgyrfllflkaaweaaweaawkaaskaselTSVLRRRQSHRPNLRKLHEEIYQIWLAAF 184
+              ....66666666666666666666666666665555555555555555555555555555555555544444433333333333333333333333333333 PP
+
+    MAFFT 155 aklvkk 160
+                +++ 
+  HaRxL39 185 ESAFTV 190
+              333333 PP
+
+>> HaRxL37  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   32.8   0.2   3.8e-10   1.3e-08       1     169 [.       1     105 [.       1     114 [. 0.89
+
+  Alignments for each domain:
+  == domain 1  score: 32.8 bits;  conditional E-value: 3.8e-10
+    MAFFT   1 MRlsylllllaaAllatsd.aassagqaepvs......lgsdddnnapakRlLRsaeaedddad.EERgtlesktakapllekkiieklagkkkkagqekly 94 
+              MR++++ ++++aA l +++ a+s+a++  ++       ++ + + +++++R+L ++e+ ++++  EERg                                 
+  HaRxL37   1 MRITSVYAAIVAASLHAIGsAVSTATNVGATVlenktpAAIAPSLRTSEGRSLWTEEKRGQSDLeEERG--------------------------------- 69 
+              ***********777777776***************************************99888*****................................. PP
+
+    MAFFT  95 kkaakaekkkrekrlasfekamkskkellaevtglaaaranelltrsalaarlkqlleklaklvkkveekkekea 169
+                                                     +++l t++ ++a lk  +++l ++ +k+ ++++k  
+  HaRxL37  70 ---------------------------------------RGNLPTTDSFSASLKRFIRALFCMGSKKGMTRTKSS 105
+              .......................................999999999999999999999999999998877665 PP
+
+>> HaRxL135  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   32.8   5.0   3.7e-10   1.3e-08       1      61 [.       1      64 [.       1      84 [. 0.87
+
+  Alignments for each domain:
+  == domain 1  score: 32.8 bits;  conditional E-value: 3.7e-10
+     MAFFT  1 MRlsylllllaaAllatsd......aassagqaepvslgsdddnnapakRlLRsaeaedddadEERg 61
+              MR++++ l + aA+la s+      a+s+ + a ++s++++d++++ akR+LR++ea+ ++   ER+
+  HaRxL135  1 MRIYVTGLPTIAAVLAYSNsssgvsAFSTTVAARSSSATVTDTDDTAAKRRLRTSEATVAK---ERA 64
+              ****************999999999999999999999**********************97...788 PP
+
+>> HaRxL40  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   32.0   6.2   6.4e-10   2.3e-08       1      62 [.       1     103 [.       1     148 [] 0.64
+
+  Alignments for each domain:
+  == domain 1  score: 32.0 bits;  conditional E-value: 6.4e-10
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs.....lgsdddnnapakRlLRsaeaedddadEERg.................................... 61 
+              M +++lll+++++ +a sda +++  +++ +     +++++ +++++kR+L s e++ ++adEER+                                    
+  HaRxL40   1 MTKCSLLLVPFLVAIAVSDALPARAAGTLPQsatsvQDKATESTVSGKRALQSKEDTKGAADEERAlnwlqsvperlstmiksitnwtartwskaalkkkii 102
+              99*********888888999999999999999999*******************************555555555555544444444333333322222222 PP
+
+    MAFFT  62 t 62 
+              +
+  HaRxL40 103 L 103
+              0 PP
+
+>> HaRxL5  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   29.5   4.1   3.7e-09   1.3e-07       1     104 [.       1     125 [.       1     202 [. 0.69
+
+  Alignments for each domain:
+  == domain 1  score: 29.5 bits;  conditional E-value: 3.7e-09
+   MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs..........lgsdddnnapakRlLRsaeaedddad.....EERg........................... 61 
+             MRl+y++++++a+ ++++da+s+  ++++v            + d+++n+ ak lLR  +a+ d+       EER                            
+  HaRxL5   1 MRLAYIVVAALAVRFTCTDAVSTTINSKTVLehdvplapreMENDHVDNTNAKKLLRIVTANKDSTPlqaddEERNaatvaeelkpvvmklsqstflgktadv 103
+             *********************************************************999998888899999****666655555555544444444444444 PP
+
+   MAFFT  62 ................tlesktakapllekkiieklagkkkkagqeklykkaakaekkk 104
+                             +                                     ++k +
+  HaRxL5 104 aiaaavgtkalvnklaL-------------------------------------QYKAT 125
+             44444433333222222.....................................22222 PP
+
+>> Blac_SF5_v8_471_ORF1956776_fr4  B. lactucae WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   26.8   0.0   2.6e-08     9e-07       1     151 [.       1      98 [.       1      99 [. 0.86
+
+  Alignments for each domain:
+  == domain 1  score: 26.8 bits;  conditional E-value: 2.6e-08
+                           MAFFT   1 MRlsylllllaaAllatsd..aassagqaepvs.lgsdddnnapakRlLRsaeaedddad..EERgtlesktakaplle 74 
+                                     M+l+ +++ +++  +++ +  +  s  ++e+++ + s+ ++ a a R+LR + a + +++  EER+             
+  Blac_SF5_v8_471_ORF1956776_fr4   1 MHLNHVVAIFLVGAVTCFTktIEGSKRRGEIIReRLSYPVDVAIASRALRHTVASEVEDKgkEERA------------- 66 
+                                     999999998887777777778*****************************999999988899****............. PP
+
+                           MAFFT  75 kkiieklagkkkkagqeklykkaakaekkkrekrlasfekamkskkellae..vtglaaaranelltrsalaarlkqll 151
+                                                                          +e           e  +++l+a+  ++++ rs+++ r++q+l
+  Blac_SF5_v8_471_ORF1956776_fr4  67 ------------------------------------LWE-----------EiaECFLQAQLGRGNIYRSLHIVRIEQKL 98 
+                                     ....................................222...........14469999999999999999999999987 PP
+
+>> HaRxL44  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   25.5   0.9   6.4e-08   2.3e-06       1      61 [.       1      97 [.       1      98 [. 0.95
+   2 ?    4.4   5.5      0.18       6.4     192     217 ..      98     123 ..      97     124 .] 0.91
+
+  Alignments for each domain:
+  == domain 1  score: 25.5 bits;  conditional E-value: 6.4e-08
+    MAFFT  1 MRlsylllllaaAllatsdaassagqaepvs.........lgsdddnnapakRlL..............................RsaeaedddadEERg 61
+             M+++y++l++aa+++a+++     + ++pv+         +g+ +d +++ +R+L                              Rs+ ++d+d  EER 
+  HaRxL44  1 MCIQYVALVAAATVAASTH--GLEVVPDPVKfsllqataeTGHQADVDGKINRFLtskdadlphlvapagyapsllqkggigrylRSTGVDDADL-EERR 97
+             **********999999888..899999999999999*******************************************************9988.***8 PP
+
+  == domain 2  score: 4.4 bits;  conditional E-value: 0.18
+    MAFFT 192 ealellkklsaaskkekkslltlltk 217
+               +++++kk +++++k+++++++ +++
+  HaRxL44  98 GWHKHHKKHKKHKRKHHHHAHESSDS 123
+              69*******************98876 PP
+
+>> Blac_SF5_v8_314_ORF1710015_fr6  B. lactucae WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   25.7   0.1   5.7e-08     2e-06       1      61 [.       1      84 [.       1     107 [. 0.88
+
+  Alignments for each domain:
+  == domain 1  score: 25.7 bits;  conditional E-value: 5.7e-08
+                           MAFFT  1 MRlsylllllaaAllatsdaassagqaepvslgsdddnnapakRlLR.....saeaedddad................... 57
+                                    MR+ +ll+++++A  a  ++ s+ + +++          ++++R+LR     +a+  d+++d                   
+  Blac_SF5_v8_314_ORF1710015_fr6  1 MRHKCLLVMAVVASMAFYSVTSTKNVTQVDT-------EQQENRRLRprvepTANELDKQSDvdtkleadrrlgypgesgf 74
+                                    *******************999999666555.......**********9888777777777799999999*********** PP
+
+                           MAFFT 58 ......EERg 61
+                                          EERg
+  Blac_SF5_v8_314_ORF1710015_fr6 75 mlegelEERG 84
+                                    ********** PP
+
+>> scaffold_22_ORF842584_fr4  Ph. capsici WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   25.4   0.1   6.9e-08   2.4e-06       1      61 [.       1      60 [.       1      94 [. 0.79
+
+  Alignments for each domain:
+  == domain 1  score: 25.4 bits;  conditional E-value: 6.9e-08
+                      MAFFT  1 MRlsylllllaaAllatsdaassagqaepvs..lgsdddnnapakRlLRsaeaedddadEERg 61
+                               MR++y++l++a+ ll t  +a+    aep++  l +   ++apa+R+LR+++ e++   E R+
+  scaffold_22_ORF842584_fr4  1 MRVHYFALVVAVFLLETMPIAAHTQVAEPHAaeLLPPMEHDAPATRFLRTDAGENE---EDRA 60
+                               *********8777777666888888888888776666699**************97...6577 PP
+
+>> HaRxL15  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   24.3   0.0   1.5e-07   5.4e-06       1     112 [.       1     144 [.       1     195 [. 0.68
+
+  Alignments for each domain:
+  == domain 1  score: 24.3 bits;  conditional E-value: 1.5e-07
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs.........lgsdddnnapakRlLRsaeaedddad....EERg............................ 61 
+              MRl  +++ +++A +++++aa+ a+++++           ++ +  n+a++kRlLR   a d  +      ERg                            
+  HaRxL15   1 MRLVPIAVTALFASCTCDNAAPIAVDPKAALkrdknfgdrGADGYANDADTKRLLRKPKAHDVLEQvkpdGERGnfpstnwggavpqvkrstaaflgkamda 102
+              9*999999999*********************************************5444444333444558888888888888777777777444444444 PP
+
+    MAFFT  62 tlesktakapllekkiieklagkkkkagqeklykkaakaekkkrekrlasf 112
+              t+++ +  ++ +++ i         +++ ++++  +  + ++k++ r++ f
+  HaRxL15 103 TIHATLVAEKVVNNFI---------RKHKNFFKFLKPIQKWLKNSPRFQRF 144
+              4444444444444443.........55555555555555555555555555 PP
+
+>> scaffold_310_ORF181061_fr1  H. arabidopsidis WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   24.3   0.0   1.5e-07   5.4e-06       1     112 [.       1     144 [.       1     195 [. 0.68
+
+  Alignments for each domain:
+  == domain 1  score: 24.3 bits;  conditional E-value: 1.5e-07
+                       MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs.........lgsdddnnapakRlLRsaeaedddad....EERg......... 61 
+                                 MRl  +++ +++A +++++aa+ a+++++           ++ +  n+a++kRlLR   a d  +      ERg         
+  scaffold_310_ORF181061_fr1   1 MRLVPIAVTALFASCTCDNAAPIAVDPKAALkrdknfgdrGADGYANDADTKRLLRKPKAHDVLEQvkpdGERGnfpstnwgg 83 
+                                 9*999999999*********************************************544444433344455888888888888 PP
+
+                       MAFFT  62 ...................tlesktakapllekkiieklagkkkkagqeklykkaakaekkkrekrlasf 112
+                                                    t+++ +  ++ +++ i         +++ ++++  +  + ++k++ r++ f
+  scaffold_310_ORF181061_fr1  84 avpqvkrstaaflgkamdaTIHATLVAEKVVNNFI---------RKHKNFFKFLKPIQKWLKNSPRFQRF 144
+                                 87777777774444444444444444444444443.........55555555555555555555555555 PP
+
+>> HaRxL26  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   24.7   0.1   1.1e-07   3.9e-06       1      61 [.       1      76 [.       1     111 [. 0.89
+
+  Alignments for each domain:
+  == domain 1  score: 24.7 bits;  conditional E-value: 1.1e-07
+    MAFFT  1 MRlsylllllaaAllatsdaassagqaepvs.........lgsdddnnapakRlLRsaeaedddad......EERg 61
+             M+l++l++ ++aA l++s a+++a+++e+            + d +n a+a+R+L +a a    +       EER+
+  HaRxL26  1 MHLPFLAVEVVAAALSSSKAIPTAVNPELDLesdvplvlhVTDDRSNEADAQRFLMAAGAPTVLSLvpadteEERA 76
+             *******************************************************888888777778888888888 PP
+
+>> HaRxL34  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   20.2   1.3   2.6e-06   9.3e-05       1      60 [.       1     142 [.       1     146 [. 0.83
+
+  Alignments for each domain:
+  == domain 1  score: 20.2 bits;  conditional E-value: 2.6e-06
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvs........lgsdddnnapakRlL................................................ 46 
+              M++s+ l+l+a+A++a++ + s  + +e++         +++ d++ +p++RlL                                                
+  HaRxL34   1 MHVSSSLVLAAVAVAACVASTSKISVDETSDaeptdsfiSAAEDRSAVPVNRLLkapsntkeedrsttpvmginnaqglaliavlieedgeapcpdevavgr 102
+              *******************99999999999999999******************999999999988888888888888888888888888888888888888 PP
+
+    MAFFT  47 ...........................RsaeaedddadEER 60 
+                                         R   ++++da EER
+  HaRxL34 103 gskgnrgsprttsdaadggqnrnrrspRRFSSNAGDA-EER 142
+              8888888886666666666666666665444444444.888 PP
+
+>> HaRxL29  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   18.8   0.0     7e-06   0.00025       1      88 [.       1     165 [.       1     172 [. 0.76
+
+  Alignments for each domain:
+  == domain 1  score: 18.8 bits;  conditional E-value: 7e-06
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddadEERg......................................... 61 
+              MR+++++lll a+llat daa+   ++ p +   +d+ + +ak + R +++ +    EER+                                         
+  HaRxL29   1 MRVHVAVLLLTATLLATMDAALRIDRSGPLR---TDNGDSSAKKQVRRTHSVH----EERVlgelasistswmlmkvvvkfavvgmrarrrlvpvahawdef 95 
+              *******************************...5555555555555567777....999988888888888888888888888888887777777777777 PP
+
+    MAFFT  62 ...........................................tlesktakapllekkiieklagkkkka 88 
+                                                          ++s    a+ +++++i+ la++++++
+  HaRxL29  96 deatverifgqdwkvmddciayisqgysdaevidkvakvhdpeKMKSVFITAGGMDNQLIKELANRLETE 165
+              7777777777777777777777777777777777777777777777777777777777777777777665 PP
+
+>> Plvit046_ORF1078594_fr1  Pl. viticola INRA-PV221 WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   17.1   2.9   2.3e-05   0.00082       1     107 [.       1      86 [.       1     112 [. 0.75
+
+  Alignments for each domain:
+  == domain 1  score: 17.1 bits;  conditional E-value: 2.3e-05
+                    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddadEERgtlesktakapllekkiieklagkkk 86 
+                              MR  yl +l++a++l+ts+ ++ a+q+  +            +R L  ++ ed    EER+      + ++++  k + k  + k 
+  Plvit046_ORF1078594_fr1   1 MRRLYLFVLILATFLTTSHGIVDASQDFQHL-----------RRGLQEEAGED----EERM------KLSGFKLPKSFGKRFKQKL 65 
+                              77667777778*****************999...........88883333333....****......5555555555555555555 PP
+
+                    MAFFT  87 kagqeklykkaakaekkkrek 107
+                              ++++++++ +aa ++++k++ 
+  Plvit046_ORF1078594_fr1  66 STKTKAFATRAASRMFQKKKG 86 
+                              888888888888888888875 PP
+
+>> scaffold_371_ORF795260_fr3  Ph. capsici WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   17.9   0.7   1.3e-05   0.00047       1      60 [.       1      67 [.       1     152 [. 0.84
+
+  Alignments for each domain:
+  == domain 1  score: 17.9 bits;  conditional E-value: 1.3e-05
+                       MAFFT  1 MR.lsylllllaaAllatsdaassagqaepvs.........lgsdddnnapakRlLRsaeaedddadEER 60
+                                MR l ++ll++++++l+++daas   + ++ +         + ++dd   ++kR+LR+a  +  +a   R
+  scaffold_371_ORF795260_fr3  1 MRlLLWTLLVILVTILSSCDAASVNENKSLQRklytkvashALAADDGFEHDKRALRGASNGVTEA---R 67
+                                787889**************777777777777*********99****************9988854...5 PP
+
+>> HaRxL68  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   17.4   0.0   1.9e-05   0.00068       1      54 [.       1      62 [.       1      65 [. 0.93
+
+  Alignments for each domain:
+  == domain 1  score: 17.4 bits;  conditional E-value: 1.9e-05
+    MAFFT  1 MRlsylllllaaAllatsdaassagqaepvs.........lgsdddnnapakRlLRsaeaedd 54
+             M+lsy++ +  a +++t++a+s + q+ep+           +++++++    R+LR++  e+d
+  HaRxL68  1 MHLSYIISVM-ASVSTTVQAISDSQQLEPSTvvtpnaaqsVETTQSEPCFSERSLRVQKLEED 62
+             ********85.*************************999999999999999******998876 PP
+
+>> HaRxL33  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   14.8   3.0   0.00012    0.0041       1      46 [.       1      54 [.       1     174 [. 0.91
+
+  Alignments for each domain:
+  == domain 1  score: 14.8 bits;  conditional E-value: 0.00012
+    MAFFT  1 MRlsylllllaaAllatsdaassagqaepvs........lgsdddnnapakRlL 46
+             M++s+ l+l+a+A++a++ + s  + +e++         +++ d++ +p++RlL
+  HaRxL33  1 MHVSSSLVLAAVAVAACVASTSKISVDETSDaeptdsfiSAAEDRSAVPVNRLL 54
+             *******************99999999999999999**99999*********99 PP
+
+>> HaRxL60  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   16.0   3.1   4.9e-05    0.0017       1     117 [.       1     103 [.       1     134 [. 0.83
+
+  Alignments for each domain:
+  == domain 1  score: 16.0 bits;  conditional E-value: 4.9e-05
+    MAFFT   1 MRlsylllllaaAllatsd....aassagqaepvslgsdddnnapakRlLRsaeaedddadEERgtlesktakapllekkiieklagkkkkagqeklykkaa 98 
+              MRls +lll++a l  +++    + ++  ++ ++s+ s++ + ++++R+LR+ ++++          ++++++ + +++ ++++          ++++++++
+  HaRxL60   1 MRLSAILLLIVAPLHLCVGevvlIPATMENPLLRSAPSTNADARKGARSLRALNSAG--------ISQLLEPFTTKVKSFVPRT----------AAYAAAKQ 84 
+              *******************8888888889999999*********************9........6778999999999999999..........88999999 PP
+
+    MAFFT  99 kaekkkrekrlasfekamk 117
+              ++ kk+ + r+a++e + +
+  HaRxL60  85 ARVKKAAAARTAQIEQKSE 103
+              9999999999999965554 PP
+
+>> HaRxL54  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   15.9   3.2   5.3e-05    0.0019       4      54 ..       4      59 ..       1     151 [. 0.83
+
+  Alignments for each domain:
+  == domain 1  score: 15.9 bits;  conditional E-value: 5.3e-05
+    MAFFT  4 sylllllaaAllatsdaassagqaepvs.....lgsdddnnapakRlLRsaeaedd 54
+             +  ll+l ++++a sda s ++   + +     +++++++n + kR LR++++ d+
+  HaRxL54  4 CTPLLALTVIVSAGSDALSDPTVKRLAKlatinQAPATQSNSDSKRVLRASDVPDE 59
+             55677888********************************************9997 PP
+
+>> scaffold_29_ORF250901_fr4  Ph. cinnamomi WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   15.8   2.6   5.8e-05    0.0021       1      32 [.       1      39 [.       1      59 [. 0.72
+
+  Alignments for each domain:
+  == domain 1  score: 15.8 bits;  conditional E-value: 5.8e-05
+                      MAFFT  1 MRlsylllllaaAllatsdaassagqaepvs.........l 32
+                               MR+s+++ l+a+A+lat+   +s gq+++           l
+  scaffold_29_ORF250901_fr4  1 MRVSCVIFLAAVAVLATTA--ASVGQDDLANsanfqarprL 39
+                               ****************885..99999998885555553333 PP
+
+>> HaRxL57  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   14.0   7.5    0.0002    0.0071       1     182 [.       1     158 [.       1     189 [. 0.66
+
+  Alignments for each domain:
+  == domain 1  score: 14.0 bits;  conditional E-value: 0.0002
+    MAFFT   1 MRlsylllllaaAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddadEERgtlesktakapllekkiieklagkkkkagqeklykkaakaek 102
+              MRl   +ll+ ++++a+ +  + a    +     dd ++++++R+LRs +ae++     R+                                         
+  HaRxL57   1 MRLLHPVLLPIVIVFASNTKLLHAR---TLN---DDETDVSVRRFLRSNTAEAG-----RV----------------------------------------- 50 
+              ****************888444444...455...778*****************.....99......................................... PP
+
+    MAFFT 103 kkrekrlasfekamkskkellae................vtglaaaranelltrsalaarlkqlleklaklvkkveekkekeakarlevelskvi....... 181
+                     +s++ ++   ++ +++                ++g+aa++a+e++++s++++  + l ek   lv+++ +++ +e+ ++  + ++  +       
+  HaRxL57  51 -----DGQSTSSVARFIDRVFGKsasapkattvtteaqvTAGEAAQKARENAEKSLKDRLRPLLSEKGGALVNSKGSSVFAEMVKAVDHVNK--Klphdhai 145
+              .....444444444444444444666666666666677788889999999999999999999999998888888888855555554444433..23366666 PP
+
+    MAFFT 182 ............k 182
+                          k
+  HaRxL57 146 sldkfligtvehK 158
+              6666666544443 PP
+
+>> shuffled_420_HaRxL41_rep10  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   15.1   5.7   9.4e-05    0.0033     105     214 ..      22     117 ..       5     120 .. 0.77
+
+  Alignments for each domain:
+  == domain 1  score: 15.1 bits;  conditional E-value: 9.4e-05
+                       MAFFT 105 rekrlasfekamkskkellae..vtglaaaranelltrsalaarlkqlleklaklvkkveekkekeakarlevelskvikkkl 185
+                                 ++k+l  +      k++l+a   ++  +a+++ e+l+ s++ ++l+ ++ek+  ++k+v +++ ++  ++l++          
+  shuffled_420_HaRxL41_rep10  22 KTKVLTKR-----KKEKLAAPeaLKTVKATAKAEWLLFSVHLRELRGMMEKAFSATKQVGSAQSNLRVKSLAD---------- 89 
+                                 33333333.....122222223555567888899****************************88888877777.......... PP
+
+                       MAFFT 186 etklgeealellkklsaaskkekkslltl 214
+                                  + +++ea  ++   ++ + + +k++ltl
+  shuffled_420_HaRxL41_rep10  90 -WLKKREARATELVSRPQVSTSQKWYLTL 117
+                                 .8999999999999999999999999986 PP
+
+>> Plvit013_ORF422698_fr3  Pl. viticola INRA-PV221 WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   13.0   0.2   0.00042     0.015     156     242 ..     377     606 ..     340     607 .. 0.70
+
+  Alignments for each domain:
+  == domain 1  score: 13.0 bits;  conditional E-value: 0.00042
+                   MAFFT 156 klvkkveekkekeakarlevelskvi............................................................. 181
+                              +vkk+++k+  +++ +   e+++                                                               
+  Plvit013_ORF422698_fr3 377 TAVKKANIKWADKMNVYKLLEDVSLDenqlaasehftpiaktfktragkerfnvfktplssspndeslpgapgkgsrdrnqifelvd 463
+                             555555555555555544444444445555555555555555555555555555555555555555555555555555555555555 PP
+
+                   MAFFT 182 ..................................................................................kkkle 186
+                                                                                                               +  le
+  Plvit013_ORF422698_fr3 464 eatnratettkrykkavvkpyeqskflqirddfekdsepefaptlemikmmwrlfnrkekksdprkhkyaghhfmdyvcrlgQMELE 550
+                             55555555555555555666666666666666666666666666666666666666666666666666666777788********** PP
+
+                   MAFFT 187 tklgeealellkklsaaskkekkslltlltklleelaakadllekaahkakqlaak 242
+                             t+lg++++ ll   ++ ++  +++ll+l t +l +l +++d++++++++ + l+ k
+  Plvit013_ORF422698_fr3 551 TALGLKRVNLLRATQHMEEGNENYLLQLRTEYLMKLLETYDKFYPFCVRHRDLCEK 606
+                             ***************************************************99976 PP
+
+>> HaRxL13  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   13.9   0.5   0.00022    0.0078       1      51 [.       1      56 [.       1      58 [. 0.91
+   2 ?   -1.1   0.0       8.2   2.9e+02     146     164 ..      86     104 ..      72     139 .. 0.72
+
+  Alignments for each domain:
+  == domain 1  score: 13.9 bits;  conditional E-value: 0.00022
+    MAFFT  1 MRlsylllllaaAllatsdaassagqaepvs.....lgsdddnnapakRlLRsaea 51
+             M l++lll+++a    ++++ ++a+++ p        ++ ++   + +R+LR+++ 
+  HaRxL13  1 MQLRFLLLVAVASSTKAISTTAAANEGGPKLrakdyPAPVAVAVEEINRRLRASDL 56
+             999999999998888899999999999999999********************986 PP
+
+  == domain 2  score: -1.1 bits;  conditional E-value: 8.2
+    MAFFT 146 rlkqlleklaklvkkveek 164
+              r+ +  ek+ +l++++  +
+  HaRxL13  86 RALTNPEKMNRLFNQWYDE 104
+              5556677777888877665 PP
+
+>> HaRxL128  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   15.2   0.5     9e-05    0.0032       1      41 [.       1      50 [.       1      52 [. 0.82
+
+  Alignments for each domain:
+  == domain 1  score: 15.2 bits;  conditional E-value: 9e-05
+     MAFFT  1 MRlsylllllaaAllatsdaassagqaepvs.........lgsdddnnap 41
+              MR+++l+ l++ Al+a  d ++++ ++++ +         l+  d++n+p
+  HaRxL128  1 MRVHCLVFLASSALSARGDGVLEPADPDVAApysssvarsLTENDNDNVP 50
+              *************************9999997776677665555555555 PP
+
+>> HaRxL72  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   14.3   3.4   0.00017    0.0058       6      52 ..       6      56 ..       1      66 [. 0.78
+
+  Alignments for each domain:
+  == domain 1  score: 14.3 bits;  conditional E-value: 0.00017
+    MAFFT  6 llllla.aAllatsdaassagqaepvs...lgsdddnnapakRlLRsaeae 52
+              l  +a +All    a++++  ++++    ++s  d++ +++R+LR+++a 
+  HaRxL72  6 RLFSTAaVALLLLGVAVPTPETTTTSTtvvRTSSGDRTSEDTRSLRATDAP 56
+             555555466666666888888888888889****************99975 PP
+
+>> HaRxL48  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   14.0   4.7   0.00021    0.0075       4      89 ..       4      99 ..       1     171 [. 0.74
+
+  Alignments for each domain:
+  == domain 1  score: 14.0 bits;  conditional E-value: 0.00021
+    MAFFT  4 sylllllaaAllatsdaassagqaepvs.....lgsdddnnapakRlLRsaeaedddad.EERg....tlesktakapllekkiieklagkkkkag 89
+             +  ll+l ++++a sda s ++   + +     +++++++n + kR LR++++ ++ a  E R+      +  ++k  +l+ k+i++ a++++ +g
+  HaRxL48  4 CTPLLALTVIVSAGSDALSDPTVKRLAKlatinQAPATQSNSDSKRVLRASDVPNEVAAgESRSpkslWPWEVEDKLAPLKEKLISTSADDLEAGG 99
+             55677888********************************************99875556666666442222234444555555555555555444 PP
+
+>> HaRxL16  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   14.1   0.1   0.00019    0.0067       1      62 [.       1      74 [.       1     214 [. 0.77
+
+  Alignments for each domain:
+  == domain 1  score: 14.1 bits;  conditional E-value: 0.00019
+    MAFFT  1 MRlsyllllla.aAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddadEERg............t 62
+             MR +yl + ++  Al a +  as++  + +  +g+   ++   +RlLR+++++ +d+ E R+            +
+  HaRxL16  1 MRPCYLFVTFLgGALPAGVAPASELAKLGAATQGAHELEDETSGRLLRAHTSAKEDQ-EGRMipgseffekaqpV 74
+             9****9999999*****999999999999999***********************99.99996654444444440 PP
+
+>> scaffold_9_ORF1403063_fr3  H. arabidopsidis WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   14.1   0.1   0.00019    0.0067       1      62 [.       1      74 [.       1     214 [. 0.77
+
+  Alignments for each domain:
+  == domain 1  score: 14.1 bits;  conditional E-value: 0.00019
+                      MAFFT  1 MRlsyllllla.aAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddadEERg............t 62
+                               MR +yl + ++  Al a +  as++  + +  +g+   ++   +RlLR+++++ +d+ E R+            +
+  scaffold_9_ORF1403063_fr3  1 MRPCYLFVTFLgGALPAGVAPASELAKLGAATQGAHELEDETSGRLLRAHTSAKEDQ-EGRMipgseffekaqpV 74
+                               9****9999999*****999999999999999***********************99.99996654444444440 PP
+
+>> HaRxL10  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   14.0   0.0   0.00021    0.0073       1      62 [.       1      92 [.       1     234 [. 0.65
+
+  Alignments for each domain:
+  == domain 1  score: 14.0 bits;  conditional E-value: 0.00021
+    MAFFT  1 MRlsyllllla.aAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddadEERg..............................t 62
+             MR +yl + ++  Al a +  as +  + +  +g+   ++   +RlLR+++++ +d+ E R+                               
+  HaRxL10  1 MRPCYLFVTFLgGALPAGVAPASGLAKLGAATQGAHELEDETSGRLLRVHTSAKEDQ-EGRMipgseffekaqpvlhnlsinmpnldeikanA 92
+             99999999999899999888777777777777999999******************9.99996665555555555555555555544444440 PP
+
+>> HaRxL45  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 ?   12.5   6.8    0.0006     0.021       1      58 [.       1      99 [.       1     103 [. 0.85
+
+  Alignments for each domain:
+  == domain 1  score: 12.5 bits;  conditional E-value: 0.0006
+    MAFFT  1 MRlsylllllaaAllatsd..aassagqaepvs...........................lgsdddnnapakRlLRsaeaedddad............E 58
+             MR++y +l++a Al+a+++  + +s+++ +++s                           +++ + +  ++kR+LR+   ++++++            E
+  HaRxL45  1 MRIQYMALVVASALVASTThgVQASPNSVKSSSlrsrveargqldvngrttrfltsynhqATGHAASALHGKRSLRALSQAGKKKKghhddaeteaaeE 99
+             ***********888888877788888888888899************************9999999999*******88888887777777777777752 PP
+
+>> HaRxL137  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 ?   13.1   0.0   0.00039     0.014       1      62 [.       1      64 [.       1     223 [. 0.83
+
+  Alignments for each domain:
+  == domain 1  score: 13.1 bits;  conditional E-value: 0.00039
+     MAFFT  1 MRlsyllllla.aAllatsdaassagqaepvslgsdddnnapakRlLRsaeaedddadEERg..t 62
+              MR +yl + ++  Al a +  as +  + +  +g+   ++   +RlLR+++++ +d+ E R+  +
+  HaRxL137  1 MRPCYLFVTFLgGALPAGVAPASGLAKLGAATQGAHELEDETSGRLLRVHTSAKEDQ-EGRMipG 64
+              99999999999899999888777777777777999999*****************99.9998551 PP
+
+>> HaRxL23  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 ?   10.6   7.6    0.0023     0.081       1      54 [.       1      75 [.       1     118 [. 0.86
+
+  Alignments for each domain:
+  == domain 1  score: 10.6 bits;  conditional E-value: 0.0023
+    MAFFT  1 MRlsyllllla.aAllatsd....aassagqaepvs................lgsdddnnapakRlLRsaeaedd 54
+             MR++++  ++  aAll + +    + s+a+++++++                ++++++++a ++RlLR+ e+ + 
+  HaRxL23  1 MRATSAFWVTTtAALLLAGSgiqsVESTATSTDLIRslgtapsadqlnvqslRSKTATTRAAGHRLLRAVETKAS 75
+             888888888886666666667777777777777777999999999999999*****************9998765 PP
+
+>> HaRxL99  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 ?    9.7   2.7    0.0041      0.15       1      32 [.       1      37 [.       1     348 [. 0.90
+
+  Alignments for each domain:
+  == domain 1  score: 9.7 bits;  conditional E-value: 0.0041
+    MAFFT  1 MRlsylllllaaAllatsdaassagqaepvs......l 32
+             MR++  +ll+aaA ++t  +ass+ + ++ +      +
+  HaRxL99  1 MRVYPPVLLAAAAAIVTR-TASSSRSKKTDAnpahpdR 37
+             **********99999988.5888888888884544432 PP
+
+>> HaRxL100  
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 ?   10.0   0.9    0.0034      0.12       1      32 [.       1      37 [.       1     108 [. 0.86
+
+  Alignments for each domain:
+  == domain 1  score: 10.0 bits;  conditional E-value: 0.0034
+     MAFFT  1 MRlsylllllaaAllatsdaassagqaepvs......l 32
+              MR++  +ll+aaA ++t  +ass+ + ++ +      +
+  HaRxL100  1 MRVYPPVLLAAAAAIVTR-TASSSRSKKTDAipahpdR 37
+              **********99999988.5899998999887766652 PP
+
+>> scaffold_129_ORF624682_fr5  Ph. cinnamomi WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 ?   10.6   0.4    0.0023     0.079       1      52 [.       1      38 [.       1      43 [. 0.78
+   2 ?    1.2   6.4       1.7        59      98     172 ..      60     134 ..      45     151 .. 0.67
+
+  Alignments for each domain:
+  == domain 1  score: 10.6 bits;  conditional E-value: 0.0023
+                       MAFFT  1 MRlsylllllaaAllatsdaassagqaepvslgsdddnnapakRlLRsaeae 52
+                                MRls++l+l+ a+++  +   s+   a p s            R+LR+++++
+  scaffold_129_ORF624682_fr5  1 MRLSVFLVLVIATFVMVT---SAERAAVPES-----------ERNLRAQQVG 38
+                                *********976666644...5777777888...........******9987 PP
+
+  == domain 2  score: 1.2 bits;  conditional E-value: 1.7
+                       MAFFT  98 akaekkkrekrlasfekamkskkellaevtglaaaranelltrsalaarlkqlleklaklvkkveekkekeakar 172
+                                 +ka ++ ++ +l+ +e++ ++   + + ++g +a+ a+ +  ++a+ a++ q++ek  +++ kv++++  ++ ++
+  scaffold_129_ORF624682_fr5  60 SKAKQFEKAGKLKKAEAYTNTAGAISRLNKGQKAQLAEMVKANKAQVAAMVQMAEKEPEKLAKVVAEVAQKDPKK 134
+                                 566677777777777777777666666666666677777777777777777777777777777776665555554 PP
+
+>> Peff_R13_v2-728_ORF685449_fr4  Pe. effusa WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 ?    8.1   0.2     0.013      0.44     184     236 ..     154     206 ..     110     213 .. 0.77
+   2 ?    1.3   5.7       1.6        55     131     205 ..     283     357 ..     211     383 .. 0.82
+
+  Alignments for each domain:
+  == domain 1  score: 8.1 bits;  conditional E-value: 0.013
+                          MAFFT 184 kletklgeealellkklsaaskkekkslltlltklleelaakadllekaahka 236
+                                     l++k+++ea +l++++  +s++e+k + +l+++l++ l+ +++++++ + +a
+  Peff_R13_v2-728_ORF685449_fr4 154 SLGDKQSLEAAQLHYRQGLHSDPEHKGIKALYRRLKKVLKYVNRAEDAMQRGA 206
+                                    5899***********************************99999988877665 PP
+
+  == domain 2  score: 1.3 bits;  conditional E-value: 1.6
+                          MAFFT 131 aaranelltrsalaarlkqlleklaklvkkveekkekeakarlevelskvikkkletklgeealellkklsaask 205
+                                    ++ a+++l+ ++ + ++k++++++  ++k+ ++k +++  +++ + + k ikk+  +  +e+ ++ +  ++++++
+  Peff_R13_v2-728_ORF685449_fr4 283 VRSAKRALELDDSSQGFKEKVAQAEAALKQSKIKNYYKILGVSRRSDAKEIKKAYRKQALEWHPDKHTDKDETER 357
+                                    4567888999999999******************99999999999887774444444444444444444444443 PP
+
+
+
+Internal pipeline statistics summary:
+-------------------------------------
+Query model(s):                            1  (245 nodes)
+Target sequences:                       3419  (712122 residues searched)
+Passed MSV filter:                       452  (0.132202); expected 68.4 (0.02)
+Passed bias filter:                      296  (0.086575); expected 68.4 (0.02)
+Passed Vit filter:                       158  (0.0462123); expected 3.4 (0.001)
+Passed Fwd filter:                        97  (0.0283709); expected 0.0 (1e-05)
+Initial search space (Z):               3419  [actual number of targets]
+Domain search space  (domZ):              97  [number of targets reported over threshold]
+# CPU time: 0.27u 0.01s 00:00:00.28 Elapsed: 00:00:00.19
+# Mc/sec: 890.72
+//
+[ok]
+
+hmmsearch finished!
+
+HMM search done. 
+---
+
+Total of sequences found in REGEX: 56
+Total of sequences found in HMM: 97
+Total of redundant hits: 56
+Number of effector candidates: 97 
+---
+hmm.search finished!
+---
+  regex+hmm  : 97 (5.15 s)
+
+=== motif: CRN ===
+  regex hits : 4 (0.25 s)
+No alignment file is provided. Starting alignment with MAFFT.
+---
+Starting MAFFT alignment.
+---
+Executing MAFFT
+Please be patient
+MAFFT alignment finished!
+Starting HMM
+---
+Creating HMM profile
+
+Working...    done.
+Pressed and indexed 1 HMMs (1 names).
+Models pressed into binary file:   hmmbuild.hmm.h3m
+SSI index for binary model file:   hmmbuild.hmm.h3i
+Profiles (MSV part) pressed into:  hmmbuild.hmm.h3f
+Profiles (remainder) pressed into: hmmbuild.hmm.h3p
+HMM profile created.
+
+Starting HMM searches
+# hmmsearch :: search profile(s) against a sequence database
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# query HMM file:                  hmmbuild.hmm
+# target sequence database:        /home/sutripa/bench/benchmark_all.faa
+# per-seq hits tabular output:     hmmsearch.txt
+# sequence reporting threshold:    score >= 0
+# random number seed set to:       12345
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Query:       MAFFT  [M=390]
+Scores for complete sequences (score includes all domains):
+   --- full sequence ---   --- best 1 domain ---    -#dom-
+    E-value  score  bias    E-value  score  bias    exp  N  Sequence                       Description
+    ------- ------ -----    ------- ------ -----   ---- --  --------                       -----------
+   3.7e-195  646.1   0.0   4.1e-195  645.9   0.0    1.0  1  scaffold_9_ORF390908_fr1        Ph. capsici WY=N
+   4.3e-191  632.7   0.0   5.3e-191  632.4   0.0    1.0  1  scaffold_7_ORF311648_fr1        Ph. capsici WY=N
+      6e-72  240.4   0.6      7e-72  240.2   0.6    1.0  1  Peff_R13_v2-177_ORF246752_fr1   Pe. effusa WY=N
+      2e-60  202.5   1.5    2.9e-49  165.8   0.0    2.5  2  scaffold_18_ORF710255_fr3       Ph. capsici WY=N
+    1.1e-30  104.6   0.3    5.7e-29   99.0   0.1    2.2  2  Blac_SF5_v8_331_ORF1747140_fr3  B. lactucae WY=N
+    4.4e-21   73.0   0.1    4.5e-21   73.0   0.1    1.0  1  Plvit020_ORF597312_fr4          Pl. viticola INRA-PV221 WY=N
+    9.5e-18   62.0   0.0    1.5e-17   61.4   0.0    1.2  1  scaffold_12_ORF472385_fr4       Ph. capsici WY=N
+
+
+Domain annotation for each sequence (and alignments):
+>> scaffold_9_ORF390908_fr1  Ph. capsici WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  645.9   0.0  8.4e-198  4.1e-195       1     389 [.       1     434 []       1     434 [] 1.00
+
+  Alignments for each domain:
+  == domain 1  score: 645.9 bits;  conditional E-value: 8.4e-198
+                     MAFFT   1 mVeLfCviVGVagsvFeveidkgksVaaLKkaiKakNkkllkkvdardLqLFLAKkkdgaWLkdedraalklkkgkeedeikall 85 
+                               mV+LfC+iVGV g+vFeveid+g+sVaaLKk+iK++Nk++lk+vda+dLqLFLAKk dgaWLk++d+++++++k++eede+++++
+  scaffold_9_ORF390908_fr1   1 MVNLFCIIVGV-GNVFEVEIDDGASVAALKKEIKQENKIKLKGVDAGDLQLFLAKK-DGAWLKSKDLLRMRNEKTLEEDERDYMS 83 
+                               9**********.********************************************.**************************** PP
+
+                     MAFFT  86 erelyetnkikekledepseeeiHVLVvvsrklkyesPkaiDseneyl.....hleeertva.....sglltkklglllyvrkev 160
+                               er +++t++ikek+++e+++++iHVLV+v+r+++y++Pk++Ds+ne+l     h++e+r+++     s+++t++l+++++v++e+
+  scaffold_9_ORF390908_fr1  84 ERLDDPTVRIKEKFPSEYPDRSIHVLVQVRREFLYNQPKPRDSSNEWLaeffnHKVEPRSLPfvgnlSSFVTQPLPAKIRVKQEW 168
+                               ************************************************************************************* PP
+
+                     MAFFT 161 ldewalstflvekyavLddvapctefaslislkrvln..rlgkseevlvsmWdkiaesvlevllkqaqiekdsc..sslrsdlPd 241
+                               l+ewals++l+ek++vLdd+apc+ef+sli++kr+ln  r+gk+e++++smWd+i+++vl+vl++qa+i++dsc  ss+r+++Pd
+  scaffold_9_ORF390908_fr1 169 LNEWALSPGLQEKMFVLDDDAPCMEFTSLIFNKRTLNpfRRGKTENAFISMWDSIFRNVLDVLFTQAHIDRDSCngSSTRQKRPD 253
+                               ************************************************************************************* PP
+
+                     MAFFT 242 FlsvLerfvvlegeekpPerrvslgseklcsdlvtayGavpdlfGyiaskadivledl.Pisslvkgqvvtknisttllevke.. 323
+                               Fl+vL++++v++geekpP++++s+++e+lcs+lv+ayG+vp++fGy+as++di+l++l P+++l++g+vvtkni+t++levke  
+  scaffold_9_ORF390908_fr1 254 FLFVLDQVCVFRGEEKPPDVNISVPTEELCSKLVWAYGSVPYVFGYAASGYDIQLHALcPLDPLNVGGVVTKNIGTFNLEVKEhl 338
+                               ************************************************************************************* PP
+
+                     MAFFT 324 ......alkldllfdavkdelgasGadkfrvvtrs........................arvvfdvtefamakldsilekilder 378
+                                     +l+l+llf+a++de++asG+d+fr++trs                        arvv++v+ef+mak+++i+ek+lder
+  scaffold_9_ORF390908_fr1 339 fqivlvMLNLSLLFQAIADECPASGRDEFRDITRSsgwpskplqtsaqrleetslgtlrARVVGHVYEFQMAKSANIREKFLDER 423
+                               ************************************************************************************* PP
+
+                     MAFFT 379 lgslynnselg 389
+                               +g+++nnse+g
+  scaffold_9_ORF390908_fr1 424 WGQAHNNSEAG 434
+                               ********987 PP
+
+>> scaffold_7_ORF311648_fr1  Ph. capsici WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  632.4   0.0  1.1e-193  5.3e-191       1     389 [.       1     449 [.       1     451 [. 0.99
+
+  Alignments for each domain:
+  == domain 1  score: 632.4 bits;  conditional E-value: 1.1e-193
+                     MAFFT   1 mV..eLfCviVGVagsvFeveidkgksVaaLKkaiKakNkkllkkvdardLqLFLAKkkdgaWLkdedraalklkkgkeedeika 83 
+                               mV  +L+CviVGV+gs+F+v+i+kgksV++LK++iKakNkkll++vd+r+LqLFLAK++dg+WL+ +d+a+++l++g++++++ka
+  scaffold_7_ORF311648_fr1   1 MVstTLCCVIVGVVGSEFDVNIAKGKSVHQLKEVIKAKNKKLLENVDTRELQLFLAKTADGTWLSLTDHAVNSLRNGIIPTKVKA 85 
+                               88889******************************************************************************** PP
+
+                     MAFFT  84 llerelyetnkikekledepseeeiHVLVvvsrkl.......kyes......PkaiDseneylhleeertvasglltkklgllly 155
+                               ll+rely+++kik++led+p+e++iHVLV++s+ +       +++s      P+aiDs+n++lh++e++tv+sgl++kk+gllly
+  scaffold_7_ORF311648_fr1  86 LLKRELYPCDKIKDLLEDVPTENTIHVLVMRSSLHpfytwcpQWTSiaspfpPLAIDSTNPVLHIPEAYTVGSGLHNKKGGLLLY 170
+                               *********************************************9*************************************** PP
+
+                     MAFFT 156 vrkevldew.alstflvekyavLddvap......ctefaslislkrvlnrlgkseevlvsmWdkiaesvlevllkqaqiekdscs 233
+                               +rkev+d+w alstf+ve+ya+L++v+p      ct+fa+++sl+rv+++lgks++vl+++W+k+++s+l+++l+++q+ek++cs
+  scaffold_7_ORF311648_fr1 171 LRKEVMDGWkALSTFVVETYAELWIVGPpgtgksCTAFAFACSLNRVDGTLGKSWDVLWMSWSKGPDSELKCILFRGQDEKRTCS 255
+                               ************************************************************************************* PP
+
+                     MAFFT 234 slrsdlPdFlsvL..erfvvlegeekpPerrvslgseklcsd.........lvtayGav.....pdlfGyiaskadivledlPis 302
+                               +l+sdlP+Fl++L  e+fv+l+g++++Perr+slgs+k+++d         +vt++Gav     pdl+Gyi+ska++v+edlPis
+  scaffold_7_ORF311648_fr1 256 VLPSDLPSFLQTLqeETFVFLDGYTQTPERRTSLGSCKYWRDqnklqrrlvVVTSMGAVgkdwrPDLCGYIPSKATDVSEDLPIS 340
+                               **************99********************************************************************* PP
+
+                     MAFFT 303 slvkgqvvtknisttllevkealkldllfdavkdelgasG...........adkfrvvtrsarvvfdv.tefamakldsile... 372
+                               s+v++qv++k++s+tl+e++ealkld++fd+vkdelgasG           adkf+vv++sar++fdv tefam++lds+l+   
+  scaffold_7_ORF311648_fr1 341 SRVQDQVMFKMFSWTLSEYQEALKLDMFFDHVKDELGASGlilpvermdllADKFFVVGGSARMMFDVrTEFAMSQLDSALDsvg 425
+                               ************************************************************************************* PP
+
+                     MAFFT 373 .......kilderlgslynnselg 389
+                                      +i++e+l+sly+n++lg
+  scaffold_7_ORF311648_fr1 426 divqcltRIVGEGLPSLYGNFFLG 449
+                               **********************98 PP
+
+>> Peff_R13_v2-177_ORF246752_fr1  Pe. effusa WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  240.2   0.6   1.4e-74     7e-72       1     161 [.       1     168 [.       1     176 [. 0.98
+
+  Alignments for each domain:
+  == domain 1  score: 240.2 bits;  conditional E-value: 1.4e-74
+                          MAFFT   1 mVeLfCviVGVagsvFeveidkgksVaaLKkaiKakNkkllkkvdardLqLFLAKkkdgaWLkdedraalklkkgkeede 80 
+                                    mV+LfCviVGV++svF+++i+k++sV++LKkaiKakN++++ ++da+dL+LFLAK++dg+WLkd+d+aal+lk+gk++++
+  Peff_R13_v2-177_ORF246752_fr1   1 MVKLFCVIVGVRDSVFAIDIEKETSVYHLKKAIKAKNANTI-TCDAKDLHLFLAKMTDGVWLKDDDPAALELKTGKKHKD 79 
+                                    9***************************************9.************************************** PP
+
+                          MAFFT  81 ikallere...........lyetnkikekledepseeeiHVLVvvsrklkyes....PkaiDseneylhleeertvasgl 145
+                                    i+++++++           l+++nk+      +ps+e+iHVLVv+s+klk+es    P+++Dse++y++le+e+t+a+gl
+  Peff_R13_v2-177_ORF246752_fr1  80 IQKMIDADqaiatrtlkrwLFDDNKML-----QPSAEQIHVLVVASEKLKWESsplgPHIYDSESQYFWLEKEDTAATGL 154
+                                    ***************************.....************************************************ PP
+
+                          MAFFT 146 ltkklglllyvrkevl 161
+                                    l+k+  l+ly+r  ++
+  Peff_R13_v2-177_ORF246752_fr1 155 LPKR--LMLYCRPTFI 168
+                                    ****..******7665 PP
+
+>> scaffold_18_ORF710255_fr3  Ph. capsici WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !  165.8   0.0     6e-52   2.9e-49       1     118 [.       1     147 [.       1     150 [. 0.98
+   2 !   36.4   0.5   1.2e-12   5.7e-10     195     278 ..     148     208 ..     145     209 .] 0.90
+
+  Alignments for each domain:
+  == domain 1  score: 165.8 bits;  conditional E-value: 6e-52
+                      MAFFT   1 mV..eLfCviVGVagsvFeveidkgksVaaLKkaiKakNkkllkkvdardLqLFLAKk.......................kdg 59 
+                                mV  eLfC+iVGVa+svF+v+id+g++V++LK+aiK+kN+++  k++ar+LqLFLAK+                       k++
+  scaffold_18_ORF710255_fr3   1 MVkmELFCAIVGVAESVFSVMIDNGETVDDLKDAIKGKNEDI--KCPARNLQLFLAKQpveeeggqevvpvyhpsaekmkeKTY 82 
+                                88889*************************************..9*************************************** PP
+
+                      MAFFT  60 aWLkdedraalklkkgkeedeikallere...........lyetnkikekledepseeeiHVLVvvsrkl 118
+                                +WL+de+raalkl kg+++d+i+al++re           +ye+n+++     +ps++eiHVLVvv+r+l
+  scaffold_18_ORF710255_fr3  83 KWLPDEHRAALKLLKGESDDYINALTTREqilgsktlatwFYENNNME-----FPSNHEIHVLVVVPRRL 147
+                                ************************************************.....***************98 PP
+
+  == domain 2  score: 36.4 bits;  conditional E-value: 1.2e-12
+                      MAFFT 195 vlnrlgkseevlvsmWdkiaesvlevllkqaqiekdscsslrsdlPdFlsvLerfvvlegeekpPerrvslgseklcsdlvtay 278
+                                 ++rl+++ee++v+mW+++ae+v+e+++kqa                     erf++le++++pP+rrv+    + + +++ +y
+  scaffold_18_ORF710255_fr3 148 LDDRLARFEEIIVRMWQQMAEVVRERDRKQA---------------------ERFARLERALNPPRRRVN--PIHNWVKIISSY 208
+                                356****************************.....................9*****************..677788888776 PP
+
+>> Blac_SF5_v8_331_ORF1747140_fr3  B. lactucae WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   99.0   0.1   1.2e-31   5.7e-29       1     115 [.      44     160 ..      44     169 .. 0.91
+   2 ?    3.5   0.0     0.012       5.7      83     121 ..     730     768 ..     695     829 .. 0.77
+
+  Alignments for each domain:
+  == domain 1  score: 99.0 bits;  conditional E-value: 1.2e-31
+                           MAFFT   1 mVeLfCviVGVagsvFeveidkgksVaaLKkaiKakNkkllkkvdardLqLFLAKkkdgaWLkdedraalklkkgkeed 79 
+                                     mV+L+C+++GV   vF v+id+ + V aLKkaiK +N +++ k+da dL+L+LA+k   aWL+d ++ a +l++gke+d
+  Blac_SF5_v8_331_ORF1747140_fr3  44 MVKLMCALIGV-KGVFYVDIDEKEPVGALKKAIKTENPNKI-KCDADDLELYLARK-GNAWLSDSEPSAEQLEHGKEDD 119
+                                     9**********.88**************************9.9************9.99******************** PP
+
+                           MAFFT  80 eikallere.lyetnkikeklede....pseeeiHVLVvvs 115
+                                     +ik +l+ e l  t  i++ l++e    p  ++iHVLVv++
+  Blac_SF5_v8_331_ORF1747140_fr3 120 DIKSMLDCEpLKATRSIQDCLNEEqmpaPQLRQIHVLVVAP 160
+                                     *********87777778887765322227789******986 PP
+
+  == domain 2  score: 3.5 bits;  conditional E-value: 0.012
+                           MAFFT  83 allerelyetnkikekledepseeeiHVLVvvsrklkye 121
+                                      + + +  + n ++e l  +p++ ++H  V +  + ky 
+  Blac_SF5_v8_331_ORF1747140_fr3 730 CMDDGQPLPLNTMREILSRVPADSKVHLVVTRAMQKKYF 768
+                                     44455577999*****************99998887764 PP
+
+>> Plvit020_ORF597312_fr4  Pl. viticola INRA-PV221 WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   73.0   0.1   9.2e-24   4.5e-21       2     118 ..       3     120 ..       1     137 [] 0.81
+
+  Alignments for each domain:
+  == domain 1  score: 73.0 bits;  conditional E-value: 9.2e-24
+                   MAFFT   2 VeLfCviVGVagsvFeveidkgksVaaLKkaiKakNkkllkkvdardLqLFLAKkkdgaWLkdedraalklkkgkeedeikallere 88 
+                             V+LfC++VGV +sv  v+id  ++V +LK+ iK+k +      +a  L+L+LA+   g WLk+ d+    lkkg+++d i  l+  e
+  Plvit020_ORF597312_fr4   3 VTLFCAVVGV-ESVSPVDIDVSETVGHLKDMIKEKEEFG---FPASKLKLYLARD-GGSWLKSRDEDIKALKKGEIPDRISSLMREE 84 
+                             79********.***********************98876...6***********9.9**************************9999 PP
+
+                   MAFFT  89 ..lyetnkike.k.led..epseeeiHVLVvvsrkl 118
+                               + et ++ +   + +  e +e++i VLV  ++  
+  Plvit020_ORF597312_fr4  85 llMKETRNLSNdAyFSKtfERAEDDIQVLVELPEDA 120
+                             774455555431212221145788899999887765 PP
+
+>> scaffold_12_ORF472385_fr4  Ph. capsici WY=N
+   #    score  bias  c-Evalue  i-Evalue hmmfrom  hmm to    alifrom  ali to    envfrom  env to     acc
+ ---   ------ ----- --------- --------- ------- -------    ------- -------    ------- -------    ----
+   1 !   61.4   0.0     3e-20   1.5e-17       1     129 [.      28     173 ..      28     188 .. 0.83
+
+  Alignments for each domain:
+  == domain 1  score: 61.4 bits;  conditional E-value: 3e-20
+                      MAFFT   1 mVeLfCviVGVagsvFeveidkgksVaaLKkaiKakNkkllkkvdardLqLFLAKkkdg.aWLkdedraalklkkgkeedeika 83 
+                                mV LfC i G ag  F+v+i+  ++VaaLK ai a+  + l++++a +LqLFLA    g +WL+d    +  l  g  ++ i  
+  scaffold_12_ORF472385_fr4  28 MVMLFCTILGQAGRPFAVKIARTETVAALKRAIMAEDLNPLEDIEAEQLQLFLAVVPGGrKWLRDGSASVYDLTGGRLNNSIRT 111
+                                9*****************************************************9976658*********************** PP
+
+                      MAFFT  84 llere.................lyetnkikekledepseeeiHVLVvvsrkl.kyesPkaiDse 129
+                                ++                      +t  ++       s + +HVLV v+++    e Pk   se
+  scaffold_12_ORF472385_fr4 112 MIASPnilpdkrtlkdvlsaveSTDTGILR--TAFIDSMQPVHVLVKVRQRTlPLEVPKSTTSE 173
+                                **9988988888888887776433333333..3344577889****988775245556666554 PP
+
+
+
+Internal pipeline statistics summary:
+-------------------------------------
+Query model(s):                            1  (390 nodes)
+Target sequences:                       3419  (712122 residues searched)
+Passed MSV filter:                        63  (0.0184264); expected 68.4 (0.02)
+Passed bias filter:                       48  (0.0140392); expected 68.4 (0.02)
+Passed Vit filter:                         7  (0.00204738); expected 3.4 (0.001)
+Passed Fwd filter:                         7  (0.00204738); expected 0.0 (1e-05)
+Initial search space (Z):               3419  [actual number of targets]
+Domain search space  (domZ):               7  [number of targets reported over threshold]
+# CPU time: 0.04u 0.01s 00:00:00.05 Elapsed: 00:00:00.03
+# Mc/sec: 7337.23
+//
+[ok]
+
+hmmsearch finished!
+
+HMM search done. 
+---
+
+Total of sequences found in REGEX: 4
+Total of sequences found in HMM: 7
+Total of redundant hits: 4
+Number of effector candidates: 7 
+---
+hmm.search finished!
+---
+  regex+hmm  : 7 (2.12 s)
+
+ID lists written to /home/sutripa/bench/effectr 
+Score with compare_tools.py using format 'idlist'.
+effectR total 8.32 s

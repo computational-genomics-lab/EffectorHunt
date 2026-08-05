@@ -1,0 +1,61 @@
+# EffectorHunt configuration
+# Copy to config.yaml and pass with:  effectorhunt -c config.yaml ...
+# Anything left blank/absent is looked up on $PATH instead.
+
+tools:
+  # --- freely installable (conda) ---------------------------------------
+  getorf:      # /home/you/miniconda3/envs/effectorhunt/bin/getorf
+  transeq:
+  hmmsearch:
+
+  # --- academic licence required (see PREREQUISITES.md) -----------------
+  signalp:     # /opt/signalp-5.0b/bin/signalp
+  signalp6:    # signalp6
+  tmhmm:       # /opt/tmhmm-2.0c/bin/tmhmm
+  phobius:     # /opt/phobius/phobius.pl
+
+  # --- free alternatives -------------------------------------------------
+  deeptmhmm:   # path to the `biolib` executable (pip install pybiolib)
+
+  # --- EffectorP 3.0 ------------------------------------------------------
+  effectorp:   # /opt/EffectorP-3.0/EffectorP.py
+
+params:
+  # ORF calling (getorf). minsize/maxsize are in NUCLEOTIDES.
+  minsize: 90
+  maxsize:          # null = unlimited
+  find: 1           # 1 = protein translation between START and STOP
+  table: 0
+  min_aa: 0
+
+  # secretion filtering
+  sp_tool: signalp5      # signalp5 | signalp6 | phobius | deeptmhmm | none
+  tm_tool: tmhmm2        # tmhmm2 | deeptmhmm | phobius | none
+  organism: euk
+  max_tm_helices: 0
+  tm_ignore_first_n: 60  # a lone helix in the first 60 aa is usually the SP
+
+  # effector prediction
+  run_effectorp: true
+  effectorp_classes: [cytoplasmic, apoplastic]
+
+  # HMM
+  hmm_evalue: 1.0e-5
+  hmm_dom_evalue: 1.0e-3
+  use_ga_when_available: true
+
+  # motif regex
+  run_motif_regex: true
+  rxlr_window_start: 20
+  rxlr_window_end: 100
+  eer_window: 60
+  crn_window: 100
+
+  # topology: false = parallel + provenance (recommended)
+  #           true  = nested flowchart (undercounts CRN/WYL)
+  strict: false
+
+  # runtime
+  threads: 8
+  chunk_size: 20000
+  keep_intermediate: true

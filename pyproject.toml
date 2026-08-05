@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "effectorhunt"
+version = "0.6.0"
+description = "Predict secreted effectors and RXLR / CRN / WYL / custom classes from genome assemblies, and train new class HMMs"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Deepu" }]
+keywords = ["effector", "RxLR", "CRN", "WYL", "oomycete", "phytopathogen", "HMMER"]
+dependencies = [
+    "pyyaml>=5.4",
+]
+
+[project.optional-dependencies]
+free = ["pybiolib>=1.1"]     # DeepTMHMM, no academic licence needed
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+effectorhunt = "effectorhunt.cli:main"
+
+[tool.setuptools]
+packages = ["effectorhunt"]
+
+[tool.setuptools.package-data]
+effectorhunt = ["../config/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

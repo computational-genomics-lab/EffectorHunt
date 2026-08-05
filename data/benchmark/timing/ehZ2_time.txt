@@ -1,0 +1,38 @@
+[11:24:40] INFO    motifs: 11 pattern(s), 5 class rule(s) from motifs.yaml
+[11:24:40] INFO    EffectorHunt 0.6.0 | all stages | classes: EFFECTORS, RXLR, RXLR_NOEER, RXLR_LIKE, CRN, WY | mode: sensitive (parallel)
+[11:24:40] INFO    Checking external tools...
+[11:24:40] INFO      OK   getorf         /usr/bin/getorf
+[11:24:40] INFO      OK   signalp        /usr/local/bin/signalp  (invoked by name)
+[11:24:40] INFO      OK   tmhmm          /usr/local/bin/tmhmm
+[11:24:40] INFO      OK   EffectorP.py   /home/sutripa/tools/EffectorP-3.0/EffectorP.py
+[11:24:40] INFO      OK   hmmsearch      /home/sutripa/bin/hmmsearch
+[11:24:40] INFO      OK   model RXLR       /home/sutripa/EffectorHunt/models/RxLR_PF16810.hmm
+[11:24:40] INFO      OK   model CRN        /home/sutripa/EffectorHunt/models/CRN_PF20147.hmm
+[11:24:40] INFO      OK   model CRN        /home/sutripa/EffectorHunt/models/pfam_128_CRN_model.hmm
+[11:24:40] INFO      OK   model WY         /home/sutripa/EffectorHunt/models/WY_domain.hmm
+[11:24:40] INFO    1 input file(s)
+[11:24:40] INFO    ======================================================================
+[11:24:40] INFO    GENOME 1/1: /home/sutripa/bench/benchmark_all.faa
+[11:24:40] INFO    ======================================================================
+[11:24:40] INFO    stage 1 (secretome) up to date - reusing 770 secreted sequences (--force to redo)
+[11:24:40] INFO    stage 2 (effectors) up to date - reusing 388 effectors (--force to redo)
+[11:24:40] INFO    --- stage 3/3: classification (EFFECTORS, RXLR, RXLR_NOEER, RXLR_LIKE, CRN, WY) ---
+[11:24:40] INFO    class RXLR_LIKE has no HMM - it will be called on motif evidence only
+[11:24:40] INFO    class RXLR_NOEER has no HMM - it will be called on motif evidence only
+[11:24:40] INFO    HMM search over all_orfs.faa (sensitive/parallel mode)
+[11:24:40] INFO      hmmsearch iter 1  model=RXLR_PF16810           cutoff=E<=1e-05 @ Z=1,900,000
+[11:24:40] INFO        -> 3 hits
+[11:24:40] INFO      hmmsearch iter 1  model=CRN_PF20147            cutoff=GA (Pfam gathering; database-size independent)
+[11:24:40] INFO        -> 7 hits
+[11:24:40] INFO      hmmsearch iter 1  model=CRN_128_sharp          cutoff=E<=1e-05 @ Z=1,900,000
+[11:24:40] INFO        -> 7 hits
+[11:24:40] INFO      hmmsearch iter 1  model=WY_domain              cutoff=E<=1e-05 @ Z=1,900,000
+[11:24:40] INFO        -> 40 hits
+[11:24:41] INFO    motifs: scanned 3,419 sequences, 116 satisfy a class rule (25 of them not found by HMM/EffectorP)
+[11:24:41] INFO    Master table -> effectorhunt_results.tsv (427 rows, 55 columns)
+[11:24:41] INFO    stage 3: CRN=7 EFFECTOR=388 RXLR=67 RXLR_LIKE=72 RXLR_NOEER=103 WY=40
+[11:24:41] INFO    Batch summary -> /home/sutripa/bench/eh_Z2/batch_summary.tsv
+[11:24:41] INFO    ======================================================================
+[11:24:41] INFO    benchmark_all.faa            ORFs=3,419     secreted=770     effectors=388     CRN=7 EFFECTOR=388 RXLR=67 RXLR_LIKE=72 RXLR_NOEER=103 WY=40
+[11:24:41] INFO    Done. Results in /home/sutripa/bench/eh_Z2
+EffectorHunt_Z2 1.06 s

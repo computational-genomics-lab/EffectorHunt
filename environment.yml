@@ -1,0 +1,28 @@
+name: effectorhunt
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python=3.10
+  - emboss>=6.6          # getorf, transeq
+  - hmmer>=3.3           # hmmsearch, hmmbuild, hmmpress
+  - effectorp=3.0        # EffectorP 3.0
+  - cd-hit>=4.8          # build-model: clustering
+  - mafft>=7.5           # build-model: MSA (default)
+  - clustalw>=2.1        # build-model: MSA (what your original pipeline used)
+  - seqkit               # convenience, not required
+  - pyyaml
+  - pip
+  - pip:
+      - pybiolib          # DeepTMHMM fallback (no academic licence)
+      - -e .
+
+# NOT installable from conda - academic licence + registration required.
+# See PREREQUISITES.md:
+#   SignalP 5.0 / 6.0   https://services.healthtech.dtu.dk/services/SignalP-5.0/
+#   TMHMM 2.0           https://services.healthtech.dtu.dk/services/TMHMM-2.0/
+#   Phobius (optional)  https://software.sbc.su.se/cgi-bin/request.cgi?project=phobius
+#
+# If you cannot obtain those, run with:
+#   effectorhunt predict ... --sp-tool deeptmhmm --tm-tool deeptmhmm

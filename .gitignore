@@ -1,0 +1,83 @@
+# ---------------------------------------------------------------------------
+# LICENSED THIRD-PARTY SOFTWARE - NEVER COMMIT
+# SignalP, TMHMM and EffectorP require individual registration/licences and
+# may not be redistributed. Committing them, even to a private repo, breaches
+# their terms and blocks the repo from ever being made public.
+# ---------------------------------------------------------------------------
+signalp*
+tmhmm*
+TMHMM*
+EffectorP*/
+*.sav
+weka*/
+*.jar
+
+# ---------------------------------------------------------------------------
+# LARGE GENERATED DATA - keep out of git history
+# Once a 300 MB file is committed it is in the history forever, even if
+# deleted later. Deposit these in Zenodo instead and cite the DOI.
+# ---------------------------------------------------------------------------
+all_orfs.faa
+orfs_raw.fasta
+*_orfs.faa
+intermediate/
+eh_*/
+results*/
+out*/
+*.domtbl
+*.tbl
+*.sto
+*.h3?
+CRN_new_effectors.out
+new_CRN.txt
+extracted_new_effectors*
+
+# Genome assemblies - large, and usually already public under an accession
+*.fna
+*.fa
+*.fasta
+!config/**/*.fasta
+!tests/data/*.fa*
+
+# Per-run outputs
+*.log
+nohup.out
+effectorhunt.log
+batch_summary.tsv
+effectorhunt_results.tsv
+summary.json
+report.html
+calls_*.tsv
+*_hits.tsv
+
+# ---------------------------------------------------------------------------
+# KEEP (negated) - small, essential, and the thing reviewers need
+# ---------------------------------------------------------------------------
+!models/*.hmm
+!models/*.md
+!models/*.training.faa
+!data/**
+
+# ---------------------------------------------------------------------------
+# Python / editors
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+.Rproj.user
+.Rhistory
+R/library/
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Filenames corrupted by stray escape codes (one exists in hm_models/CRN)
+*$'\b'*
+*'['*

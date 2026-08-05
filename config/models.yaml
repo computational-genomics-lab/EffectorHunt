@@ -1,0 +1,271 @@
+# EffectorHunt model registry
+# -----------------------------------------------------------------------
+# Paths are resolved relative to THIS file unless absolute.
+# Drop your .hmm files into ../models/ and they are picked up automatically.
+#
+# use_ga: true    -> use the model's own Pfam GA gathering threshold
+#                    (only works if the .hmm actually carries a GA line)
+# evalue:         -> sequence E-value cutoff for models WITHOUT a GA line
+# dom_evalue:     -> per-domain i-E-value cutoff
+#
+# NOTE on cutoffs: your in-house clustered_CRN model (653 positions, 482 seqs)
+# has NO GA line, so it is scored on E-value alone. 1e-5 is a defensible
+# starting point but you should calibrate it against a positive control set
+# before publishing counts.
+
+classes:
+
+  RXLR:
+    # BIT-SCORE CALIBRATION (scripts/calibrate_score.py, 129 curated HaRxL
+    # positives, 1,290 shuffles, 2,000 real secreted proteins):
+    #
+    #   score>=   recall(129)   decoy FP   bg FP
+    #      0.0       27% (35)     0.0%      0.9%
+    #     12.5       23% (30)     0.0%      0.8%
+    #     15.0       17% (22)     0.0%      0.5%
+    #     27.5        2%  (2)     0.0%      0.1%   <-- GA 26.9 sits here
+    #
+    # The long-standing "PF16810 finds only 2/129 known RxLRs" result is a
+    # THRESHOLD artifact, not model blindness. At its own gathering cutoff the
+    # model returns 2; relaxed to ~12.5 bits it returns 30, for 0.8% background
+    # instead of 0.1%. Pfam GA cutoffs are tuned for whole-proteome family
+    # assignment with near-zero false discovery - far stricter than what an
+    # effector screen wants, where a candidate list is triaged downstream.
+    #
+    # GA off + E-value was tried first and did NOTHING, for a reason worth
+    # recording: E<=1e-5 is ~28 bits on the 3,419-sequence benchmark and ~37.5
+    # bits at 1.9M ORFs, both STRICTER than the GA of 26.9 it replaced. The
+    # measured genome-scale result was byte-identical (85 TP, 55 bg FP) before
+    # and after. Relaxing a Pfam GA cutoff by switching to an E-value is not a
+    # relaxation at all once the database is large.
+    #
+    # min_score is the only threshold that holds 12.5 bits at every database
+    # size, which is the whole reason bit scores are supported. Cost, stated
+    # plainly: at 1.9M ORFs this admits roughly an order of magnitude more
+    # PF16810 hits than E<=1e-5 did. For a triaged candidate list that is the
+    # intended trade; for a headline count it is not. Comment min_score out and
+    # the model reverts to ~2/129.
+    #
+    # Two honest caveats:
+    #  * Even at its best, 27% recall is well short of the in-house WY model
+    #    (90% on held-out WY positives), so this stays a supporting model.
+    #  * The bg column overstates FPs badly for THIS class: those 2,000
+    #    sequences were sampled as WY-negative, not RxLR-negative, so an
+    #    unknown fraction of the 16-17 "false positives" are real RxLRs.
+    - name: RXLR_PF16810
+      path: ../models/RxLR_PF16810.hmm
+      source: pfam
+      use_ga: false           # PF16810 carries GA 26.9; see calibration above
+      evalue: 1.0e-5          # fallback if min_score is commented out
+      dom_evalue: 1.0e-3
+      min_score: 12.5         # database-size independent; 30/129 vs GA's 2/129
+    # Uncomment once you have an in-house RxLR model. PF16810 alone is weak:
+    # 141 positions from only 18 seed sequences, which is why the RxLR-EER
+    # motif columns matter as much as the HMM for this class.
+    # - name: RXLR_inhouse
+    #   path: ../models/RXLR_inhouse.hmm
+    #   source: inhouse
+    #   evalue: 1.0e-5
+    #   dom_evalue: 1.0e-3
+
+  CRN:
+    # PF20147 "Crinkler" - 106 positions, 185 seqs, GA 24.6.
+    # Covers the N-TERMINAL DOMAIN ONLY. Specific and calibrated, but blind to
+    # a CRN whose N-terminus fell into a different six-frame ORF.
+    - name: CRN_PF20147
+      path: ../models/CRN_PF20147.hmm
+      source: pfam
+      use_ga: true
+
+    # DISABLED - 128_CRN_model.hmm (653 positions, EFFN 16.6).
+    #
+    # Built from THE SAME 482 sequences as CRN_128_sharp below, so it is a
+    # second build of one dataset, not independent evidence. Three reasons it
+    # was dropped rather than kept:
+    #   1. Calibration against composition-matched shuffles showed the worst
+    #      true positive at E=83 and the best decoy at E=1.2 - a wide overlap,
+    #      meaning its weak tail cannot be distinguished from noise.
+    #      CRN_128_sharp separated cleanly (worst TP 0.2, best decoy 0.66).
+    #   2. On a real genome it produced 24 hits vs the sharp model's 30, and
+    #      was the best-scoring model for only 1 of 17 candidates.
+    #   3. Keeping both invites double-counting: a sequence hitting both is
+    #      one observation, not two.
+    # Re-enable if you want maximum recall and are prepared to inspect the
+    # weak tail by hand.
+    # - name: CRN_clustered_128
+    #   path: ../models/128_CRN_model.hmm
+    #   source: inhouse
+    #   evalue: 1.0e-5
+    #   dom_evalue: 1.0e-3
+
+    # 423 positions, EFFN 103.3: much sharper -> more specific at the same
+    # E-value. Prefer this one if you have to pick a single in-house model.
+    - name: CRN_128_sharp
+      path: ../models/pfam_128_CRN_model.hmm
+      source: inhouse
+      evalue: 1.0e-5
+      dom_evalue: 1.0e-3
+
+  # THE TWO MODELS ABOVE REMAIN UNCALIBRATED. Their 482-sequence training set
+  # has no species labels and no motif verification, so no holdout design
+  # succeeded against them - see VALIDATION.md, "CRN". Every available CRN
+  # positive set is already inside that alignment (21 of 23 literature-derived
+  # CRNs had a training homologue at E<=1e-10). What IS established: both
+  # return 0 hits on 2,000 shuffled sequences, so neither scores on composition
+  # or length. Treat their output as a screen, not a calibrated count.
+  #
+  # Training alignment recovered to validation/crn/crn_training_482.faa after a
+  # 2025 clustering run overwrote the original. Do not overwrite it again.
+
+  # ---------------------------------------------------------------------
+  # CRN_nterm: the one CRN model with a measured threshold.
+  #
+  # Trained on 85 unique N-terminal sequences (50 aa each) from Midgley et al.
+  # 2024, BMC Genomics 25:435, Supplementary Table 11 - all verified to carry
+  # both LXLFLAK and HVLVXXP, and labelled by species. Species labels are why
+  # this model could be validated and the two above could not: they permit a
+  # leave-one-species-out holdout.
+  #
+  # M=49 (the LFLAK region), eff_nseq 6.78 - essentially identical to Pfam
+  # PF20147's 6.71. re/pos 1.128 is not a defect: HMMER targets ~45 bits of
+  # TOTAL relative entropy, so a 49-position model gets a higher per-position
+  # value than a 106-position one.
+  #
+  # TWO INDEPENDENT SPECIES HOLDOUTS at score>=57.5:
+  #
+  #   held-out species      n    recall   decoy FP   bg FP
+  #   P. cinnamomi         20    95%      0.0%       0.2%    (full-length test)
+  #   P. megakarya         17    82%      0.0%       0.2%    (N-terminal test)
+  #
+  # Both show a genuine decay curve; the three earlier holdout designs against
+  # the 482 returned a flat 100%, which was redundancy rather than recall.
+  #
+  # Report 82-95% and name the held-out species. Do not quote 95% alone: the
+  # P. megakarya test was the EASIER one (50-mer query against a 49-position
+  # model) yet scored lower, meaning P. megakarya CRNs are genuinely more
+  # divergent. 82% is the more conservative and more informative figure.
+  #
+  # Bounding the claim: this is generalisation to an unseen Phytophthora
+  # species, NOT to a novel genus. CRN's N-terminal domain is conserved across
+  # the genus, so a species holdout is an upper bound. And this models the
+  # LFLAK REGION only - it is not a full-length CRN model, because the
+  # published table contains 50-residue sequence starts, not whole proteins.
+  #
+  # WHY 57.5 AND NOT LOWER. The holdout could not answer this: recall was flat
+  # at 95% from 17.5 to 57.5, because 20 test sequences cannot discriminate
+  # across a 40-bit range. A holdout that small validates that a model works;
+  # it cannot say where to cut. Those are different questions.
+  #
+  # Architecture precision on P. sorghi (1.88M ORFs) settled it:
+  #
+  #   T       hits   arch-supported   precision
+  #   20       26         11             44%
+  #   30       21          9             43%
+  #   40       18          9             50%
+  #   50       16          9             56%
+  #   57.5     14          8             57%
+  #
+  # Going from 57.5 to 20 adds 12 hits but only 3 with CRN architecture - a
+  # 25% precision increment, the same poor marginal quality seen when relaxing
+  # PF16810. 57.5 is kept as a HIGH-CONFIDENCE tier, analogous to WY_STRICT.
+  #
+  # Do not claim this model improves CRN detection. On P. sorghi its 14 hits
+  # are a strict SUBSET of both other CRN models (PF20147: 16, CRN_128_sharp:
+  # 24). Its value is that it is the only CRN model here whose threshold rests
+  # on a measured holdout rather than inheritance or guesswork.
+  #
+  # Corroboration worth noting: at T=50 this model returns 16 hits at 56%
+  # architecture precision - the same count and the same precision as PF20147,
+  # despite being built from entirely different sequences. Two independently
+  # constructed models converging on the same set is evidence for both.
+    - name: CRN_nterm
+      path: ../models/CRN_nterm.hmm
+      source: inhouse
+      evalue: 1.0e-5
+      dom_evalue: 1.0e-3
+      min_score: 57.5   # 95% / 82% across two species holdouts; see above
+
+  # --- WY: the OOMYCETE effector fold ------------------------------------
+  # A three-helix alpha-helical fold in the C-terminal effector domain of
+  # cytoplasmic oomycete effectors, named for conserved Trp and Tyr in its
+  # hydrophobic core (Boutemy et al. 2011). Present in ~44% of annotated RxLR
+  # effectors across P. infestans / ramorum / sojae - AND in host-recognised
+  # effectors that carry no RXLR motif at all (Wood et al. 2020, Bremia).
+  # Those are invisible to PF16810 and to the RxLR-EER regex, which is why
+  # this class is the biggest single recall gain available.
+  #
+  # There is no Pfam entry. Either obtain the published HMM (see
+  # models/README.md) or build one with `effectorhunt build-model`.
+  # Sensitive tier. E<=1e-5 chosen by measurement, not preference: swept
+  # against the Baxter/Tyler curated w/Y annotation (scripts/wy_evalue_sweep.sh)
+  # it maximises F1 (recall 83%, precision 59% vs that annotation, F1 0.69).
+  # 1e-10 raises precision to 92% but recall collapses to 38%.
+  #
+  # BIT-SCORE CALIBRATION (scripts/calibrate_score.py, 39 held-out B. lactucae
+  # WY=Y positives, 390 shuffles of them, 2,000 WY-negative real proteins):
+  #
+  #   score>=   recall(39)   decoy FP   bg FP        RxLR carriage(129 HaRxL)
+  #     17.5       92%        0.0%      1.5%              71%
+  #     25.0       90%        0.0%      0.9%              42%   <-- see below
+  #     37.5       69%        0.0%      0.2%              19%
+  #
+  # Two independent lines converge on ~25 bits. It holds 90% recall on held-out
+  # true WY sequences, and it fires on 42% of curated RxLRs against a published
+  # WY-carriage rate of ~44% - a number this calibration never saw. Below 25
+  # the RxLR carriage rate runs well above what the biology allows (71% at
+  # 17.5), which is over-calling, not recall.
+  #
+  # min_score is NOT set here, deliberately. A bit score is database-size
+  # independent, which is what makes the table above comparable - but at 1.9M
+  # ORFs it removes the multiple-testing correction that keeps the absolute FP
+  # count survivable. Extrapolated, 25 bits genome-wide is roughly 4x the WY
+  # calls that E<=1e-5 returns. Set min_score: 25.0 when you want the model
+  # characterised on a benchmark; leave the E-value for genome scans.
+  #
+  # Consequence to state in any write-up: E<=1e-5 on 1.9M ORFs is ~37.5 bits,
+  # so genome runs operate at ~69% recall, NOT the 92% measured on the
+  # benchmark. Quote 92% only for benchmark-scale claims.
+  WY:
+    - name: WY_domain
+      path: ../models/WY_domain.hmm
+      source: inhouse
+      evalue: 1.0e-5
+      dom_evalue: 1.0e-3
+      # min_score: 25.0     # uncomment for database-size-independent runs
+
+  # High-confidence tier: the SAME model at a much stricter cutoff.
+  #
+  # Why both are reported rather than one being chosen: on the curated set,
+  # 1e-10 gives 23 curator-annotated hits against 2 unannotated (11:1), while
+  # 1e-5 gives 50 against 35 (1.4:1). The strong hits are overwhelmingly
+  # curator-supported; the marginal ones are not. Since the 2008 annotation is
+  # manual and incomplete, an unannotated hit is not necessarily wrong - so
+  # neither threshold is defensible as the single right answer.
+  #
+  # Report WY for recall and WY_STRICT as the conservative subset. If a
+  # reviewer challenges the WY count, WY_STRICT is the number that survives.
+  WY_STRICT:
+    - name: WY_domain_strict
+      path: ../models/WY_domain.hmm
+      source: inhouse
+      evalue: 1.0e-10
+      dom_evalue: 1.0e-8
+
+  # --- WYL: the BACTERIAL domain, unrelated to the above -----------------
+  # PF18488 "WYL_3" is a prokaryotic ligand-sensing regulator of CRISPR-Cas
+  # and antiphage defence systems. It shares a name with the oomycete WY fold
+  # and nothing else. Keep it enabled only as a CONTAMINATION SCREEN: hits in
+  # an oomycete assembly indicate bacterial sequence in the assembly, not
+  # effectors. Disabled by default to avoid the two being confused.
+  # WYL:
+  #   - name: WYL_PF18488
+  #     path: ../models/WYL_PF18488.hmm
+  #     source: pfam
+  #     use_ga: true
+
+# Add your own like this, then run with --classes MYCLASS
+#  MYCLASS:
+#    - name: my_trained_model
+#      path: ../models/my_trained_model.hmm
+#      source: user
+#      evalue: 1.0e-5
