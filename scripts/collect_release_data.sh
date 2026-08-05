@@ -56,7 +56,9 @@ say ""
 say "=== comparator outputs (small tables, needed to re-score) ==="
 copy ~/bench/effectorp_out.tsv        benchmark/comparators
 copy ~/bench/effectoro_out.csv        benchmark/comparators
-copy ~/bench/effectr                  benchmark/comparators/effectr
+# NOTE: copy() appends basename(src), so the destination subdir must NOT
+# repeat it or you get comparators/effectr/effectr/.
+copy ~/bench/effectr                  benchmark/comparators
 
 say ""
 say "=== WY validation (held-out design) ==="
@@ -83,6 +85,32 @@ copy ~/validation/crn/pcin/pcin_crns.faa          validation/crn
 copy ~/validation/crn/pcin/crn_nterm_156.faa      validation/crn
 copy ~/validation/crn/crn_candidates.faa          validation/crn
 copy ~/validation/crn/exclude_ids.txt             validation/crn
+
+say ""
+say "=== model training provenance ==="
+# Where each shipped HMM came from. The CRN 482-sequence alignment was nearly
+# destroyed when a 2025 clustering run reused the name 'clustered_CRN' and
+# overwrote the original; archiving the inputs is how that stops recurring.
+#
+# NOTE on the RXLR set: 128_Phytopthora_RXLR.fa is the in-house RxLR seed data.
+# The model built from it (RXLR_inhouse.hmm) is NOT currently enabled in
+# models.yaml - the shipped RXLR model is Pfam PF16810. It is archived anyway,
+# because unrecorded training data is how the CRN provenance was almost lost.
+copy ~/hm_models/RXLR/128_Phytopthora_RXLR.fa    provenance/rxlr
+copy ~/hm_models/RXLR/clustered_seq.fasta        provenance/rxlr  rxlr_clustered.fasta
+copy ~/hm_models/RXLR/clustered_seq.fasta.clstr  provenance/rxlr  rxlr_clustered.fasta.clstr
+copy ~/hm_models/CRN/pfam_128_CRN.aln            provenance/crn
+copy ~/hm_models/CRN/128_Phytopthora_CRN.fa      provenance/crn
+
+say ""
+say "=== per-genome result summaries (small; the 3.7 table depends on them) ==="
+copy ~/eh_psorp6/GCA_026184515.1_PsorP6_UCD_v1_genomic/summary.json \
+     genomes  P_sorghi_P6.summary.json
+copy ~/eh_pinf/Pinf1306_UCR1/summary.json        genomes  P_infestans_1306.summary.json
+copy ~/eh_multigenome/batch_summary.tsv          genomes  agathidicida_melonis.batch_summary.tsv
+for f in ~/eh_multigenome/*/summary.json; do
+  copy "$f" genomes "$(basename "$(dirname "$f")").summary.json"
+done
 
 say ""
 say "=== HMM models (small, and the core of the tool) ==="
