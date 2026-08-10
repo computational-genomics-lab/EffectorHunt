@@ -1,0 +1,80 @@
+# Where everything lives
+
+The repository holds code, models, and small data. Large run outputs and genome
+assemblies stay on the server and are cited by accession. This file records
+what is where, so nothing is lost when the server is reprovisioned.
+
+## In this repository
+
+| path | contents |
+|---|---|
+| `effectorhunt/` | the package |
+| `models/*.hmm` | the seven shipped HMMs |
+| `config/` | `models.yaml`, `motifs.yaml`, machine configs |
+| `data/benchmark/` | `benchmark_all.faa`, ID lists, comparator outputs, timings |
+| `data/validation/` | curated sets: HaRxL, PvRXLR, Baxter annotations, WY and CRN holdouts |
+| `data/provenance/` | model training inputs (RXLR seed set, CRN alignment) |
+| `data/genomes/` | per-genome `summary.json` and batch summaries |
+| `tests/` | 120+ tests including shipped-config and oversized-ORF regressions |
+| `paper/` | manuscript draft and pre-submission checklist — **private only** |
+
+## On the server, NOT in git
+
+Excluded for size or licensing. Back these up independently of git.
+
+| path | why excluded | recoverable? |
+|---|---|---|
+| `~/bench/eh*`, `~/eh_*` | run directories, GB-scale | yes — rerun, summaries are in `data/genomes/` |
+| `~/*/all_orfs.faa` | 100s of MB per genome | yes — rerun `getorf` |
+| `~/assemblies/*.fna` | large; public under accession | yes — `datasets download` |
+| `~/Pcapsici_LT1534_v11/` etc. | NCBI download packages | yes — accessions in `data/genomes/` and manuscript 3.7.2 |
+| `~/Bremia-lactucae-WY-effector-characterization/` | external repository | yes — clone from github.com/kelseywood |
+| `~/oomycete-effector-prediction/` | EffectorO, external | yes — clone from github.com/mjnur |
+| `~/hm_models/` | historical model-building workspace | **PARTIAL — see below** |
+| `~/tools/EffectorP-3.0/`, SignalP, TMHMM | licensed, non-redistributable | yes — re-register |
+| `~/eh-venv/` | virtualenv | yes — `pip install -e .` |
+
+### The one irreplaceable directory
+
+`~/hm_models/` is the only place the original model-building work exists. The
+inputs now archived in `data/provenance/` are the pieces that matter, but the
+directory also contains intermediate clustering rounds
+(`round_*.patmatdb`, `extracted_new_effectors_*.fasta`) not reproducible from
+anything in git.
+
+A 2025 clustering run there already destroyed one training file by reusing the
+name `clustered_CRN`. **Take a compressed archive of `~/hm_models/` and store
+it off this server.**
+
+```bash
+tar czf ~/hm_models_$(date +%Y%m%d).tar.gz -C ~ hm_models
+ls -lh ~/hm_models_*.tar.gz
+```
+
+## Genome accessions used
+
+| species | accession | input type |
+|---|---|---|
+| *P. sojae* P6497 | GCF_000149755.1 | proteome |
+| *P. ramorum* NA1 (principal haplotype) | GCA_020800215.1 | proteome |
+| *P. capsici* LT1534 | GCA_000325885.1 | ORFs |
+| *P. ramorum* Pr-102 | GCA_000149735.1 | ORFs |
+| *P. sorghi* P6 | GCA_026184515.1 | ORFs |
+| *P. agathidicida* NZFS3770 | (local) | ORFs |
+| *P. melonis* | (local) | ORFs |
+| *P. infestans* 1306 | Pinf1306_UCR1 (local) | ORFs |
+
+Not used: `GCA_003956735.1` (*P. ramorum* Pr102_V2) — NCBI flags it
+`is_atypical: genome length too large`, consistent with uncollapsed haplotypes,
+which would inflate every count.
+
+## Before the repository goes public
+
+- [ ] Remove `paper/`, or move to a separate private repository
+- [ ] Genericise `sync.sh` (hardcodes `sutripa@10.0.0.239`)
+- [ ] Confirm `HaRxL_baxter129.faa` is redistributable; if not, cite Baxter
+      *et al.* and drop the file
+- [ ] Add `LICENSE` and `CITATION.cff`
+- [ ] Rebuild all models under one HMMER version (currently 3.2.1 models,
+      3.4 runtime) or state the version per model
+- [ ] Deposit large data in Zenodo and cite the DOI
