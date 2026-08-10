@@ -113,8 +113,13 @@ for f in ~/eh_multigenome/*/summary.json; do
 done
 
 say ""
-say "=== HMM models (small, and the core of the tool) ==="
-for m in ~/EffectorHunt/models/*.hmm; do copy "$m" ../models; done
+say "=== HMM models: already in models/, nothing to collect ==="
+# models/*.hmm live in the repo and are tracked directly. An earlier version of
+# this script copied them to data/../models -> models/, i.e. onto themselves.
+say "  $(ls "$REPO"/models/*.hmm 2>/dev/null | wc -l) model(s) tracked in models/"
+ls "$REPO"/models/*.hmm 2>/dev/null | while read -r m; do
+  say "    $(basename "$m")"
+done
 
 say ""
 if [[ $GO -eq 0 ]]; then
