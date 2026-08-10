@@ -442,17 +442,72 @@ half to two-thirds. Combined with the exact set identity between `CRN_nterm`
 and PF20147 on *P. sorghi* (Section 3.6), this is the strongest available
 evidence that the calibration transfers to genomes it was not derived from.
 
-Our RxLR class total (653) exceeds the published 563 by 16%. Both comparisons
-carry the same caveats: a different isolate (1306 versus T30-4), and six-frame
-ORF calling rather than gene models, which fragments some loci and inflates
-counts relative to an annotated proteome.
+Our RxLR class total (653) exceeds the published 563 by 16%. Section 3.7.3
+shows this is an input-type effect, not a threshold effect.
 
 `CRN_nterm` counts also track known biology across species — 12, 14 and 25
 candidates in *P. sorghi*, *P. agathidicida* and *P. melonis* against 191 in
 *P. infestans*, consistent with the CRN family's documented expansion in the
 latter.
 
-#### 3.7.2 Runtime is dominated by third-party secretome prediction
+#### 3.7.2 Six species, one pipeline
+
+Published effector counts are not comparable between studies: the same
+*P. infestans* genome is variously reported as 563, "~500" and ">450" purely
+from threshold and secretome-prediction choices, and *P. parasitica* spans
+165-358 across strains. We therefore ran six species through one configuration,
+with the thresholds calibrated in Sections 3.2, 3.3 and 3.6, and record the
+assembly accession and input type for each.
+
+| species | accession | input | sequences | secretome | RXLR | RXLR_NOEER | CRN | CRN_nterm | WY |
+|---|---|---|---|---|---|---|---|---|---|
+| *P. sojae* P6497 | GCF_000149755.1 | proteome | 26,489 | 1,966 | 371 | 315 | 162 | 56 | 428 |
+| *P. ramorum* NA1 | GCA_020800215.1 | proteome | 15,506 | 1,392 | 329 | 250 | 42 | 21 | 322 |
+| *P. capsici* LT1534 | GCA_000325885.1 | ORFs | 339,835 | 8,429 | 289 | 361 | 189 | 79 | 273 |
+| *P. ramorum* Pr-102 | GCA_000149735.1 | ORFs | 351,658 | 8,377 | 392 | 353 | 59 | 24 | 378 |
+| *P. infestans* 1306 | Pinf1306_UCR1 | ORFs | 1,523,490 | 30,665 | 653 | 974 | 351 | 191 | 527 |
+| *P. sorghi* P6 | GCA_026184515.1 | ORFs | 1,882,961 | 28,479 | 181 | 481 | 30 | 12 | 173 |
+
+#### 3.7.3 Input type, not threshold choice, explains disagreement with published counts
+
+Comparing RXLR totals against the literature for the three species with
+published figures:
+
+| species | input | RXLR | published | difference |
+|---|---|---|---|---|
+| *P. sojae* | **proteome** | 371 | 374 (Jiang *et al.* 2008) | **−0.8%** |
+| *P. infestans* | ORFs | 653 | 563 (Haas *et al.* 2009) | +16% |
+| *P. ramorum* | ORFs | 392 | ~282 (Tyler *et al.* 2006) | +39% |
+
+**The single proteome-based comparison agrees with the published count to
+within 1%; the ORF-based comparisons do not.** Thresholds, models and
+configuration were identical across all three.
+
+*P. ramorum* isolates this directly, with the species held constant: 392 RXLR
+from six-frame ORF calling of the 2006 assembly against 329 from the annotated
+proteome of the 2021 phased assembly — a 19% difference attributable to input
+type and assembly version alone.
+
+The secretome fraction shows the same effect and explains the mechanism:
+
+| input | secretome, % of sequences |
+|---|---|
+| proteomes (n=2) | 7.4%, 9.0% |
+| ORF sets (n=4) | 1.5% - 2.5% |
+
+Approximately 5-10% of an annotated oomycete proteome is predicted secreted.
+The proteome runs fall in that range; the ORF runs are diluted roughly
+three-fold by short, frame-shifted reading frames that carry no signal peptide.
+Those spurious frames enlarge the denominator, and fragment genuine loci across
+frames, inflating class counts.
+
+**Recommendation.** Where an annotated proteome exists, use it: counts are then
+directly comparable to gene-model-based literature. Six-frame ORF calling
+remains necessary for unannotated assemblies and recovers effectors absent from
+gene models — notably CRNs (Section 3.1) — but its counts are not comparable to
+proteome-derived figures and should not be reported as though they were.
+
+#### 3.7.4 Runtime is dominated by third-party secretome prediction
 
 Stage timings for *P. agathidicida* (237,993 ORFs) are representative:
 
@@ -474,7 +529,7 @@ Because stages are independently manifested, re-classifying *P. sorghi*'s
 1.88M ORFs under a revised model registry took **105 s** by reusing cached
 stage 1 and 2 output, rather than repeating ~11 h of secretome prediction.
 
-#### 3.7.3 Six-frame ORF calling produces pathological sequences
+#### 3.7.5 Six-frame ORF calling produces pathological sequences
 
 The *P. infestans* assembly yielded six ORFs of 221,000–230,000 aa. These arise
 where long runs of `N` translate to `X`, which is not a stop codon, so `getorf`

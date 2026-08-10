@@ -1,0 +1,186 @@
+{
+  "genome": "Psojae_P6497_v3.faa",
+  "generated": "2026-08-06T12:00:52",
+  "mode": "sensitive (parallel + provenance)",
+  "requested_classes": [
+    "EFFECTORS",
+    "RXLR",
+    "RXLR_NOEER",
+    "RXLR_LIKE",
+    "CRN",
+    "WY"
+  ],
+  "n_candidates": 1345,
+  "n_secreted": 1966,
+  "n_predicted_effectors": 1023,
+  "class_counts": {
+    "CRN": 162,
+    "EFFECTOR": 1023,
+    "RXLR": 371,
+    "RXLR_LIKE": 258,
+    "RXLR_NOEER": 315,
+    "WY": 428
+  },
+  "hmm_hits_by_iteration": {
+    "1": 640
+  },
+  "motifs": [
+    "RxLR",
+    "EER",
+    "EER_like",
+    "RxLR_like",
+    "RxLR_wide",
+    "LFLAK",
+    "LFLAK_strict",
+    "HVLVxxP",
+    "HVLVxxP_ordered",
+    "NLS_monopartite",
+    "KDEL"
+  ],
+  "motif_class_rules": {
+    "RXLR": {
+      "name": "RXLR",
+      "require_all": [
+        "RxLR"
+      ],
+      "require_any": [
+        "EER"
+      ],
+      "forbid": [
+        "KDEL"
+      ],
+      "require_sp": true,
+      "require_hmm": false
+    },
+    "RXLR_LIKE": {
+      "name": "RXLR_LIKE",
+      "require_all": [
+        "RxLR_like"
+      ],
+      "require_any": [
+        "EER_like"
+      ],
+      "forbid": [
+        "KDEL"
+      ],
+      "require_sp": true,
+      "require_hmm": false
+    },
+    "RXLR_NOEER": {
+      "name": "RXLR_NOEER",
+      "require_all": [
+        "RxLR"
+      ],
+      "require_any": [],
+      "forbid": [
+        "KDEL"
+      ],
+      "require_sp": true,
+      "require_hmm": false
+    },
+    "CRN": {
+      "name": "CRN",
+      "require_all": [],
+      "require_any": [
+        "LFLAK",
+        "HVLVxxP"
+      ],
+      "forbid": [],
+      "require_sp": false,
+      "require_hmm": true
+    }
+  },
+  "params": {
+    "minsize": 90,
+    "maxsize": null,
+    "find": 1,
+    "table": 0,
+    "min_aa": 0,
+    "sp_tool": "signalp5",
+    "tm_tool": "tmhmm2",
+    "organism": "euk",
+    "sp_min_prob": null,
+    "max_tm_helices": 0,
+    "tm_ignore_first_n": 60,
+    "run_effectorp": true,
+    "effectorp_classes": [
+      "cytoplasmic",
+      "apoplastic"
+    ],
+    "hmm_evalue": 1e-05,
+    "hmm_dom_evalue": 0.001,
+    "use_ga_when_available": true,
+    "hmm_min_score": null,
+    "hmm_db_size": null,
+    "hmm_iterations": 1,
+    "hmm_incl_evalue": 1e-10,
+    "hmm_incl_score": null,
+    "hmm_max_growth": 2.0,
+    "hmm_min_new_frac": 0.02,
+    "run_motif_regex": true,
+    "motifs_file": null,
+    "motif_assign": true,
+    "strict": false,
+    "require_sp_for_hmm": false,
+    "threads": 8,
+    "chunk_size": 20000,
+    "keep_intermediate": true
+  },
+  "models": [
+    {
+      "name": "RXLR_PF16810",
+      "class": "RXLR",
+      "path": "/home/sutripa/EffectorHunt/models/RxLR_PF16810.hmm",
+      "source": "pfam",
+      "evalue": 1e-05,
+      "dom_evalue": 0.001,
+      "min_score": 12.5,
+      "dom_score": null,
+      "use_ga": false
+    },
+    {
+      "name": "CRN_PF20147",
+      "class": "CRN",
+      "path": "/home/sutripa/EffectorHunt/models/CRN_PF20147.hmm",
+      "source": "pfam",
+      "evalue": null,
+      "dom_evalue": null,
+      "min_score": null,
+      "dom_score": null,
+      "use_ga": true
+    },
+    {
+      "name": "CRN_128_sharp",
+      "class": "CRN",
+      "path": "/home/sutripa/EffectorHunt/models/pfam_128_CRN_model.hmm",
+      "source": "inhouse",
+      "evalue": 1e-05,
+      "dom_evalue": 0.001,
+      "min_score": null,
+      "dom_score": null,
+      "use_ga": null
+    },
+    {
+      "name": "CRN_nterm",
+      "class": "CRN",
+      "path": "/home/sutripa/EffectorHunt/models/CRN_nterm.hmm",
+      "source": "inhouse",
+      "evalue": 1e-05,
+      "dom_evalue": 0.001,
+      "min_score": 57.5,
+      "dom_score": null,
+      "use_ga": null
+    },
+    {
+      "name": "WY_domain",
+      "class": "WY",
+      "path": "/home/sutripa/EffectorHunt/models/WY_domain.hmm",
+      "source": "inhouse",
+      "evalue": 1e-05,
+      "dom_evalue": 0.001,
+      "min_score": null,
+      "dom_score": null,
+      "use_ga": null
+    }
+  ]
+}
