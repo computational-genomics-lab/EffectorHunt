@@ -36,8 +36,8 @@ candidates fall outside the predicted secretome, so a nested design recovers
 one. Every shipped threshold is either measured against a held-out set or
 explicitly marked uncalibrated. A WY-domain HMM built here recovers 90% of held-out
 *Bremia lactucae* WY sequences (35/39) at its shipped threshold and fires on
-43.4% of curated *H. arabidopsidis* RxLRs, a species absent from its training data,
-against a published carriage rate of approximately 44%. A CRN N-terminal model
+43.4% of curated *H. arabidopsidis* RxLRs but 12.0% of *P. viticola* RxLRs, neither
+species being in its training data. A CRN N-terminal model
 validated on two independent species holdouts (82–95% recall) returns, on an
 unseen genome, only candidates that Pfam PF20147 also returns at its gathering
 threshold — containment from entirely independent training sequences. Against 212 curated RxLR effectors — 129 *Hyaloperonospora arabidopsidis* and
@@ -71,9 +71,10 @@ Tables S1–S3 are available at *Bioinformatics Advances* online.
 Oomycetes cause some of the most economically damaging plant diseases on
 record, and their virulence depends on effector proteins delivered into host
 cells. Two cytoplasmic families dominate the literature. RxLR effectors carry
-an N-terminal RxLR motif frequently followed by a dEER motif, and roughly 44%
-of annotated *Phytophthora* RxLRs additionally contain one or more copies of the WY fold, a
-three-helix bundle in the C-terminal effector domain [@boutemy2011]. Crinkler
+an N-terminal RxLR motif frequently followed by a dEER motif, and an HMM survey
+of *P. infestans*, *P. ramorum* and *P. sojae* places one or more copies of the WY
+fold, a three-helix bundle in the C-terminal effector domain, in roughly 44% of
+their annotated RxLRs [@boutemy2011]. Crinkler
 (CRN) effectors have a modular architecture: a conserved N-terminal LxLFLAK
 domain, a DWL domain terminating in HVLVxxP, and a variable C-terminal effector
 domain [@haas2009; @schornack2010].
@@ -194,12 +195,16 @@ and *P. viticola*, the two benchmark species, were excluded from training.
 | WY-negative background proteins | 0.95% (19/2,000) |
 | fraction of 129 curated *H. arabidopsidis* RxLRs called WY | 43.4% (56/129) |
 
-The last row is an independent check: neither the calibration nor the training
-data contain *H. arabidopsidis*, and the published WY carriage rate among
-*Phytophthora* RxLR effectors is approximately 44% [@boutemy2011]. At the stricter bit-score threshold of 25 the
-model gives 38%; relaxed to 15 bits, carriage rises to 78% (100/129) while
-background calls double to 1.95%, exceeding what the biology permits —
-evidence of over-calling rather than recall. On the *P. sojae* proteome the model recovers
+The last row describes the model rather than validating it. Neither the
+calibration nor the training data contain *H. arabidopsidis*, but no carriage
+rate is known for it independently of a model: the published estimate of
+approximately 44% [@boutemy2011] is an HMM prediction over three *Phytophthora*
+genomes, and carriage differs between lineages — the same model calls WY on
+12.0% of *P. viticola* RxLRs (Section 3.5.2). The threshold therefore rests on
+the held-out recall and the decoy and background rates, which also bound it:
+at the stricter bit score of 25 the model gives 38%, and relaxed to 15 bits
+carriage rises to 78% (100/129) while background calls double to 1.95%, so
+the additional calls are bought with false positives. On the *P. sojae* proteome the model recovers
 445 sequences, against 330 for Pfam PF16810 at its shipped threshold of 12.5
 bits and 123 at its Pfam gathering cutoff.
 
@@ -321,7 +326,7 @@ unrecognised effectors, so these precisions are lower bounds for every tool.
 
 All four are complementary: their union recovers 203/212 (95.8%) against 89.2%
 for the best single tool (Figure 4a). Unique contributions are EffectorO 7, EffectorHunt 5,
-EffectorP 4 and effectR 0. Nine curated effectors are invisible to every
+EffectorP 4 and effectR 0. EffectorHunt's 5 unique recoveries are 4 *H. arabidopsidis* and 1 *P. viticola*; EffectorP's 4 are all *P. viticola*. Nine curated effectors are invisible to every
 method (Section 3.5.6).
 
 **Recall on the species no threshold or model saw.** The PF16810 and WY thresholds were
@@ -847,7 +852,7 @@ submission** — it is a working aid, not part of the manuscript.
 
 | # | key | cited in | supports | verified? |
 |---|---|---|---|---|
-| 1 | @boutemy2011 | §1 ¶2 | WY fold is a three-helix bundle in the C-terminal effector domain; ~44% carriage among RxLRs | **NO — the ~44% carriage rate is load-bearing in §3.2 and must be checked** |
+| 1 | @boutemy2011 | §1 ¶2 | WY fold is a three-helix bundle in the C-terminal effector domain; ~44% carriage among RxLRs | Checked: ~44% is an HMM estimate over *P. infestans*, *P. ramorum* and *P. sojae*; no longer used as validation |
 | 2 | @haas2009 | §1 ¶2; §3.7.1; Table 3 | *P. infestans* 563 RxLR, 196 CRN | YES — web-verified |
 | 3 | @schornack2010 | §1 ¶2 | CRN modular architecture, N-terminal translocation domain | YES — abstract confirmed |
 | 4 | @sperschneider2022 | §1 ¶3; §2.1; Table 2 | EffectorP 3.0 as comparator | not checked (standard method citation) |
@@ -871,6 +876,6 @@ submission** — it is a working aid, not part of the manuscript.
 |---|---|---|
 | §1 ¶4 | "*P. infestans* variously reported as 563, ~500, >450" | needs a citation for each variant, or soften to "reported inconsistently" |
 | §1 ¶4 | "*P. parasitica* spans 165–358 across strains" | needs the source |
-| §3.2 | "published WY carriage rate ~44%" | @boutemy2011 assumed; **verify** |
+| §3.2 | "published WY carriage rate ~44%" | rescoped to three *Phytophthora* genomes; descriptive only |
 | §3.7 | "~5–10% of an annotated oomycete proteome is predicted secreted" | needs a citation or should be dropped as a rule of thumb |
 | §3.5.1 | effectR "archived from CRAN in June 2025" | CRAN package page; add as a URL footnote |

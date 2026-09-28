@@ -101,8 +101,8 @@ secretome: in *Phytophthora sorghi* 29 of 30 CRN candidates fall outside the
 predicted secretome, so a nested design recovers one. Every shipped threshold is
 measured on a held-out set or marked uncalibrated. A WY-domain HMM built here
 recovers 90% (35/39) of held-out *Bremia lactucae* WY sequences and calls WY on
-43.4% of curated *Hyaloperonospora arabidopsidis* RxLRs, against a published
-carriage rate of approximately 44%. Full-length CRN models recover 87.6–88.2% of
+43.4% of curated *Hyaloperonospora arabidopsidis* RxLRs but 12.0% of
+*Plasmopara viticola* RxLRs, neither species being in its training data. Full-length CRN models recover 87.6–88.2% of
 leakage-free curated CRNs. On 212 curated RxLR effectors from
 *H. arabidopsidis* and *Plasmopara viticola*, with 2,120 shuffled decoys and
 2,000 secreted background proteins, EffectorHunt recovers 73.1% against 53.8%
