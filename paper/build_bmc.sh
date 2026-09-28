@@ -7,7 +7,7 @@
 # Produces, under paper/bmc/:
 #   EffectorHunt_BMC.docx      main manuscript - upload as "Manuscript"
 #   AdditionalFile1.docx       Figs S1-S7, Tables S1-S3 - upload as "Additional file"
-#   figures/Fig1.tif .. Fig3.tif (+ .pdf) - upload each as "Figure"
+#   figures/Fig1.tif .. Fig4.tif (+ .pdf) - upload each as "Figure"
 #
 # The markdown source stays paper/EffectorHunt_manuscript.md. Edit that, never
 # the files in paper/bmc/ - they are regenerated on every run.
@@ -21,6 +21,8 @@ PANDOC="${PANDOC:-$(command -v pandoc || true)}"
 echo "pandoc: $("$PANDOC" --version | head -1)"
 
 if [[ -z "${NOFIG:-}" ]]; then
+  echo "== benchmark statistics"
+  python3 scripts/benchmark_stats.py || { echo "!! benchmark harness failed"; exit 1; }
   echo "== figures"
   python3 scripts/make_figures_bmc.py
 fi
@@ -47,5 +49,5 @@ python3 ../fix_docx_tables.py EffectorHunt_BMC.docx AdditionalFile1.docx
 echo
 ls -la EffectorHunt_BMC.docx AdditionalFile1.docx figures/Fig*.tif 2>/dev/null
 echo
-echo "Upload to BMC: EffectorHunt_BMC.docx (Manuscript), figures/Fig1-3.tif"
+echo "Upload to BMC: EffectorHunt_BMC.docx (Manuscript), figures/Fig1-4.tif"
 echo "(Figure, one file each), AdditionalFile1.docx (Additional file)."

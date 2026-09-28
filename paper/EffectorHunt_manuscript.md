@@ -240,15 +240,16 @@ positive is within 90% identity of any training sequence (0/212).
 **Table 2.** Benchmark on 4,332 sequences. EffectorHunt's row is the union of
 the RxLR family (`RXLR` ∪ `RXLR_LIKE` ∪ `RXLR_NOEER`) with `WY`. Precision
 treats background as negatives and excludes decoys; it is an upper bound for
-all tools. Runtime is classification only.
+all tools. Runtime is classification only. Brackets give Wilson 95% confidence
+intervals.
 
 | tool | class-aware | sensitivity | decoy FP | background FP | precision | runtime |
 |---|---|---|---|---|---|---|
-| EffectorO | no | 89.2% (189/212) | 89.2% | 24.6% | 27.7% | 2.8 s |
-| EffectorP 3.0 | no | 87.3% (185/212) | 87.3% | 35.8% | 20.5% | 70.4 s |
-| **EffectorHunt** | **yes** | **73.1% (155/212)** | **0.0%** | 2.5% | **75.2%** | **1.4 s** |
-| effectR (regex+HMM) | yes | 53.8% (114/212) | 0.1% | 1.6% | 78.6% | 13.6 s |
-| effectR (regex only) | yes | 34.4% (73/212) | 0.1% | 0.8% | 82.0% | — |
+| EffectorO | no | 89.2% (189/212) [84.2–92.7] | 89.2% | 24.6% | 27.7% | 2.8 s |
+| EffectorP 3.0 | no | 87.3% (185/212) [82.1–91.1] | 87.3% | 35.8% | 20.5% | 70.4 s |
+| **EffectorHunt** | **yes** | **73.1% (155/212)** [66.8–78.6] | **0.0%** | 2.5% | **75.2%** | **1.4 s** |
+| effectR (regex+HMM) | yes | 53.8% (114/212) [47.1–60.4] | 0.1% | 1.6% | 78.6% | 13.6 s |
+| effectR (regex only) | yes | 34.4% (73/212) [28.4–41.1] | 0.1% | 0.8% | 82.0% | — |
 
 The effectR regex path is not timed separately: the R workflow runs regex and
 HMM in one invocation, and 13.6 s covers both, MAFFT and `hmmbuild` included. Runtimes are means of three
@@ -306,8 +307,20 @@ shortest classification time of any tool tested — 1.4 s against EffectorP's
 70.4 s (means of three runs), a factor of 49.3 (Supplementary Figure S3). Precision on this benchmark
 is 75.2% against 27.7% and 20.5%.
 
+Precision on a benchmark is fixed by its composition — here 212 effectors in
+2,212 real proteins, 9.6% — and a genome search will not share it. Because each
+tool's recall and background rate are measured separately, the precision they
+imply can be computed for any effector fraction (Figure 4c). If RxLR effectors
+make up 5% of the secreted proteins searched, 60% of EffectorHunt's calls are
+expected to be true, against 16% for EffectorO and 11% for EffectorP; at 20%,
+88% against 48% and 38%. effectR's lower background rate places it slightly
+above EffectorHunt throughout (65% and 90%), at the recall cost above. Only the
+two class-aware tools are expected to be right more often than wrong across this
+range. Background rates are upper bounds, since the background set may contain
+unrecognised effectors, so these precisions are lower bounds for every tool.
+
 All four are complementary: their union recovers 203/212 (95.8%) against 89.2%
-for the best single tool. Unique contributions are EffectorO 7, EffectorHunt 5,
+for the best single tool (Figure 4a). Unique contributions are EffectorO 7, EffectorHunt 5,
 EffectorP 4 and effectR 0. Nine curated effectors are invisible to every
 method (Section 3.5.6).
 
@@ -323,7 +336,7 @@ the benchmark's only threshold-naive positives. Split by species:
 | effectR (regex+HMM) | 51.2% | 57.8% |
 | effectR (regex only) | 31.0% | 39.8% |
 
-EffectorHunt falls furthest, and the loss is confined to one component. The
+EffectorHunt falls furthest (Figure 4b), and the loss is confined to one component. The
 RxLR-family motif rules, which have no fitted threshold, recover 53.5% of
 *H. arabidopsidis* and 62.7% of *P. viticola* effectors; the WY model recovers
 43.4% and 12.0%, although it was trained on neither species. *P. viticola* WY
@@ -581,11 +594,13 @@ likely cause is assembly fragmentation splitting loci below the 90-nt `getorf`
 minimum, but we have not tested this and report it as an outlier rather than
 explaining it.
 
-**Recommendation.** Where an annotated proteome exists, use it: counts are then
-directly comparable to gene-model-based literature. Six-frame ORF calling
-remains necessary for unannotated assemblies and recovers effectors absent from
-gene models — notably CRNs (Section 3.1) — but its counts are not comparable to
-proteome-derived figures and should not be reported as though they were.
+**Recommendation.** Report the input type with every count, and compare counts
+only within an input type. An annotated proteome gives a conservative catalogue
+but inherits the annotation's omissions: both proteome counts here fall 6–12%
+below published genome-wide scans, and 43% of the RxLR-family genes in one such
+scan were absent from the gene models [@jiang2008]. Six-frame ORF calling
+recovers effectors absent from gene models — notably CRNs (Section 3.1) — at
+the cost of spurious reading frames (Section 3.7.4).
 
 ### 3.7.3 Runtime is dominated by third-party secretome prediction
 
@@ -619,7 +634,7 @@ marginal difference.
 
 **Sensitivity must be reported with its operating scale, and counts with their
 input type.** The same models and configuration span 89% to 66% purely as a
-function of database size, and counts differ from published figures by
+function of database size; RxLR counts differ from published figures by
 −19.0% to +16.0%, and annotated proteomes fall 6–12% short of genome-wide scans. A class count
 quoted without a threshold, a database size and an input type cannot be
 reproduced.
@@ -638,7 +653,7 @@ available to us.
 **Limitations.** Class sensitivity is measured on curated RxLR sets from two
 species and may not generalise across oomycetes. The WY model in particular is
 species-dependent: it recovers 43.4% of *H. arabidopsidis* but 12.0% of
-*P. viticola* RxLRs at the shipped threshold, having been trained on neither, (Section 3.5.2). The WY and CRN species
+*P. viticola* RxLRs at the shipped threshold, although it was trained on neither (Section 3.5.2). The WY and CRN species
 holdouts are upper bounds, since both domains are conserved within their
 respective genera. The CRN N-terminal model covers the LFLAK region only.
 Background false-positive rates are upper bounds throughout, since no
@@ -666,8 +681,10 @@ None declared.
 
 Source code, HMM models, motif registry, curated validation sets and the
 complete benchmark are available at [[repository URL]] and archived at
-[[Zenodo DOI]]. Genome assemblies are public under the accessions in Table 3
-and Supplementary Table S1. SignalP, TMHMM and EffectorP require separate
+[[Zenodo DOI]]. Public genome assemblies are listed with their accessions in
+Table 3 and Supplementary Table S1; the two marked "local" there
+(*P. agathidicida* NZFS3770 and *P. melonis*) are available from the
+corresponding author on request. SignalP, TMHMM and EffectorP require separate
 registration and are not redistributed.
 
 ---
@@ -701,6 +718,19 @@ threshold; PF16810 is shown at its Pfam gathering cutoff and relaxed,
 demonstrating that a GA cutoff is not a sensitivity floor. (**c**) Class
 sensitivity against database size, with models, thresholds and input sequences
 held identical. (**d**) Difference from published RxLR counts by input type.
+
+**Figure 4.** Benchmark statistics on 212 curated RxLR effectors, 2,000
+background proteins and 2,120 decoys. (**a**) Recovery of each curated effector
+across the four tools. Bars count the effectors recovered by exactly the
+combination of tools marked below them, split by species; set sizes are at left.
+Nine effectors are recovered by no tool. (**b**) Recall by species with Wilson
+95% confidence intervals. Filled symbols, *H. arabidopsidis*, on whose
+annotation the PF16810 and WY thresholds were set; open symbols, *P. viticola*,
+which no EffectorHunt threshold or model saw. (**c**) Expected precision against
+the fraction of effectors among the secreted proteins searched, computed from
+each tool's measured recall and background false-positive rate. Bands are 95%
+parametric-bootstrap intervals; symbols mark the benchmark's own composition.
+Background rates are upper bounds, so these precisions are lower bounds.
 
 **Supplementary Figure S1.** Class sensitivity against database size, identical
 models and thresholds throughout.

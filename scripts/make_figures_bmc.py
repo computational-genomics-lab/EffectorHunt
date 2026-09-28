@@ -44,6 +44,7 @@ MM = 25.4
 # make_figures key -> (BMC file stem, main text?)
 NAMES = {
     "fig1": ("Fig1", True), "fig2": ("Fig2", True), "fig3": ("Fig3", True),
+    "fig4": ("Fig4", True),
     "s1": ("FigS1", False), "s2": ("FigS2", False), "s3": ("FigS3", False),
     "s4": ("FigS4", False), "s5": ("FigS5", False), "s6": ("FigS6", False),
     "s7": ("FigS7", False), "figS7": ("FigS7", False),

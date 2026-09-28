@@ -758,6 +758,17 @@ def figS7(rows, out):
 FIGS["figS7"] = figS7
 
 
+def fig4(rows, out):
+    """Benchmark statistics: recovery overlap, per-species recall with CIs, precision."""
+    if not (REPO / "data" / "benchmark_stats.tsv").exists():
+        sys.exit("!! data/benchmark_stats.tsv missing: run scripts/benchmark_stats.py")
+    import fig4_benchmark
+    save(fig4_benchmark.draw(REPO), out, "figure4_benchmark_statistics")
+
+
+FIGS["fig4"] = fig4
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)

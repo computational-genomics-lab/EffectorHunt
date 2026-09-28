@@ -233,7 +233,7 @@ CRN architecture precision on *P. sorghi* (S3).
 """
 
 # First sentence of each legend becomes the BMC figure title (<= 15 words).
-MAIN_FIGS = {1: "Fig1", 2: "Fig2", 3: "Fig3"}
+MAIN_FIGS = {1: "Fig1", 2: "Fig2", 3: "Fig3", 4: "Fig4"}
 
 
 def main() -> int:

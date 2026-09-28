@@ -1,0 +1,57 @@
+# Derived by scripts/benchmark_stats.py from data/benchmark/*.ids. Do not edit.
+kind	tool	subset	k	n	pct	lo95	hi95
+rate	EffectorHunt	all	155	212	73.11	66.77	78.63
+rate	EffectorHunt	Hpa	102	129	79.07	71.26	85.20
+rate	EffectorHunt	Pv	53	83	63.86	53.12	73.37
+rate	EffectorHunt	background	51	2000	2.55	1.94	3.34
+rate	EffectorHunt	decoy	0	2120	0.00	-0.00	0.18
+rate	EffectorO	all	189	212	89.15	84.25	92.66
+rate	EffectorO	Hpa	120	129	93.02	87.27	96.29
+rate	EffectorO	Pv	69	83	83.13	73.66	89.68
+rate	EffectorO	background	493	2000	24.65	22.81	26.59
+rate	EffectorO	decoy	1890	2120	89.15	87.76	90.40
+rate	EffectorP	all	185	212	87.26	82.10	91.10
+rate	EffectorP	Hpa	114	129	88.37	81.70	92.83
+rate	EffectorP	Pv	71	83	85.54	76.41	91.53
+rate	EffectorP	background	716	2000	35.80	33.73	37.93
+rate	EffectorP	decoy	1850	2120	87.26	85.78	88.62
+rate	effectR_hmm	all	114	212	53.77	47.05	60.36
+rate	effectR_hmm	Hpa	66	129	51.16	42.63	59.63
+rate	effectR_hmm	Pv	48	83	57.83	47.09	67.88
+rate	effectR_hmm	background	31	2000	1.55	1.09	2.19
+rate	effectR_hmm	decoy	3	2120	0.14	0.05	0.42
+pattern	0|0|0|0	Hpa	3	212			
+pattern	0|0|0|0	Pv	6	212			
+pattern	0|0|0|1	Hpa	0	212			
+pattern	0|0|0|1	Pv	0	212			
+pattern	0|0|1|0	Hpa	0	212			
+pattern	0|0|1|0	Pv	4	212			
+pattern	0|0|1|1	Hpa	0	212			
+pattern	0|0|1|1	Pv	0	212			
+pattern	0|1|0|0	Hpa	5	212			
+pattern	0|1|0|0	Pv	2	212			
+pattern	0|1|0|1	Hpa	0	212			
+pattern	0|1|0|1	Pv	0	212			
+pattern	0|1|1|0	Hpa	14	212			
+pattern	0|1|1|0	Pv	9	212			
+pattern	0|1|1|1	Hpa	5	212			
+pattern	0|1|1|1	Pv	9	212			
+pattern	1|0|0|0	Hpa	4	212			
+pattern	1|0|0|0	Pv	1	212			
+pattern	1|0|0|1	Hpa	0	212			
+pattern	1|0|0|1	Pv	1	212			
+pattern	1|0|1|0	Hpa	0	212			
+pattern	1|0|1|0	Pv	1	212			
+pattern	1|0|1|1	Hpa	2	212			
+pattern	1|0|1|1	Pv	1	212			
+pattern	1|1|0|0	Hpa	1	212			
+pattern	1|1|0|0	Pv	1	212			
+pattern	1|1|0|1	Hpa	2	212			
+pattern	1|1|0|1	Pv	1	212			
+pattern	1|1|1|0	Hpa	36	212			
+pattern	1|1|1|0	Pv	11	212			
+pattern	1|1|1|1	Hpa	57	212			
+pattern	1|1|1|1	Pv	36	212			
+mcnemar	EffectorO	all	10	44	3.39e-06		
+mcnemar	EffectorP	all	11	41	3.59e-05		
+mcnemar	effectR_hmm	all	55	14	6.92e-07		
