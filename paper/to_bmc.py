@@ -117,8 +117,8 @@ confined to the WY model.
 **Conclusions:** Class detection should not be gated on secretome prediction,
 and effector class counts are reproducible only when reported with their
 threshold, database size and input type: identical models span 89% to 66%
-sensitivity with database size alone, and agreement with published RxLR counts
-depends on whether a proteome or six-frame ORFs are searched. Shuffled-decoy
+sensitivity with database size alone, and annotated proteomes undercount published
+genome-wide RxLR scans by 6–12%. Shuffled-decoy
 controls are invalid for composition-based effector predictors.
 
 **Keywords:** oomycete; effector prediction; RxLR; Crinkler; WY domain; profile

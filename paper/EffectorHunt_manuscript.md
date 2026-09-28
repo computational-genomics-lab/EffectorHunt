@@ -51,8 +51,9 @@ fewer background false positives respectively, at 49.3-fold faster
 classification than EffectorP, with 0 of 2,120 shuffled decoys called. We
 further show that shuffled-decoy controls are invalid for composition-based
 effector predictors, that 31% of the benchmark is homologous to one
-comparator's published training data without changing the ranking, and that disagreement with published counts is attributable to
-input type rather than threshold choice.
+comparator's published training data without changing the ranking, and that agreement with published RxLR counts depends on input type, assembly and
+the published search method, with annotated proteomes returning fewer RxLRs
+than published genome-wide scans.
 
 **Availability and implementation.** Source code, models, motif registry,
 validation data and benchmark sets: [[https://github.com/computational-genomics-lab/EffectorHunt]],
@@ -71,7 +72,7 @@ Oomycetes cause some of the most economically damaging plant diseases on
 record, and their virulence depends on effector proteins delivered into host
 cells. Two cytoplasmic families dominate the literature. RxLR effectors carry
 an N-terminal RxLR motif frequently followed by a dEER motif, and roughly 44%
-of annotated RxLRs additionally contain one or more copies of the WY fold, a
+of annotated *Phytophthora* RxLRs additionally contain one or more copies of the WY fold, a
 three-helix bundle in the C-terminal effector domain [@boutemy2011]. Crinkler
 (CRN) effectors have a modular architecture: a conserved N-terminal LxLFLAK
 domain, a DWL domain terminating in HVLVxxP, and a variable C-terminal effector
@@ -99,11 +100,12 @@ Third, **detection thresholds are widely reported without justification.** HMM
 E-value cutoffs are inherited from Pfam or chosen conventionally, and an
 E-value is not a fixed stringency: it scales with the size of the searched
 database, so the same configuration is substantially stricter on a
-1.9-million-ORF genome than on a benchmark file (Section 3.4). The same
-*P. infestans* genome is variously reported as containing 563, "approximately
-500" and "more than 450" RxLR genes, and *Phytophthora parasitica* spans
-165–358 across strains — variation driven by pipeline choices rather than
-biology.
+1.9-million-ORF genome than on a benchmark file (Section 3.4). Published
+RxLR repertoires are predictions: *P. infestans* is predicted to encode up to
+563 [@haas2009], predicted repertoires across 11 *Phytophthora parasitica*
+strains range from 165 to 358 [@chepsergon2022], and in *P. sojae* and
+*P. ramorum* 327 of 755 RxLR-family genes found by six-frame search were absent
+from the automated gene annotation [@jiang2008].
 
 EffectorHunt addresses these three points directly. It separates class
 detection from effector prediction, searches class models in parallel with
@@ -193,8 +195,8 @@ and *P. viticola*, the two benchmark species, were excluded from training.
 | fraction of 129 curated *H. arabidopsidis* RxLRs called WY | 43.4% (56/129) |
 
 The last row is an independent check: neither the calibration nor the training
-data contain *H. arabidopsidis*, and the published WY carriage rate among RxLR
-effectors is approximately 44%. At the stricter bit-score threshold of 25 the
+data contain *H. arabidopsidis*, and the published WY carriage rate among
+*Phytophthora* RxLR effectors is approximately 44% [@boutemy2011]. At the stricter bit-score threshold of 25 the
 model gives 38%; relaxed to 15 bits, carriage rises to 78% (100/129) while
 background calls double to 1.95%, exceeding what the biology permits —
 evidence of over-calling rather than recall. On the *P. sojae* proteome the model recovers
@@ -537,29 +539,37 @@ total is therefore partly coincidental: it misses a third of the catalogued
 genes while calling a comparable number of others. We report the gene-level
 figures as the evidence that the calibration transfers.
 
-### 3.7.2 Input type, not threshold choice, explains disagreement with published counts
+### 3.7.2 Published counts confound input type, assembly and search method
 
 Comparing RxLR totals against the literature for the three species with
 published figures (Table 3, Supplementary Figure S2):
 
-**Table 3.** RxLR counts against published figures. Thresholds, models and
-configuration were identical throughout; only the input type differs.
+**Table 3.** RxLR counts against published figures. Our thresholds, models and
+configuration were identical throughout; the published counts were made with
+their own search methods.
 
 | species | accession | input | RxLR | published | difference |
 |---|---|---|---|---|---|
-| *P. sojae* P6497 | GCF_000149755.1 | **proteome** | 371 | 385 [@jiang2008] | **−3.6%** |
-| *P. ramorum* NA1 | GCA_020800215.1 | **proteome** | 329 | ~282 [@tyler2006]† | +17% |
-| *P. capsici* LT1534 | GCA_000325885.1 | ORFs | 289 | 357 [@stam2013] | −19% |
-| *P. infestans* 1306 | Pinf1306_UCR1 | ORFs | 653 | 563 [@haas2009] | +16% |
-| *P. ramorum* Pr-102 | GCA_000149735.1 | ORFs | 392 | ~282 [@tyler2006] | +39% |
+| *P. sojae* P6497 | GCF_000149755.1 | proteome | 371 | 396 [@jiang2008] | −6.3% |
+| *P. ramorum* NA1 | GCA_020800215.1 | proteome | 329 | 374 [@jiang2008]† | −12.0% |
+| *P. capsici* LT1534 | GCA_000325885.1 | ORFs | 289 | 357 [@lamour2012] | −19.0% |
+| *P. infestans* 1306 | Pinf1306_UCR1 | ORFs | 653 | 563 [@haas2009]‡ | +16.0% |
+| *P. ramorum* Pr-102 | GCA_000149735.1 | ORFs | 392 | 374 [@jiang2008] | **+4.8%** |
 
 † The published figure derives from the 2006 Pr-102 assembly; the NA1 row uses
 the 2021 phased assembly of the same isolate, so the comparison spans both
-input type and assembly version.
+input type and assembly version. ‡ The published count is for isolate T30-4.
 
-The proteome-based comparison for *P. sojae* — the only species where the
-published count and our input derive from the same gene models — agrees to
-within 4%. Every ORF-based comparison diverges by 16–39%.
+Neither input type reproduces the published counts on its own. Both
+proteome-based counts fall below the published figures (−6.3% and −12.0%), the
+direction expected if gene annotation misses RxLR genes: the published counts
+for these species come from six-frame searches of the genome, in which 327 of
+755 RxLR-family genes were absent from the automated annotation [@jiang2008].
+ORF-based counts fall on both sides (−19.0% to +16.0%). The closest match,
++4.8%, is the one comparison in which both counts come from six-frame
+translations of the same assembly (*P. ramorum* Pr-102). Differences from
+published counts therefore confound input type, assembly and search method,
+and are not evidence about thresholds.
 
 ***P. ramorum* isolates the effect with the species held constant:** 392 RxLR
 from six-frame ORF calling of the 2006 assembly against 329 from the annotated
@@ -609,8 +619,8 @@ marginal difference.
 
 **Sensitivity must be reported with its operating scale, and counts with their
 input type.** The same models and configuration span 89% to 66% purely as a
-function of database size, and agreement with published counts ranges from
-−3.6% to +39% purely as a function of proteome versus ORF input. A class count
+function of database size, and counts differ from published figures by
+−19.0% to +16.0%, and annotated proteomes fall 6–12% short of genome-wide scans. A class count
 quoted without a threshold, a database size and an input type cannot be
 reproduced.
 
@@ -813,9 +823,9 @@ submission** — it is a working aid, not part of the manuscript.
 | 4 | @sperschneider2022 | §1 ¶3; §2.1; Table 2 | EffectorP 3.0 as comparator | not checked (standard method citation) |
 | 5 | @nur2021 | §1 ¶3; Table 2 | EffectorO as comparator, class-agnostic | not checked |
 | 6 | @tabima2019 | §1 ¶3; §3.5.1; Table 2 | effectR as the only class-aware comparator | not checked; CRAN archival date 2025-06-13 web-verified |
-| 7 | @jiang2008 | §3.7.2; Table 3 | *P. sojae* published RxLR count | **NO — cited in the literature as both 374 and 385; the −0.8% agreement depends on which** |
-| 8 | @tyler2006 | §3.7.2; Table 3 | *P. ramorum* ~282 RxLR | **NO — figure never verified** |
-| 9 | @stam2013 | §3.7.2; Table 3 | *P. capsici* 357 RxLR | **NO — verify; also the source of the 84-CRN set** |
+| 7 | @jiang2008 | §3.7.2; Table 3 | *P. sojae* published RxLR count | YES — read from the PDF: final list 396 *P. sojae*, 374 *P. ramorum*; 385 was an intermediate Avh count |
+| 8 | @tyler2006 | §3.7.2; Table 3 | *P. ramorum* ~282 RxLR | REMOVED — replaced by Jiang 2008 (374, same Pr-102 assembly) |
+| 9 | @stam2013 | §3.7.2; Table 3 | *P. capsici* 357 RxLR | REPLACED by @lamour2012 (stam2013 is a CRN paper); verify 357 in Lamour |
 | 10 | @midgley2024 | §3.6 (×2); §4 | *P. cinnamomi* CRN set; 85 species-labelled N-terminal training sequences; four-evidence standard for calling a CRN "true" | YES — web-verified, BMC Genomics 25:435 |
 | 11 | @wood2020 | §3.2 | source motif table for WY training labels | not checked |
 | 12 | @eddy2011 | §2.1 | HMMER 3 | not checked (standard) |

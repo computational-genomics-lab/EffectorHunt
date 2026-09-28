@@ -13,10 +13,10 @@ dbsize	class_sensitivity	EffectorHunt	n3419	80.0	pct	3,419-sequence database
 dbsize	class_sensitivity	EffectorHunt	n1882961	66.0	pct	1.88M ORFs via -Z
 topology	crn_recovered	parallel	P_sorghi	30	count	class models searched over all ORFs
 topology	crn_recovered	nested	P_sorghi	1	count	secretome-first; 0 at 100 aa minimum
-inputtype	rxlr	P_sojae_proteome	GCF_000149755.1	371	count	published 385 (Jiang 2008)
-inputtype	rxlr	P_ramorum_NA1_proteome	GCA_020800215.1	329	count
-inputtype	rxlr	P_capsici_orfs	GCA_000325885.1	289	count	published 357
-inputtype	rxlr	P_ramorum_2006_orfs	GCA_000149735.1	392	count	published ~282
+inputtype	rxlr	P_sojae_proteome	GCF_000149755.1	371	count	published 396 (Jiang 2008)
+inputtype	rxlr	P_ramorum_NA1_proteome	GCA_020800215.1	329	count	published 374 (Jiang 2008; Pr-102 2006 assembly)
+inputtype	rxlr	P_capsici_orfs	GCA_000325885.1	289	count	published 357 (Lamour 2012)
+inputtype	rxlr	P_ramorum_2006_orfs	GCA_000149735.1	392	count	published 374 (Jiang 2008)
 inputtype	rxlr	P_infestans_orfs	Pinf1306_UCR1	653	count	published 563 (Haas 2009)
 inputtype	rxlr	P_sorghi_orfs	GCA_026184515.1	181	count
 inputtype	secretome_frac	P_sojae_proteome	GCF_000149755.1	7.4	pct	1966/26489

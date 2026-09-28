@@ -96,3 +96,4 @@ paper/figures/_superseded/
 paper/*.docx
 scripts/fetch_proteomes-1.sh
 *.pre_wy
+*.pre_pub

@@ -485,8 +485,8 @@ def fig3(rows, out):
             "P_ramorum_2006_orfs"]
     labs = ["P. sojae\nproteome", "P. capsici\nORFs",
             "P. infestans\nORFs", "P. ramorum\nORFs"]
-    pub = {"P_sojae_proteome": 385, "P_capsici_orfs": 357,
-           "P_infestans_orfs": 563, "P_ramorum_2006_orfs": 282}
+    pub = {"P_sojae_proteome": 396, "P_capsici_orfs": 357,   # Jiang 2008; Lamour 2012
+           "P_infestans_orfs": 563, "P_ramorum_2006_orfs": 374}  # Haas 2009; Jiang 2008
     dif = [100 * (one(rows, section="inputtype", metric="rxlr", group=k)
                   - pub[k]) / pub[k] for k in keys]
     cols = [C_EH if "proteome" in k else C_GREY for k in keys]
@@ -500,10 +500,10 @@ def fig3(rows, out):
     ax.set_xticks(range(4))
     ax.set_xticklabels(labs, fontsize=6.2)
     ax.set_ylabel("difference from published RxLR count (%)")
-    ax.set_ylim(-32, 52)
+    ax.set_ylim(-30, 30)
     ax.grid(axis="y", alpha=0.18, linewidth=0.5); ax.set_axisbelow(True)
     ax.set_title("d", loc="left", fontweight="bold", fontsize=11)
-    ax.text(0.5, 0.95, "proteome input agrees; ORF input does not",
+    ax.text(0.5, 0.95, "proteome input undercounts; ORF input scatters",
             transform=ax.transAxes, ha="center", va="top", fontsize=6.2,
             color=C_GREY)
 
@@ -550,8 +550,8 @@ def figS2(rows, out):
             transform=a1.transAxes, ha="right", va="top", fontsize=6,
             color=C_GREY)
 
-    pub = {"P_sojae_proteome": 385, "P_capsici_orfs": 357,
-           "P_ramorum_2006_orfs": 282, "P_infestans_orfs": 563}
+    pub = {"P_sojae_proteome": 396, "P_capsici_orfs": 357,   # Jiang 2008; Lamour 2012
+           "P_ramorum_2006_orfs": 374, "P_infestans_orfs": 563}  # Jiang 2008; Haas 2009
     ks = [k for k in keys if k in pub]
     dif = [100 * (one(rows, section="inputtype", metric="rxlr", group=k)
                   - pub[k]) / pub[k] for k in ks]
@@ -566,8 +566,8 @@ def figS2(rows, out):
     a2.set_xticklabels([l for l, k in zip(labs, keys) if k in pub],
                        rotation=40, ha="right", fontsize=6)
     a2.set_ylabel("difference from published RxLR count (%)")
-    a2.set_ylim(-35, 55)
-    a2.set_title("b  proteome input agrees with the literature", loc="left",
+    a2.set_ylim(-30, 30)
+    a2.set_title("b  proteome input undercounts published scans", loc="left",
                  fontsize=8)
     save(fig, out, "figureS2_input_type")
 
