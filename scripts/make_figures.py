@@ -280,7 +280,7 @@ def fig1(rows, out):
     # captions sat on the box edges and overlapped the next box; the WY one
     # quoted the CRN holdout figure; the CRN one quoted a count agreement the
     # text calls partly coincidental.)
-    stats = {"RxLR": "75.0% of 212 curated\nRxLRs recovered",
+    stats = {"RxLR": "73.1% of 212 curated\nRxLRs recovered",
              "CRN": "87.6–88.2% of curated\nCRNs, leakage-free",
              "WY": "90% held-out\nrecall (35/39)"}
     for name, col, y in outs:
@@ -441,7 +441,7 @@ def fig2(rows, out):
 
     # ---------------------------------------------------------- output
     box(5.6, 3.4, 8.8, 1.3,
-        "master table   ·   56 columns   ·   per-hit provenance", fc=C_LIGHT)
+        "master table   ·   55 columns   ·   per-hit provenance", fc=C_LIGHT)
     arr(10.0, 3.4, 10.0, 2.5)
     box(4.6, 1.2, 10.8, 1.3,
         "per-class FASTA   ·   summary.json   ·   HTML report", fc="white")
@@ -657,14 +657,12 @@ def figS5(rows, out):
 
 
 def figS6(rows, out):
-    """Leakage control applied to EffectorHunt's OWN training set.
-
-    The 66 of 212 positives with a homologue in EffectorHunt's 92 training
-    sequences (phmmer, E<=1e-10) are removed. This is a self-applied control:
-    EffectorHunt loses the most (-6.5 points), and effectR - which recruits
-    no training set - slightly RISES, confirming its hits were never
-    leakage-driven. The earlier framing attributed this control to
-    EffectorO's training set, which we have no access to and never measured.
+    """Leakage control against EffectorO's published 92-sequence positive
+    training set (~/oomycete-effector-prediction/.../positive_training_set_
+    effectors.fasta; phmmer E<=1e-10; see leak.tbl footer). 66 of 212
+    positives are removed. The ranking is unchanged; EffectorHunt, which was
+    never trained on them, falls furthest because the removed effectors are
+    the canonical, easily found ones.
     """
     tools = ["EffectorO", "EffectorP", "EffectorHunt", "effectR_hmm"]
     cols = [C_EO, C_EP, C_EH, C_ER]
@@ -689,7 +687,7 @@ def figS6(rows, out):
     ax.set_ylabel("sensitivity (%)"); ax.set_ylim(0, 125)
     ax.set_yticks([0, 20, 40, 60, 80, 100])
     ax.legend(frameon=False, fontsize=6, loc="upper right", ncol=2)
-    ax.set_title("Removing homologues of EffectorHunt's own training set\n"
+    ax.set_title("Removing homologues of EffectorO's published training set\n"
                  "costs EffectorHunt most; ranking unchanged", fontsize=7.5)
     save(fig, out, "figureS6_leakage")
 
@@ -746,7 +744,7 @@ def figS7(rows, out):
     a2.set_xticks([0, 1])
     a2.set_xticklabels(["shipped RxLR\nfamily (n=579)",
                         f"added by the\n100-aa window (n={add:.0f})"], fontsize=6.5)
-    a2.set_ylabel("% with HMM or EffectorP support")
+    a2.set_ylabel("% with HMM support")
     a2.set_ylim(0, 30)
     a2.annotate(f"{fam:.1f}%", (0, fam), ha="center", fontsize=7,
                 textcoords="offset points", xytext=(0, 3))

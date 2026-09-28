@@ -101,17 +101,18 @@ secretome: in *Phytophthora sorghi* 29 of 30 CRN candidates fall outside the
 predicted secretome, so a nested design recovers one. Every shipped threshold is
 measured on a held-out set or marked uncalibrated. A WY-domain HMM built here
 recovers 90% (35/39) of held-out *Bremia lactucae* WY sequences and calls WY on
-46.5% of curated *Hyaloperonospora arabidopsidis* RxLRs, against a published
+43.4% of curated *Hyaloperonospora arabidopsidis* RxLRs, against a published
 carriage rate of approximately 44%. Full-length CRN models recover 87.6–88.2% of
 leakage-free curated CRNs. On 212 curated RxLR effectors from
 *H. arabidopsidis* and *Plasmopara viticola*, with 2,120 shuffled decoys and
-2,000 secreted background proteins, EffectorHunt recovers 75.0% against 53.8%
+2,000 secreted background proteins, EffectorHunt recovers 73.1% against 53.8%
 for effectR, the only other class-aware tool. The class-agnostic predictors
 EffectorO and EffectorP 3.0 recover more (89.2% and 87.3%; exact McNemar
-p = 2.4 × 10⁻⁵ and 3.1 × 10⁻⁴); EffectorHunt trades that recall for 9.7- and
+p = 3.4 × 10⁻⁶ and 3.6 × 10⁻⁵); EffectorHunt trades that recall for 9.7- and
 14.0-fold fewer background false positives, no decoy calls, and
 classification 49.3-fold faster than EffectorP. On *P. viticola*, on which no
-threshold was tuned, recall falls to 65.1%, a loss confined to the WY model.
+threshold was tuned and no model trained, recall falls to 63.9%, a loss
+confined to the WY model.
 
 **Conclusions:** Class detection should not be gated on secretome prediction,
 and effector class counts are reproducible only when reported with their
@@ -290,7 +291,7 @@ def main() -> int:
                "threshold-naive positives. Split by species (Table 3):\n\n"
                "**Table 3.** Sensitivity by species on the 212-effector benchmark. "
                "PF16810 and WY thresholds were calibrated on *H. arabidopsidis* "
-               "annotation; no threshold saw *P. viticola*.\n",
+               "annotation; neither the thresholds nor the models saw *P. viticola*.\n",
                what="CONTENT per-species table numbered (Table 3) and cited")
     LOG.append("CONTENT tables renumbered into citation order (old 3 -> 5)")
     # 4. Section cross-references -> BMC has no numbered sections.
@@ -439,7 +440,7 @@ def main() -> int:
     print("\nEdits applied:")
     for e in LOG:
         print("  -", e)
-    print("  - CONTENT abstract: WY carriage '42%' -> '46.5%' (Table 1, shipped threshold)")
+    print("  - CONTENT abstract: WY carriage '42%' -> '43.4%' (Table 1, retrained WY, shipped threshold)")
     print(f"\nChecks: abstract {wa}/350 words; {len(kw)} keywords; "
           f"figure order {firsts}; table order {torder}")
     for p in problems:

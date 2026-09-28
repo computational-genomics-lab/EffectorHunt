@@ -36,23 +36,22 @@ candidates fall outside the predicted secretome, so a nested design recovers
 one. Every shipped threshold is either measured against a held-out set or
 explicitly marked uncalibrated. A WY-domain HMM built here recovers 90% of held-out
 *Bremia lactucae* WY sequences (35/39) at its shipped threshold and fires on
-42% of curated RxLRs,
+43.4% of curated *H. arabidopsidis* RxLRs, a species absent from its training data,
 against a published carriage rate of approximately 44%. A CRN N-terminal model
 validated on two independent species holdouts (82–95% recall) returns, on an
 unseen genome, only candidates that Pfam PF20147 also returns at its gathering
 threshold — containment from entirely independent training sequences. Against 212 curated RxLR effectors — 129 *Hyaloperonospora arabidopsidis* and
 83 *Plasmopara viticola* — with composition-matched and biological negatives,
-EffectorHunt recovers 75.0% against 53.8% for effectR, the only other
-class-aware tool (65.1% against 57.8% on the *P. viticola* half, on which no
-threshold was tuned). The two class-agnostic predictors recover more (EffectorO
-89.2%, EffectorP 87.3%; exact McNemar p = 2.4 × 10⁻⁵ and 3.1 × 10⁻⁴), and
+EffectorHunt recovers 73.1% against 53.8% for effectR, the only other
+class-aware tool (63.9% against 57.8% on the *P. viticola* half, on which no
+threshold was tuned and no model was trained). The two class-agnostic predictors recover more (EffectorO
+89.2%, EffectorP 87.3%; exact McNemar p = 3.4 × 10⁻⁶ and 3.6 × 10⁻⁵), and
 EffectorHunt trades that recall for specificity and speed: 9.7- and 14.0-fold
 fewer background false positives respectively, at 49.3-fold faster
 classification than EffectorP, with 0 of 2,120 shuffled decoys called. We
 further show that shuffled-decoy controls are invalid for composition-based
-effector predictors, that 31% of our own benchmark is homologous to
-EffectorHunt's training set and that removing it costs EffectorHunt more than
-any comparator, and that disagreement with published counts is attributable to
+effector predictors, that 31% of the benchmark is homologous to one
+comparator's published training data without changing the ranking, and that disagreement with published counts is attributable to
 input type rather than threshold choice.
 
 **Availability and implementation.** Source code, models, motif registry,
@@ -181,22 +180,25 @@ No Pfam family exists for the oomycete WY fold. We built a WY HMM from the
 motif table of @wood2020, holding out all *B. lactucae* sequences (Table 1).
 
 **Table 1.** WY model performance at the shipped threshold (E ≤ 1 × 10⁻⁵).
-Recall, decoy and background rates were measured in a 2,858-sequence
-calibration database; RxLR carriage within the 4,332-sequence benchmark.
+Recall, decoy and background rates were measured in a 2,429-sequence
+calibration database; RxLR carriage within the 4,332-sequence benchmark. The
+model was trained on 928 WY proteins from 11 oomycete species; *H. arabidopsidis*
+and *P. viticola*, the two benchmark species, were excluded from training.
 
 | measure | value |
 |---|---|
 | recall, 39 held-out *B. lactucae* WY sequences | 90% (35/39) |
 | composition-matched shuffled decoys | 0.0% (0/390) |
-| WY-negative background proteins | 0.7% (17/2,390) |
-| fraction of 129 curated RxLRs called WY | 46.5% (60/129) |
+| WY-negative background proteins | 0.95% (19/2,000) |
+| fraction of 129 curated *H. arabidopsidis* RxLRs called WY | 43.4% (56/129) |
 
-The last row is an independent check the calibration never saw: the published
-WY carriage rate among RxLR effectors is approximately 44%, and at the
-stricter bit-score threshold of 25 the model gives 41%. At looser
-thresholds the carriage rate rises to 71%, exceeding what the biology permits —
+The last row is an independent check: neither the calibration nor the training
+data contain *H. arabidopsidis*, and the published WY carriage rate among RxLR
+effectors is approximately 44%. At the stricter bit-score threshold of 25 the
+model gives 38%; relaxed to 15 bits, carriage rises to 78% (100/129) while
+background calls double to 1.95%, exceeding what the biology permits —
 evidence of over-calling rather than recall. On the *P. sojae* proteome the model recovers
-428 sequences, against 330 for Pfam PF16810 at its shipped threshold of 12.5
+445 sequences, against 330 for Pfam PF16810 at its shipped threshold of 12.5
 bits and 123 at its Pfam gathering cutoff.
 
 ## 3.3 Curated-set recovery and tiered agreement
@@ -228,7 +230,8 @@ All tools were run on one identical file of 4,332 sequences: 212 curated RxLR
 effectors (129 *H. arabidopsidis* HaRxL and 83 functionally characterised
 *Plasmopara viticola* PvRXLR), 2,120 composition-matched shuffles of those, and
 2,000 real secreted oomycete proteins absent from every curated effector list
-(Table 2, Figure 1b). Neither species contributes to any EffectorHunt training set.
+(Table 2, Figure 1b). Neither species contributes to any EffectorHunt training set: no benchmark
+positive is within 90% identity of any training sequence (0/212).
 
 **Table 2.** Benchmark on 4,332 sequences. EffectorHunt's row is the union of
 the RxLR family (`RXLR` ∪ `RXLR_LIKE` ∪ `RXLR_NOEER`) with `WY`. Precision
@@ -239,7 +242,7 @@ all tools. Runtime is classification only.
 |---|---|---|---|---|---|---|
 | EffectorO | no | 89.2% (189/212) | 89.2% | 24.6% | 27.7% | 2.8 s |
 | EffectorP 3.0 | no | 87.3% (185/212) | 87.3% | 35.8% | 20.5% | 70.4 s |
-| **EffectorHunt** | **yes** | **75.0% (159/212)** | **0.0%** | 2.5% | **75.7%** | **1.4 s** |
+| **EffectorHunt** | **yes** | **73.1% (155/212)** | **0.0%** | 2.5% | **75.2%** | **1.4 s** |
 | effectR (regex+HMM) | yes | 53.8% (114/212) | 0.1% | 1.6% | 78.6% | 13.6 s |
 | effectR (regex only) | yes | 34.4% (73/212) | 0.1% | 0.8% | 82.0% | — |
 
@@ -254,13 +257,13 @@ EffectorP and EffectorO predict whether a protein is an effector; neither
 assigns a class. effectR is the only comparator that answers the same question
 as EffectorHunt, and is therefore the primary comparison.
 
-EffectorHunt recovers 75.0% against effectR's 53.8% (regex+HMM) and 34.4%
+EffectorHunt recovers 73.1% against effectR's 53.8% (regex+HMM) and 34.4%
 (regex alone), with an equal or lower decoy rate. Pairwise, EffectorHunt
-recovers 57 curated effectors effectR's full pipeline misses; effectR recovers
-12 that EffectorHunt misses (Supplementary Figure S4). Across all four tools
+recovers 55 curated effectors effectR's full pipeline misses; effectR recovers
+14 that EffectorHunt misses (Supplementary Figure S4). Across all four tools
 effectR contributes **no** sequence that no other tool finds. The difference is
-significant by exact McNemar test (p = 3.7 × 10⁻⁸ against effectR's HMM stage;
-p = 6.6 × 10⁻²⁴ against regex alone).
+significant by exact McNemar test (p = 6.9 × 10⁻⁷ against effectR's HMM stage;
+p = 9.7 × 10⁻²³ against regex alone).
 
 The gap is partly structural and partly a threshold effect.
 
@@ -288,23 +291,23 @@ effectR's regex arm as the like-for-like contrast (p = 3.6 × 10⁻⁵).
 ### 3.5.2 Against class-agnostic effector predictors
 
 EffectorHunt recovers fewer curated effectors than either composition-based
-predictor, and the deficit is statistically significant: 75.0% against
-EffectorO's 89.2% (exact McNemar p = 2.4 × 10⁻⁵) and EffectorP's 87.3%
-(p = 3.1 × 10⁻⁴). We state this before the trade it buys.
+predictor, and the deficit is statistically significant: 73.1% against
+EffectorO's 89.2% (exact McNemar p = 3.4 × 10⁻⁶) and EffectorP's 87.3%
+(p = 3.6 × 10⁻⁵). We state this before the trade it buys.
 
 That trade is specificity and speed. EffectorHunt's class models produce
 9.7-fold fewer background false positives than EffectorO and 14.0-fold fewer
-than EffectorP, at 84% and 86% of their respective sensitivities, with the
+than EffectorP, at 82% and 84% of their respective sensitivities, with the
 shortest classification time of any tool tested — 1.4 s against EffectorP's
 70.4 s (means of three runs), a factor of 49.3 (Supplementary Figure S3). Precision on this benchmark
-is 75.7% against 27.7% and 20.5%.
+is 75.2% against 27.7% and 20.5%.
 
 All four are complementary: their union recovers 203/212 (95.8%) against 89.2%
-for the best single tool. Unique contributions are EffectorO 6, EffectorHunt 5,
+for the best single tool. Unique contributions are EffectorO 7, EffectorHunt 5,
 EffectorP 4 and effectR 0. Nine curated effectors are invisible to every
 method (Section 3.5.6).
 
-**Recall on the species no threshold saw.** The PF16810 and WY thresholds were
+**Recall on the species no threshold or model saw.** The PF16810 and WY thresholds were
 calibrated on *H. arabidopsidis* annotation, so the 83 *P. viticola* effectors are
 the benchmark's only threshold-naive positives. Split by species:
 
@@ -312,21 +315,22 @@ the benchmark's only threshold-naive positives. Split by species:
 |---|---|---|
 | EffectorO | 93.0% | 83.1% |
 | EffectorP 3.0 | 88.4% | 85.5% |
-| EffectorHunt | 81.4% | 65.1% |
+| EffectorHunt | 79.1% | 63.9% |
 | effectR (regex+HMM) | 51.2% | 57.8% |
 | effectR (regex only) | 31.0% | 39.8% |
 
 EffectorHunt falls furthest, and the loss is confined to one component. The
 RxLR-family motif rules, which have no fitted threshold, recover 53.5% of
 *H. arabidopsidis* and 62.7% of *P. viticola* effectors; the WY model recovers
-46.5% and 9.6%. *P. viticola* WY domains are not absent: 37% score at least
-15 bits. But the whole distribution sits below *H. arabidopsidis*'s, and no
+43.4% and 12.0%, although it was trained on neither species. *P. viticola* WY
+domains are not absent: 35% score at least 15 bits. But the whole distribution sits below *H. arabidopsidis*'s, and no
 cutoff chosen on background and decoys alone recovers them. The lowest threshold
 holding background at or below 1% and decoys at or below 0.1% raises
-*P. viticola* WY recall only from 9.6% to 15.7%. We therefore keep the shipped
-threshold and report 65.1% as the threshold-naive recall. The WY model
-under-represents *Plasmopara*, and extending its training set to cover it is
-the evident next step. Against effectR, the only other class-aware tool,
+*P. viticola* WY recall only from 12.0% to 16.9% (22 bits). We therefore keep
+the shipped threshold and report 63.9% as the threshold-naive recall. The WY
+training set contains only 35 *Plasmopara* sequences, all from
+*Pl. halstedii*, and broadening it within the genus without admitting
+benchmark species is the evident next step. Against effectR, the only other class-aware tool,
 EffectorHunt's advantage holds on the held-out species.
 
 ### 3.5.3 The shuffled-decoy control is invalid for composition-based classifiers
@@ -346,38 +350,40 @@ profile-based methods, whose signal shuffling destroys. **We recommend that
 shuffled-decoy controls not be reported for composition-based effector
 predictors.**
 
-### 3.5.4 A leakage control applied to our own training set
+### 3.5.4 Benchmark leakage, measured where training data are published
 
-We applied the contamination control to EffectorHunt rather than to a
-competitor. 66 of the 212 curated positives (31%) have a homologue in
-EffectorHunt's 92-sequence training set at E ≤ 1 × 10⁻¹⁰. The contamination is
-almost entirely in one half of the benchmark: 63 of 129 HaRxL sequences (48.8%)
-against 1 of 83 PvRXLR (1.2%) — which is itself the argument for including
-*Pl. viticola*.
+66 of the 212 curated positives (31%) have a homologue in EffectorO's published
+92-sequence positive training set at E ≤ 1 × 10⁻¹⁰. The overlap is almost
+entirely in one half of the benchmark: 65 of 129 *H. arabidopsidis* effectors
+(50.4%) against 1 of 83 *P. viticola* effectors (1.2%) — which is itself the
+argument for including *Pl. viticola*.
 
 Repeating the comparison on the 146 positives with no such homologue lowers
-EffectorO to 84.9%, EffectorP to 83.6% and EffectorHunt to 68.5%, while effectR
-*rises* slightly, to 54.1% (Supplementary Figure S6). **EffectorHunt falls
-furthest — 6.5 points against 4.3 and 3.7 — and the ranking is unchanged.**
-effectR's rise is the expected behaviour of a method that recruits no training
-set, and confirms the control is measuring what it should.
+EffectorO to 84.9%, EffectorP to 83.6% and EffectorHunt to 65.8%, while effectR
+*rises* slightly, to 54.1% (Supplementary Figure S6). **The ranking is
+unchanged.** EffectorHunt falls furthest (7.3 points, against 4.3 and 3.7)
+although none of these sequences is in its training data: the removed
+effectors are the canonical, well-characterised ones that every method finds
+most easily, so the clean subset is harder for all tools, not only for the one
+whose training data define it.
 
-We can measure our own contamination because we distribute our training set,
-and EffectorO's can be measured because it distributes its. EffectorP 3.0 does
-not, so the equivalent figure is unmeasurable for it and may be of similar or
-greater magnitude. No claim is made that any tool here is more contaminated
-than another — the numbers that can be computed are not comparable to the one
-that cannot. That asymmetry is itself an argument for distributing training
-data alongside trained models, and it is why we applied the control to
-ourselves rather than to a competitor.
+The same check applied to EffectorHunt's own shipped training sets finds no
+reuse: no benchmark positive is within 90% identity of any training sequence
+(0/212), and the 37 positives with a remote homologue in the WY training set
+reflect membership of the WY family, not shared sequences. Leakage can be
+measured for EffectorO and for EffectorHunt because both distribute their
+training data. EffectorP 3.0 does not, so the equivalent figure is
+unmeasurable for it and may be of similar or greater magnitude; no claim is
+made that any tool is more contaminated than another. That asymmetry is itself
+an argument for distributing training data alongside trained models.
 
 ### 3.5.5 Contribution of the motif engine
 
-Of 194 sequences satisfying a motif class rule on the benchmark, 36 were
+Of 168 sequences satisfying a motif class rule on the benchmark, 25 were
 recovered by motif evidence alone — found by neither any class HMM nor
 EffectorP. At genome scale the contribution is larger: on *P. sorghi*
-(1,882,961 ORFs), 698 sequences satisfy a class rule and 392 of them have no
-HMM or EffectorP support. Motif rules are therefore not redundant with the
+(1,882,961 ORFs), 531 sequences satisfy a shipped class rule and 277 of them
+have no HMM or EffectorP support. Motif rules are therefore not redundant with the
 profile models.
 
 ### 3.5.6 What no tool recovers, and why the RxLR window stays at 40 residues
@@ -390,7 +396,7 @@ PvRXLR78, HaRxL83 and PvRXLR73 — carry `R.LR` at 43, 60 and 80 residues past
 the cleavage site, outside the canonical 40-residue window.
 
 None of the nine is threshold-limited. The highest PF16810 bit score across all
-nine is 2.1 and the highest WY score is 1.5, so no relaxation of any profile
+nine is 2.1 and the highest WY score is 2.5, so no relaxation of any profile
 threshold recovers any of them. They are invisible to profile evidence, not
 excluded by a cutoff.
 
@@ -405,10 +411,10 @@ per one background protein, which is arguable either way.
 It is not arguable at genome scale (Supplementary Figure S7). On *P. sorghi*
 the 100-residue class
 (`RXLR_W100`) returns 648 candidates against the shipped RxLR family's 579. Of
-the 167 it adds, **none** — 0 of 167 — carries HMM or EffectorP corroboration.
-For comparison, on the same genome the canonical `RXLR` class is 64.6%
-corroborated (117/181), `RXLR_NOEER` 13.3% (64/481) and the family as a whole
-23.7% (137/579). Under even the weakest of those rates, observing zero of 167
+the 167 it adds, **none** — 0 of 167 — carries HMM corroboration.
+For comparison, on the same genome the canonical `RXLR` class is 65.2%
+corroborated (118/181), `RXLR_NOEER` 13.5% (65/481) and the family as a whole
+23.8% (138/579). Under even the weakest of those rates, observing zero of 167
 has probability of order 10⁻¹¹.
 
 We therefore keep the canonical 40-residue window and report the three
@@ -495,25 +501,25 @@ are not directly comparable (Section 3.7.2). Accessions, `RXLR_LIKE` and
 
 | species | input | sequences | secretome | RXLR | CRN | CRN_nterm | WY |
 |---|---|---|---|---|---|---|---|
-| *P. ramorum* NA1 | proteome | 15,506 | 1,392 | 329 | 42 | 21 | 322 |
-| *P. sojae* P6497 | proteome | 26,489 | 1,966 | 371 | 162 | 56 | 428 |
-| *P. agathidicida* NZFS3770 | ORFs | 237,993 | 6,185 | 212 | 49 | 14 | 206 |
-| *P. capsici* LT1534 | ORFs | 339,835 | 8,429 | 289 | 189 | 79 | 273 |
-| *P. ramorum* Pr-102 | ORFs | 351,658 | 8,377 | 392 | 59 | 24 | 378 |
-| *P. melonis* | ORFs | 412,421 | 9,912 | 382 | 163 | 25 | 383 |
-| *P. infestans* 1306 | ORFs | 1,523,490 | 30,665 | 653 | 351 | 191 | 527 |
-| *P. sorghi* P6 | ORFs | 1,882,961 | 28,479 | 181 | 30 | 12 | 173 |
+| *P. ramorum* NA1 | proteome | 15,506 | 1,392 | 329 | 42 | 21 | 328 |
+| *P. sojae* P6497 | proteome | 26,489 | 1,966 | 371 | 162 | 56 | 445 |
+| *P. agathidicida* NZFS3770 | ORFs | 237,993 | 6,185 | 212 | 49 | 14 | 221 |
+| *P. capsici* LT1534 | ORFs | 339,835 | 8,429 | 289 | 189 | 79 | 287 |
+| *P. ramorum* Pr-102 | ORFs | 351,658 | 8,377 | 392 | 59 | 24 | 397 |
+| *P. melonis* | ORFs | 412,421 | 9,912 | 382 | 163 | 25 | 402 |
+| *P. infestans* 1306 | ORFs | 1,523,490 | 30,665 | 653 | 351 | 191 | 584 |
+| *P. sorghi* P6 | ORFs | 1,882,961 | 28,479 | 181 | 30 | 12 | 183 |
 
 The secretome fraction declines monotonically with sequence count, from 9.0% at
 15.5 K proteins to 1.5% at 1.88 M ORFs — the expected signature of dilution by
 spurious six-frame reading frames (Supplementary Figure S2a).
 
 WY counts track RxLR counts closely across all eight genomes (Pearson *r* =
-0.93 on the values in Table 4), consistent with the WY fold being carried
+0.97 on the values in Table 4), consistent with the WY fold being carried
 within a substantial fraction of the RxLR repertoire rather than forming an
-independent class. The two proteome-based genomes give WY:RXLR ratios of 1.15
-and 0.98; the ORF-based genomes range from 0.94 to 1.01, except *P. sorghi*
-(0.96) and *P. capsici* (0.94).
+independent class. The two proteome-based genomes give WY:RXLR ratios of 1.20
+(*P. sojae*) and 1.00 (*P. ramorum* NA1); the ORF-based genomes range from
+0.89 (*P. infestans*) to 1.05 (*P. melonis*).
 
 ### 3.7.1 Recovery of a published catalogue, gene by gene
 
@@ -619,8 +625,8 @@ available to us.
 
 **Limitations.** Class sensitivity is measured on curated RxLR sets from two
 species and may not generalise across oomycetes. The WY model in particular is
-species-dependent: it recovers 46.5% of *H. arabidopsidis* but 9.6% of
-*P. viticola* RxLRs at the shipped threshold (Section 3.5.2). The WY and CRN species
+species-dependent: it recovers 43.4% of *H. arabidopsidis* but 12.0% of
+*P. viticola* RxLRs at the shipped threshold, having been trained on neither, (Section 3.5.2). The WY and CRN species
 holdouts are upper bounds, since both domains are conserved within their
 respective genera. The CRN N-terminal model covers the LFLAK region only.
 Background false-positive rates are upper bounds throughout, since no
@@ -701,9 +707,10 @@ by one tool and missed by another.
 genomes under one pipeline and one calibrated threshold per class.
 
 **Supplementary Figure S6.** Sensitivity before and after removing the 66
-positives homologous to EffectorHunt's own 92-sequence training set
-(phmmer, E ≤ 1 × 10⁻¹⁰). EffectorHunt falls furthest; effectR, which recruits
-no training set, rises.
+positives homologous to EffectorO's published 92-sequence positive training
+set (phmmer, E ≤ 1 × 10⁻¹⁰). The ranking is unchanged. EffectorHunt, whose
+training data contain none of these sequences, falls furthest because the
+removed effectors are the canonical ones every method finds most easily.
 
 **Supplementary Figure S7.** Why the RxLR window stays at 40 residues.
 (**a**) Widening the cleavage-anchored window on the 4,332-sequence benchmark
@@ -711,8 +718,8 @@ raises curated recall from 53.3% to 59.0% and background false positives from
 2.10% to 2.65%; composition-matched shuffled decoys remain at zero at every
 width, confirming that an anchored RxLR is not a compositional artefact.
 (**b**) The same widening on 1,882,961 *P. sorghi* ORFs adds 167 candidates
-beyond the shipped RxLR family, of which **none** carries HMM or EffectorP
-support, against 23.7% for the family itself. A window width cannot be
+beyond the shipped RxLR family, of which **none** carries HMM
+support, against 23.8% for the family itself. A window width cannot be
 calibrated on a curated set.
 
 ---
@@ -745,14 +752,14 @@ no associated HMM; `CRN_nterm` is the calibrated high-confidence subset of
 
 | species | RXLR | RXLR_LIKE | RXLR_NOEER | CRN | CRN_nterm | WY |
 |---|---|---|---|---|---|---|
-| *P. ramorum* NA1 | 329 | 220 | 250 | 42 | 21 | 322 |
-| *P. sojae* P6497 | 371 | 258 | 315 | 162 | 56 | 428 |
-| *P. agathidicida* NZFS3770 | 212 | 132 | 270 | 49 | 14 | 206 |
-| *P. capsici* LT1534 | 289 | 211 | 361 | 189 | 79 | 273 |
-| *P. ramorum* Pr-102 | 392 | 221 | 353 | 59 | 24 | 378 |
-| *P. melonis* | 382 | 241 | 439 | 163 | 25 | 383 |
-| *P. infestans* 1306 | 653 | 434 | 974 | 351 | 191 | 527 |
-| *P. sorghi* P6 | 181 | 136 | 481 | 30 | 12 | 173 |
+| *P. ramorum* NA1 | 329 | 220 | 250 | 42 | 21 | 328 |
+| *P. sojae* P6497 | 371 | 258 | 315 | 162 | 56 | 445 |
+| *P. agathidicida* NZFS3770 | 212 | 132 | 270 | 49 | 14 | 221 |
+| *P. capsici* LT1534 | 289 | 211 | 361 | 189 | 79 | 287 |
+| *P. ramorum* Pr-102 | 392 | 221 | 353 | 59 | 24 | 397 |
+| *P. melonis* | 382 | 241 | 439 | 163 | 25 | 402 |
+| *P. infestans* 1306 | 653 | 434 | 974 | 351 | 191 | 584 |
+| *P. sorghi* P6 | 181 | 136 | 481 | 30 | 12 | 183 |
 
 **Supplementary Table S2.** Per-model CRN comparison on *P. infestans*
 (Section 3.7.1).
