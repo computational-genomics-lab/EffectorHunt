@@ -61,6 +61,9 @@ class Manifest:
     counts: Dict[str, int] = field(default_factory=dict)
     extra: Dict[str, Any] = field(default_factory=dict)
     tool_versions: Dict[str, str] = field(default_factory=dict)
+    # Directory this manifest was LOADED from. Not written to disk. Used to
+    # re-root artefact paths when a run directory has been moved or copied.
+    loaded_from: Optional[Path] = field(default=None, repr=False, compare=False)
 
     # ------------------------------------------------------------------
     @staticmethod
@@ -69,6 +72,16 @@ class Manifest:
 
     def save(self, outdir: Path) -> Path:
         self.created = datetime.now().isoformat(timespec="seconds")
+        if not self.tool_versions:
+            # Populate here rather than at every call site: the field existed
+            # unwritten for the tool's whole history precisely because it
+            # depended on someone remembering. Probes are cached and never
+            # raise, so this cannot fail a stage.
+            try:
+                from .versions import probe
+                self.tool_versions = probe()
+            except Exception:  # pragma: no cover - a record is not worth a run
+                pass
         p = self.path_for(outdir, self.stage)
         p.parent.mkdir(parents=True, exist_ok=True)
         with open(p, "w") as fh:
@@ -95,15 +108,38 @@ class Manifest:
         return cls(stage=d.get("stage", stage), genome=d.get("genome", ""),
                    created=d.get("created", ""), params=d.get("params", {}),
                    artefacts=d.get("artefacts", {}), counts=d.get("counts", {}),
-                   extra=d.get("extra", {}), tool_versions=d.get("tool_versions", {}))
+                   extra=d.get("extra", {}), tool_versions=d.get("tool_versions", {}),
+                   loaded_from=Path(outdir))
 
     # ------------------------------------------------------------------
+    def _relocate(self, p: Path) -> Path:
+        """Return p if it exists, else the same file under the directory this
+        manifest was loaded from.
+
+        Manifests record ABSOLUTE artefact paths. A run directory that is moved,
+        archived, or downloaded from a data deposit therefore refused to resume
+        ("recorded ... but that file is gone") even though every artefact was
+        present beside the manifest. Every stage writes its artefacts inside the
+        sample directory, so the relocated file is the same file. The longest
+        path suffix that exists wins, so intermediate/<step>/<file> resolves to
+        its own subdirectory rather than a same-named file elsewhere.
+        """
+        if p.exists() or self.loaded_from is None:
+            return p
+        parts = p.parts
+        for k in range(1, len(parts)):
+            cand = self.loaded_from.joinpath(*parts[k:])
+            if cand.exists():
+                LOG.info("artefact relocated: %s -> %s", p, cand)
+                return cand
+        return p
+
     def artefact(self, key: str) -> Path:
         if key not in self.artefacts:
             raise StageError(
                 f"stage '{self.stage}' manifest has no artefact '{key}'. "
                 f"Re-run that stage with --force.")
-        p = Path(self.artefacts[key])
+        p = self._relocate(Path(self.artefacts[key]))
         if not p.exists():
             raise StageError(
                 f"stage '{self.stage}' recorded {key}={p}, but that file is gone. "

@@ -169,15 +169,21 @@ classes:
   # 25% precision increment, the same poor marginal quality seen when relaxing
   # PF16810. 57.5 is kept as a HIGH-CONFIDENCE tier, analogous to WY_STRICT.
   #
-  # Do not claim this model improves CRN detection. On P. sorghi its 14 hits
-  # are a strict SUBSET of both other CRN models (PF20147: 16, CRN_128_sharp:
-  # 24). Its value is that it is the only CRN model here whose threshold rests
-  # on a measured holdout rather than inheritance or guesswork.
+  # Do not claim this model improves CRN detection. Re-measured 2026-09-24 on
+  # P. sorghi (1,882,961 ORFs), the three CRN models form a strict NESTED
+  # hierarchy at their shipped thresholds:
   #
-  # Corroboration worth noting: at T=50 this model returns 16 hits at 56%
-  # architecture precision - the same count and the same precision as PF20147,
-  # despite being built from entirely different sequences. Two independently
-  # constructed models converging on the same set is evidence for both.
+  #     CRN_nterm (T>=57.5)   14 ORF hits
+  #     CRN_PF20147 (GA)      23   - contains all 14
+  #     CRN_128_sharp (E<=1e-5) 30 - contains all 23
+  #
+  # Relaxing CRN_nterm to T=50 gives 16, still wholly inside PF20147's 23.
+  # An earlier note here claimed set IDENTITY with PF20147 at T=50 ("the same
+  # 16"); that was wrong - PF20147 returns 23, so it is containment in one
+  # direction, not convergence. CRN_nterm finds nothing PF20147 misses.
+  #
+  # Its value is that it is the only CRN model here whose threshold rests on a
+  # measured holdout rather than inheritance or guesswork.
     - name: CRN_nterm
       path: ../models/CRN_nterm.hmm
       source: inhouse
@@ -244,6 +250,24 @@ classes:
   #
   # Report WY for recall and WY_STRICT as the conservative subset. If a
   # reviewer challenges the WY count, WY_STRICT is the number that survives.
+  # CRN_NTERM: the high-confidence CRN tier as a CLASS, not merely a model.
+  #
+  # Registered separately for the same reason WY_STRICT is: a tier the paper
+  # reports must be a quantity the tool COUNTS. While CRN_nterm existed only as
+  # a model inside the CRN class, no manifest recorded it, the per-genome
+  # column in the manuscript had to be produced by hand with hmmsearch, and it
+  # drifted - hand-run hmmsearch gives 14 ORF hits on P. sorghi where the
+  # pipeline's own consolidation gives 12 candidates. Anything the paper
+  # tabulates should come out of a manifest.
+  #
+  # HMM evidence only, no motif corroboration required: this is the
+  # threshold-validated subset, reported alongside CRN rather than inside it.
+  CRN_NTERM:
+    - name: CRN_nterm_strict
+      path: ../models/CRN_nterm.hmm
+      source: inhouse
+      min_score: 57.5
+
   WY_STRICT:
     - name: WY_domain_strict
       path: ../models/WY_domain.hmm

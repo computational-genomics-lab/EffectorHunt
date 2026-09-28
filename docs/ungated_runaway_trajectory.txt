@@ -1,0 +1,19 @@
+# effectorhunt build-model (UNGATED path) on pool_multi.faa, 82,826 seqs
+# Motif gate absent from this code path; growth_cap and min_gate_rate never fired.
+# Recruitable ceiling under the cleavage-anchored gate: 1,475
+iter01   652
+iter02  2028
+iter03  4336
+iter04  7740
+iter05 11792
+iter06 20180
+iter07 26451
+iter08 29565
+iter09 32034
+iter10 33711
+iter11 34630
+iter12 35322
+iter13 35727
+iter14 35938
+iter15 36273   # 43.8% of the pool labelled RXLR; killed here
+# Contrast, gated (v1.3): 652 -> 707 in 2 iterations, converged, 55 recruits.

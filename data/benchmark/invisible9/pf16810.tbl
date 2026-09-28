@@ -1,0 +1,22 @@
+#                                                               --- full sequence ---- --- best 1 domain ---- --- domain number estimation ----
+# target name        accession  query name           accession    E-value  score  bias   E-value  score  bias   exp reg clu  ov env dom rep inc description of target
+#------------------- ---------- -------------------- ---------- --------- ------ ----- --------- ------ -----   --- --- --- --- --- --- --- --- ---------------------
+HaRxL83              -          RXLR                 PF16810.9       0.12    2.1   0.0      0.38    0.5   0.0   1.6   2   0   0   2   2   2   0 -
+PvRXLR61             -          RXLR                 PF16810.9       0.21    1.3   0.0      0.25    1.1   0.0   1.2   1   0   0   1   1   1   0 -
+PvRXLR124            -          RXLR                 PF16810.9       0.64   -0.3   0.0       1.2   -1.1   0.0   1.3   1   0   0   1   1   1   0 -
+PvRXLR73             -          RXLR                 PF16810.9       0.68   -0.4   1.3       1.3   -1.3   0.1   1.7   2   1   0   2   2   2   0 -
+PvRXLR78             -          RXLR                 PF16810.9       0.69   -0.4   0.8      0.84   -0.6   0.3   1.4   2   0   0   2   2   2   0 -
+PvRXLR160            -          RXLR                 PF16810.9        0.7   -0.4   0.0       1.2   -1.2   0.0   1.2   1   0   0   1   1   1   0 -
+HaRxL86              -          RXLR                 PF16810.9          1   -0.9   0.1       1.7   -1.6   0.0   1.2   1   1   1   2   2   2   0 -
+HaRxL84              -          RXLR                 PF16810.9        1.9   -1.8   0.0       3.3   -2.6   0.0   1.2   1   1   0   1   1   1   0 -
+PvRXLR57             -          RXLR                 PF16810.9        2.5   -2.2   1.2       1.9   -1.8   0.1   1.3   2   1   0   2   2   2   0 -
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /home/sutripa/EffectorHunt/models/RxLR_PF16810.hmm
+# Target file:     invisible9.faa
+# Option settings: hmmsearch --tblout pf16810.tbl -E 1000 --domE 1000 --max /home/sutripa/EffectorHunt/models/RxLR_PF16810.hmm invisible9.faa 
+# Current dir:     /home/sutripa/eh_runs/invisible
+# Date:            Wed Sep 23 21:44:03 2026
+# [ok]

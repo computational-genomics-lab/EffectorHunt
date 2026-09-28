@@ -123,9 +123,12 @@ n=17)** at score ≥ 57.5, both curves decaying.
 *P. infestans*: `CRN_nterm` returns **191** candidates against Haas *et al.*'s
 **196** (−2.6%). Uncalibrated models give 302 and 325 (+54%, +66%).
 
-And on *P. sorghi*, `CRN_nterm` at score 50 returns **exactly the same 16
-sequences as PF20147** at its gathering threshold — set identity from
-independent training data and unrelated calibration criteria.
+And on *P. sorghi*, every sequence `CRN_nterm` returns is also returned by
+PF20147 at its gathering threshold — 14 of PF20147's 23 ORF hits at the
+shipped T>=57.5, 16 of 23 at T=50. **Containment**, not set identity: an
+earlier version of this note claimed the two returned the same 16, which was
+wrong because PF20147 returns 23. Corroboration from independent training data
+and unrelated calibration criteria, in one direction.
 
 → manuscript 3.6, 3.7.1
 

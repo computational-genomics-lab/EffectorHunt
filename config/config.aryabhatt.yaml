@@ -6,6 +6,7 @@
 # Pinning it here means a batch job behaves the same as an interactive one.
 
 tools:
+  mafft: /usr/bin/mafft
   getorf:    /usr/bin/getorf
   transeq:   /usr/bin/transeq
   hmmsearch: /home/sutripa/bin/hmmsearch

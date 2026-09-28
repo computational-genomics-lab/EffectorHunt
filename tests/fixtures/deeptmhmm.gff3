@@ -1,0 +1,17 @@
+# sp_clean Length: 210
+# sp_clean Number of predicted TMRs: 0
+sp_clean	signal	1	21
+sp_clean	outside	22	210
+//
+# sp_tm_in_sp Length: 215
+# sp_tm_in_sp Number of predicted TMRs: 1
+sp_tm_in_sp	TMhelix	5	27
+sp_tm_in_sp	outside	28	215
+//
+# sp_tm_real Length: 320
+# sp_tm_real Number of predicted TMRs: 2
+sp_tm_real	TMhelix	5	24
+sp_tm_real	outside	25	149
+sp_tm_real	TMhelix	150	172
+sp_tm_real	inside	173	320
+//

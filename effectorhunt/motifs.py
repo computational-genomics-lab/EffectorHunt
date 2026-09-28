@@ -268,6 +268,13 @@ def parse_cli_motifs(items: List[str], registry: MotifRegistry) -> None:
         registry.specs.append(MotifSpec(
             name=name, pattern=rest, anchor=anchor, start=start, end=end,
             within=end or 60, cls=(cls.upper() if cls else None),
+            # A cleavage-anchored motif on a sequence with no cleavage site is
+            # not evidence of anything (see config/motifs.yaml, RxLR). The
+            # YAML path lets users set require_anchor; the CLI spec could not,
+            # so CLI motifs silently fell back to residues 0-END and fired on
+            # non-secreted ORFs: +83 spurious calls (55%) on the 4,332-sequence
+            # benchmark. Default to the shipped classes' behaviour.
+            require_anchor=(anchor == "cleavage"),
             description="defined on the command line"))
     _validate(registry)
 

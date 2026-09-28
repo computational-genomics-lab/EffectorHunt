@@ -1,0 +1,22 @@
+#                                                               --- full sequence ---- --- best 1 domain ---- --- domain number estimation ----
+# target name        accession  query name           accession    E-value  score  bias   E-value  score  bias   exp reg clu  ov env dom rep inc description of target
+#------------------- ---------- -------------------- ---------- --------- ------ ----- --------- ------ -----   --- --- --- --- --- --- --- --- ---------------------
+PvRXLR73             -          WY_r3                PF16810.9       0.19    1.5   0.3      0.46    0.3   0.3   1.5   1   0   0   1   1   1   0 -
+PvRXLR160            -          WY_r3                PF16810.9       0.52    0.1   0.1       1.1   -0.9   0.0   1.4   1   1   0   1   1   1   0 -
+PvRXLR78             -          WY_r3                PF16810.9       0.54    0.1   0.3       1.2   -1.1   0.2   1.4   1   1   0   1   1   1   0 -
+PvRXLR61             -          WY_r3                PF16810.9       0.91   -0.7   0.0       1.1   -0.9   0.0   1.2   1   1   0   1   1   1   0 -
+HaRxL86              -          WY_r3                PF16810.9       0.91   -0.7   0.0       1.4   -1.3   0.0   1.2   1   1   0   1   1   1   0 -
+PvRXLR124            -          WY_r3                PF16810.9       0.96   -0.8   0.0       1.9   -1.8   0.0   1.3   1   0   0   1   1   1   0 -
+HaRxL84              -          WY_r3                PF16810.9        1.1   -1.0   0.1       1.4   -1.3   0.1   1.3   1   1   0   1   1   1   0 -
+HaRxL83              -          WY_r3                PF16810.9        1.4   -1.3   0.0       4.9   -3.0   0.0   1.3   1   0   0   1   1   1   0 -
+PvRXLR57             -          WY_r3                PF16810.9        1.8   -1.7   1.0       2.6   -2.2   0.1   1.3   2   1   0   2   2   2   0 -
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /home/sutripa/EffectorHunt/models/WY_domain.hmm
+# Target file:     invisible9.faa
+# Option settings: hmmsearch --tblout wy.tbl -E 1000 --domE 1000 --max /home/sutripa/EffectorHunt/models/WY_domain.hmm invisible9.faa 
+# Current dir:     /home/sutripa/eh_runs/invisible
+# Date:            Wed Sep 23 21:44:03 2026
+# [ok]

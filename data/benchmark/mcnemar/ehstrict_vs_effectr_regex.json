@@ -1,0 +1,11 @@
+{
+  "n_truth": 212,
+  "threshold": null,
+  "a_tp": 93,
+  "b_tp": 73,
+  "only_a": 22,
+  "only_b": 2,
+  "p_exact_two_sided": 3.59e-05,
+  "min_attainable_p": 1.19e-07,
+  "warning": "no threshold given, so this compares EVERY reported hit at the search's permissive E-value, not the operating point. Pass --threshold."
+}

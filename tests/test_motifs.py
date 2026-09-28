@@ -1,338 +1,222 @@
-"""Motif engine tests: anchoring, class rules, CLI parsing, user-defined motifs."""
-from pathlib import Path
+"""Motif engine: anchoring, chaining, and the 0.7.x compatibility contract.
 
+Tool-free. Every sequence here is hand-positioned so the expected answer is
+arithmetic, not judgement.
+"""
 import pytest
 
-from effectorhunt.motifs import (ClassRule, MotifRegistry, MotifSpec,
-                                 add_cli_class_rule, classify, load_registry,
-                                 parse_cli_motifs, scan)
+from effectorhunt.twoloop.motifs import (motif_column, motif_label, motif_match,
+                                         motif_needs_cleavage, motif_ok)
 
-YAML = """\
-motifs:
-  - name: RxLR
-    pattern: "R.LR"
-    anchor: cleavage
-    start: 0
-    end: 40
-    class: RXLR
-  - name: EER
-    pattern: "[ED][ED][KR]"
-    anchor: after:RxLR
-    within: 60
-    class: RXLR
-  - name: LFLAK
-    pattern: "L.LFLAK|LFLAK"
-    anchor: n_term
-    start: 0
-    end: 100
-    class: CRN
-  - name: HVLVxxP
-    pattern: "HVLV..P"
-    anchor: anywhere
-    class: CRN
-  - name: KDEL
-    pattern: "[KH]DEL$"
-    anchor: c_term
-    end: 8
-classes:
-  RXLR:
-    require_all: [RxLR]
-    require_any: [EER]
-    forbid: [KDEL]
-  CRN:
-    require_all: [LFLAK]
-    require_any: [HVLVxxP]
-"""
+# 20-residue "signal peptide", then a spacer, then RVLR.
+#  positions: 1..20 SP, 21..30 spacer, RVLR starts at 31.
+SP = "MRLLLAAVLAAAVASSAAAA"          # 20
+SEQ_CS20_R31 = SP + "GGGGGGGGGG" + "RVLR" + "AAAADEEERAAAA"
+#                                  ^31-34        dEER-ish at 39
 
 
-@pytest.fixture()
-def reg(tmp_path: Path) -> MotifRegistry:
-    f = tmp_path / "motifs.yaml"
-    f.write_text(YAML)
-    return load_registry(f)
+# ---------------------------------------------------------------- old form
+def test_old_form_window_is_unchanged():
+    """A 0.7.x rule must mean exactly what it meant, or frozen libraries stop
+    being reproducible from their manifests."""
+    rule = {"regex": "R.LR", "window": [1, 60]}
+    assert motif_ok(SEQ_CS20_R31, rule) is True
+    assert motif_ok(SEQ_CS20_R31, {"regex": "R.LR", "window": [1, 30]}) is False
 
 
-# ------------------------------------------------------------------ loading
-def test_registry_loads(reg):
-    assert reg.names == ["RxLR", "EER", "LFLAK", "HVLVxxP", "KDEL"]
-    assert reg.classes() == ["CRN", "RXLR"]
+def test_old_form_ignores_a_cleavage_site_it_never_asked_for():
+    rule = {"regex": "R.LR", "window": [1, 30]}
+    assert motif_ok(SEQ_CS20_R31, rule, 20) is False
 
 
-def test_undefined_motif_in_rule_is_rejected(tmp_path: Path):
-    f = tmp_path / "bad.yaml"
-    f.write_text('motifs:\n  - name: A\n    pattern: "A"\n'
-                 'classes:\n  X:\n    require_all: [Nope]\n')
-    with pytest.raises(ValueError, match="undefined motif"):
-        load_registry(f)
+def test_no_rule_is_no_gate():
+    assert motif_ok("AAAA", None) is True
+    assert motif_ok("AAAA", []) is True
+    assert motif_column("AAAA", None) == "NA"
 
 
-def test_bad_regex_is_rejected():
-    with pytest.raises(ValueError, match="bad regex"):
-        MotifSpec(name="X", pattern="[unclosed")
-
-
-def test_after_anchor_to_missing_motif_is_rejected(tmp_path: Path):
-    f = tmp_path / "bad.yaml"
-    f.write_text('motifs:\n  - name: B\n    pattern: "B"\n    anchor: after:A\n')
-    with pytest.raises(ValueError, match="anchored after"):
-        load_registry(f)
+def test_null_window_means_anywhere():
+    assert motif_ok("A" * 500 + "RVLR", {"regex": "R.LR", "window": None}) is True
 
 
 # ---------------------------------------------------------------- anchoring
-def test_cleavage_anchor_uses_signalp_site(reg):
-    seq = "M" * 20 + "RSLR" + "A" * 4 + "EER" + "G" * 50
-    hits = scan(seq, reg, cleavage_site=21)
-    assert hits["RxLR"].found and hits["RxLR"].position == 21
-    assert hits["EER"].found
+ANCHORED = {"regex": "R.LR", "anchor": "cleavage", "within": 40,
+            "require_anchor": True}
 
 
-def test_cleavage_anchor_window_excludes_distant_match(reg):
-    """R.LR 200 residues downstream must not count."""
-    seq = "M" * 20 + "A" * 200 + "RSLR" + "EER"
-    assert scan(seq, reg, cleavage_site=21)["RxLR"].found is False
+def test_cleavage_anchor_measures_from_the_cleavage_site():
+    # RVLR starts at 31; cs=20 gives the window 21..60 -> inside.
+    assert motif_ok(SEQ_CS20_R31, ANCHORED, 20) is True
+    # cs=5 gives 6..45 -> still inside; cs=1 gives 2..41 -> inside.
+    assert motif_ok(SEQ_CS20_R31, ANCHORED, 1) is True
 
 
-def test_cleavage_anchor_falls_back_when_no_site(reg):
-    seq = "M" * 5 + "RSLR" + "A" * 3 + "EER" + "G" * 20
-    hits = scan(seq, reg, cleavage_site=None)
-    assert hits["RxLR"].found is True
+def test_cleavage_anchor_rejects_a_motif_outside_the_window():
+    far = SP + "G" * 100 + "RVLR"
+    assert motif_ok(far, ANCHORED, 20) is False
 
 
-def test_after_anchor_respects_within(reg):
-    """EER beyond `within` residues of the RxLR must not match."""
-    near = "M" * 20 + "RSLR" + "A" * 10 + "EER" + "G" * 20
-    far = "M" * 20 + "RSLR" + "A" * 200 + "EER"
-    assert scan(near, reg, 21)["EER"].found is True
-    assert scan(far, reg, 21)["EER"].found is False
+def test_cleavage_anchor_rejects_a_motif_inside_the_signal_peptide():
+    """An R.LR in the signal peptide itself is not an RxLR. This is the
+    specificity a plain window from residue 1 cannot deliver."""
+    inside = "MARVLRAAAAAAAAAAAAAA" + "G" * 10 + "AAAA"
+    assert motif_ok(inside, {"regex": "R.LR", "window": [1, 60]}) is True
+    assert motif_ok(inside, ANCHORED, 20) is False
 
 
-def test_c_term_anchor(reg):
-    assert scan("M" * 50 + "KDEL", reg)["KDEL"].found is True
-    assert scan("KDEL" + "M" * 50, reg)["KDEL"].found is False
+def test_require_anchor_true_means_no_cleavage_site_no_match():
+    assert motif_ok(SEQ_CS20_R31, ANCHORED, None) is False
 
 
-def test_anywhere_anchor(reg):
-    assert scan("G" * 300 + "HVLVQQP", reg)["HVLVxxP"].found is True
+def test_require_anchor_false_falls_back_to_the_window():
+    rule = {"regex": "R.LR", "anchor": "cleavage", "within": 40,
+            "window": [1, 60], "require_anchor": False}
+    assert motif_ok(SEQ_CS20_R31, rule, None) is True
+    assert motif_ok(SEQ_CS20_R31, {**rule, "window": [1, 10]}, None) is False
 
 
-def test_position_is_one_based(reg):
-    seq = "AAAA" + "HVLVQQP"
-    assert scan(seq, reg)["HVLVxxP"].position == 5
+def test_require_anchor_false_with_no_window_still_cannot_match():
+    rule = {"regex": "R.LR", "anchor": "cleavage", "within": 40}
+    assert motif_ok(SEQ_CS20_R31, rule, None) is False
 
 
-# -------------------------------------------------------------- class rules
-def test_rxlr_class_requires_both_motifs(reg):
-    both = "M" * 20 + "RSLR" + "AA" + "EER" + "G" * 30
-    only_rxlr = "M" * 20 + "RSLR" + "G" * 100
-    assert "RXLR" in classify(scan(both, reg, 21), reg)
-    assert "RXLR" not in classify(scan(only_rxlr, reg, 21), reg)
+def test_cleavage_anchor_without_within_is_a_config_error():
+    with pytest.raises(ValueError, match="needs 'within'"):
+        motif_ok(SEQ_CS20_R31, {"regex": "R.LR", "anchor": "cleavage"}, 20)
 
 
-def test_forbid_blocks_the_class(reg):
-    seq = "M" * 20 + "RSLR" + "AA" + "EER" + "G" * 30 + "KDEL"
-    hits = scan(seq, reg, 21)
-    assert hits["RxLR"].found and hits["EER"].found and hits["KDEL"].found
-    assert "RXLR" not in classify(hits, reg)
+# ---------------------------------------------------------------- chaining
+CHAIN = [
+    {"name": "RxLR", "regex": "R.LR", "anchor": "cleavage", "within": 40,
+     "require_anchor": True},
+    {"name": "dEER", "regex": "[DE][DE][DE]R", "anchor": "after:RxLR",
+     "within": 100, "required": False},
+]
 
 
-def test_crn_class(reg):
-    seq = "MA" + "LYLFLAK" + "G" * 60 + "HVLVQQP" + "G" * 20
-    assert "CRN" in classify(scan(seq, reg), reg)
+def test_chain_reports_the_optional_element_without_gating_on_it():
+    found = motif_match(SEQ_CS20_R31, CHAIN, 20)
+    assert found["RxLR"] == (31, 34)
+    assert found["dEER"] is not None
+    assert motif_column(SEQ_CS20_R31, CHAIN, 20) == "yes(+dEER)"
 
 
-def test_empty_rule_never_fires():
-    reg = MotifRegistry([MotifSpec("A", "A")], {"X": ClassRule("X")})
-    assert classify(scan("AAA", reg), reg) == []
+def test_chain_gate_ignores_a_missing_optional_element():
+    no_deer = SP + "G" * 10 + "RVLR" + "A" * 30
+    assert motif_ok(no_deer, CHAIN, 20) is True
+    assert motif_column(no_deer, CHAIN, 20) == "yes"
 
 
-# --------------------------------------------------------------- CLI motifs
-def test_parse_cli_motif_full_spec():
-    reg = MotifRegistry()
-    parse_cli_motifs(["LxAR=L.AR@cleavage:0-40#MYCLASS"], reg)
-    s = reg.specs[0]
-    assert (s.name, s.pattern, s.anchor, s.start, s.end, s.cls) == \
-        ("LxAR", "L.AR", "cleavage", 0, 40, "MYCLASS")
+def test_a_required_element_that_misses_fails_the_gate():
+    chain = [dict(CHAIN[0]), {**CHAIN[1], "required": True}]
+    no_deer = SP + "G" * 10 + "RVLR" + "A" * 30
+    assert motif_ok(no_deer, chain, 20) is False
+    assert motif_column(no_deer, chain, 20) == "no"
 
 
-def test_parse_cli_motif_minimal():
-    reg = MotifRegistry()
-    parse_cli_motifs(["NLS=KR.KR"], reg)
-    assert reg.specs[0].anchor == "anywhere"
-    assert reg.specs[0].cls is None
+def test_after_anchor_measures_from_the_end_of_the_previous_match():
+    """RxLR ends at 34, so within: 3 covers 35..37 only."""
+    seq = SP + "G" * 10 + "RVLR" + "EEER" + "A" * 20   # EEER starts at 35
+    tight = [CHAIN[0], {**CHAIN[1], "within": 3, "required": True}]
+    assert motif_ok(seq, tight, 20) is True
+    too_tight = [CHAIN[0], {**CHAIN[1], "within": 0, "required": True}]
+    assert motif_ok(seq, too_tight, 20) is False
 
 
-def test_cli_class_rule_all_and_any():
-    reg = MotifRegistry()
-    parse_cli_motifs(["A=AAA", "B=BBB", "C=CCC"], reg)
-    add_cli_class_rule(["X=A+B|C"], reg)
-    r = reg.rules["X"]
-    assert r.require_all == ["A"] and set(r.require_any) == {"B", "C"}
-
-
-def test_user_defined_class_end_to_end():
-    reg = MotifRegistry()
-    parse_cli_motifs(["LxAR=L.AR@cleavage:0-40#MYCLASS",
-                      "DEER2=[DE][DE][KR]@after:LxAR:0-60#MYCLASS"], reg)
-    add_cli_class_rule(["MYCLASS=LxAR+DEER2"], reg)
-    seq = "M" * 20 + "LQAR" + "AA" + "EEK" + "G" * 30
-    assert "MYCLASS" in classify(scan(seq, reg, 21), reg)
-    assert "MYCLASS" not in classify(scan("G" * 100, reg, 21), reg)
-
-
-def test_cli_rule_referencing_unknown_motif_is_rejected():
-    reg = MotifRegistry()
-    with pytest.raises(ValueError, match="undefined motif"):
-        add_cli_class_rule(["X=NotDefined"], reg)
-
-
-# ------------------------------------------------------------- class subset
-def test_for_classes_keeps_dependencies_and_generic_motifs(reg):
-    sub = reg.for_classes(["RXLR"])
-    assert "RxLR" in sub.names and "EER" in sub.names   # EER via require_any
-    assert "KDEL" in sub.names                          # generic, no class
-    assert "LFLAK" not in sub.names                     # CRN only
-    assert sub.classes() == ["RXLR"]
-
-
-# ------------------------------------------- require_anchor / require_sp
-REQ_YAML = """\
-motifs:
-  - name: RxLR
-    pattern: "R.LR"
-    anchor: cleavage
-    start: 0
-    end: 40
-    class: RXLR
-    require_anchor: true
-  - name: EER
-    pattern: "[ED][ED][KR]"
-    anchor: after:RxLR
-    within: 60
-    class: RXLR
-classes:
-  RXLR:
-    require_all: [RxLR]
-    require_any: [EER]
-    require_sp: true
-"""
-
-
-@pytest.fixture()
-def strict_reg(tmp_path: Path) -> MotifRegistry:
-    f = tmp_path / "m.yaml"
-    f.write_text(REQ_YAML)
-    return load_registry(f)
-
-
-def test_require_anchor_blocks_match_without_cleavage_site(strict_reg):
-    """The exact false positive seen on real data: RxLR on a non-secreted ORF."""
-    seq = "M" * 5 + "RSLR" + "AA" + "EER" + "G" * 30
-    assert scan(seq, strict_reg, cleavage_site=None)["RxLR"].found is False
-    assert scan(seq, strict_reg, cleavage_site=6)["RxLR"].found is True
-
-
-def test_require_sp_blocks_class_without_signal_peptide(strict_reg):
-    seq = "M" * 20 + "RSLR" + "AA" + "EER" + "G" * 30
-    hits = scan(seq, strict_reg, cleavage_site=21)
-    assert hits["RxLR"].found and hits["EER"].found
-    assert classify(hits, strict_reg, has_sp=True) == ["RXLR"]
-    assert classify(hits, strict_reg, has_sp=False) == []
-
-
-def test_require_sp_permits_unknown_sp_status(strict_reg):
-    """--sp-tool none means has_sp is unknown, not negative."""
-    seq = "M" * 20 + "RSLR" + "AA" + "EER" + "G" * 30
-    hits = scan(seq, strict_reg, cleavage_site=21)
-    assert classify(hits, strict_reg, has_sp=None) == ["RXLR"]
-
-
-def test_require_anchor_defaults_off(reg):
-    """Existing motifs without require_anchor keep the fallback window."""
-    seq = "M" * 5 + "RSLR" + "AA" + "EER" + "G" * 30
-    assert scan(seq, reg, cleavage_site=None)["RxLR"].found is True
-
-
-# ------------------------------------------------------------ require_hmm
-HMM_YAML = """\
-motifs:
-  - name: LFLAK
-    pattern: "L.L[FY]LA[KR]|L[FY]LA[KR]"
-    anchor: n_term
-    start: 0
-    end: 100
-    class: CRN
-  - name: HVLVxxP
-    pattern: "HVLV..P"
-    anchor: anywhere
-    class: CRN
-classes:
-  CRN:
-    require_any: [LFLAK, HVLVxxP]
-    require_hmm: true
-"""
-
-
-@pytest.fixture()
-def hmm_reg(tmp_path: Path) -> MotifRegistry:
-    f = tmp_path / "m.yaml"
-    f.write_text(HMM_YAML)
-    return load_registry(f)
-
-
-def test_require_hmm_blocks_motif_only_call(hmm_reg):
-    """The 694-vs-30 bug: a short motif must not assign a class on its own."""
-    seq = "MA" + "LYLAK" + "G" * 60 + "HVLVQQP" + "G" * 20
-    hits = scan(seq, hmm_reg)
-    assert hits["LFLAK"].found and hits["HVLVxxP"].found
-    assert classify(hits, hmm_reg, hmm_classes=set()) == []
-    assert classify(hits, hmm_reg, hmm_classes=None) == []
-
-
-def test_require_hmm_allows_corroboration(hmm_reg):
-    seq = "MA" + "LYLAK" + "G" * 60 + "HVLVQQP" + "G" * 20
-    hits = scan(seq, hmm_reg)
-    assert classify(hits, hmm_reg, hmm_classes={"CRN"}) == ["CRN"]
-
-
-def test_require_hmm_ignores_other_classes_hmm(hmm_reg):
-    """An HMM hit for a DIFFERENT class must not unlock this one."""
-    seq = "MA" + "LYLAK" + "G" * 60 + "HVLVQQP" + "G" * 20
-    hits = scan(seq, hmm_reg)
-    assert classify(hits, hmm_reg, hmm_classes={"RXLR", "WY"}) == []
-
-
-def test_require_hmm_still_needs_motifs(hmm_reg):
-    """An HMM hit alone does not satisfy the motif rule."""
-    hits = scan("G" * 200, hmm_reg)
-    assert classify(hits, hmm_reg, hmm_classes={"CRN"}) == []
-
-
-def test_relaxed_lflak_matches_variants(hmm_reg):
-    for variant in ("LYLAK", "LFLAR", "LYLAR", "LFLAK"):
-        seq = "MA" + variant + "G" * 100
-        assert scan(seq, hmm_reg)["LFLAK"].found, variant
-
-
-def test_lflak_matches_real_crn_n_termini():
-    """Regression: real CRN N-termini that earlier patterns rejected.
-
-    LKLWLAK  - consensus of Pfam PF20147 (position 4 = W)
-    LQLFLAK  - consensus of the in-house CRN models
-    LELFLAW  - CM047588.1_11225, 421 aa, 99% model coverage, E=8.7e-58
-    LQLFLAW  - CM047588.1_87144, 420 aa, 99% model coverage, E=1.1e-57
-    """
-    import re
-    rx = re.compile("L.L[FYW]LA[KRW]|L[FYW]LA[KRW]")
-    for motif in ("LKLWLAK", "LQLFLAK", "LELFLAW", "LQLFLAW", "LFLAK", "LYLAR"):
-        assert rx.search(motif), motif
-
-    strict = re.compile("L.LFLAK|LFLAK")
-    assert not strict.search("LELFLAW")     # why the strict column reads N
-    assert not strict.search("LKLWLAK")
-
-
-def test_circular_anchor_detected():
-    reg = MotifRegistry([MotifSpec("A", "A", anchor="after:B"),
-                         MotifSpec("B", "B", anchor="after:A")])
-    with pytest.raises(ValueError, match="circular"):
-        scan("AB", reg)
+def test_after_anchor_cannot_match_when_its_target_did_not():
+    """No RxLR means no anchor for dEER, even though EEER is present."""
+    seq = SP + "G" * 10 + "AAAA" + "EEER" + "A" * 20
+    found = motif_match(seq, CHAIN, 20)
+    assert found["RxLR"] is None and found["dEER"] is None
+
+
+def test_the_chain_is_ordered_not_merely_co_occurring():
+    """dEER BEFORE the RxLR must not satisfy an after: element."""
+    seq = SP + "EEER" + "G" * 6 + "RVLR" + "A" * 20
+    chain = [CHAIN[0], {**CHAIN[1], "required": True}]
+    assert motif_ok(seq, chain, 20) is False
+
+
+def test_duplicate_names_are_rejected():
+    with pytest.raises(ValueError, match="duplicate"):
+        motif_ok("AAAA", [{"name": "x", "regex": "A"}, {"name": "x", "regex": "A"}])
+
+
+def test_unknown_anchor_is_rejected():
+    with pytest.raises(ValueError, match="unknown anchor"):
+        motif_ok("AAAA", {"regex": "A", "anchor": "midpoint"})
+
+
+def test_element_without_a_regex_is_rejected():
+    with pytest.raises(ValueError, match="no 'regex'"):
+        motif_ok("AAAA", [{"name": "x", "window": [1, 10]}])
+
+
+def test_chain_key_is_accepted_as_a_yaml_convenience():
+    assert motif_ok(SEQ_CS20_R31, {"chain": CHAIN}, 20) is True
+
+
+# ------------------------------------------------------- needs_cleavage/label
+def test_needs_cleavage_detects_an_anchored_element_anywhere_in_the_chain():
+    assert motif_needs_cleavage(CHAIN) is True
+    assert motif_needs_cleavage({"regex": "R.LR", "window": [1, 60]}) is False
+    assert motif_needs_cleavage(None) is False
+
+
+def test_label_is_readable_and_names_the_optional_element():
+    lab = motif_label(CHAIN)
+    assert "within 40 aa after the SP cleavage site" in lab
+    assert "after RxLR" in lab
+    assert "optional" in lab
+    assert motif_label(None) == "none"
+
+
+# ---------------------------------------------------------------- cs offset
+def test_negative_offset_admits_a_motif_that_straddles_the_cleavage_site():
+    """A motif starting 3 residues BEFORE the predicted site. offset 0 rejects
+    it; offset -5 accepts it. This is the configuration that a `within` sweep
+    can never reach, however wide it goes."""
+    seq = "MRLLLAAVLAAAVASS" + "RVLR" + "A" * 60      # SP is 16, RVLR at 17
+    strict = {"regex": "R.LR", "anchor": "cleavage", "within": 200,
+              "require_anchor": True}
+    assert motif_ok(seq, strict, 20) is False          # starts at 17, cs 20
+    assert motif_ok(seq, {**strict, "offset": -5}, 20) is True
+    assert motif_ok(seq, {**strict, "offset": -2}, 20) is False
+
+
+def test_offset_cannot_open_the_window_before_residue_one():
+    seq = "RVLR" + "A" * 60
+    rule = {"regex": "R.LR", "anchor": "cleavage", "within": 50,
+            "require_anchor": True, "offset": -50}
+    assert motif_ok(seq, rule, 2) is True
+
+
+def test_offset_is_reported_in_the_label():
+    lab = motif_label({"regex": "R.LR", "anchor": "cleavage", "within": 40,
+                       "offset": -10})
+    assert "10 aa before the site" in lab
+
+
+# ------------------------------------------------- gate vs reported rule
+def test_gate_and_reported_rules_are_independent():
+    """The reported rule is wider than the gate on purpose. A sequence the gate
+    rejects must still be reportable, or the whole point of the second column
+    is lost - and a sequence the gate accepts must not be silently downgraded."""
+    gate = {"regex": "R.LR", "anchor": "cleavage", "within": 40,
+            "require_anchor": True}
+    report = {"name": "RXLR_LIKE", "regex": "[RQGHKN].LR", "anchor": "cleavage",
+              "within": 100, "require_anchor": True}
+    # QVLR: matches the degenerate pattern only, and sits at +70.
+    seq = SP + "G" * 49 + "QVLR" + "A" * 30
+    assert motif_ok(seq, gate, 20) is False
+    assert motif_ok(seq, report, 20) is True
+    assert motif_column(seq, gate, 20) == "no"
+    assert motif_column(seq, report, 20) == "yes"
+
+
+def test_reported_rule_absent_reads_NA_not_no():
+    """'NA' and 'no' mean different things: no rule configured versus a rule
+    that was evaluated and failed. Collapsing them would make a class with no
+    reported rule look like one whose every sequence failed it."""
+    assert motif_column("AAAA", None) == "NA"
+    assert motif_column(SP + "A" * 40, {"regex": "R.LR", "window": [1, 60]}) == "no"

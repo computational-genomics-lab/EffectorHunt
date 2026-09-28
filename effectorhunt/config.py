@@ -59,6 +59,8 @@ class ToolPaths:
     tmhmm: Optional[str] = None         # TMHMM 2.0
     deeptmhmm: Optional[str] = None     # `biolib` executable
     effectorp: Optional[str] = None     # EffectorP.py / EffectorP3
+    mafft: Optional[str] = None         # aligner for library building
+    clustalw: Optional[str] = None      # alternative aligner
 
 
 @dataclass
@@ -132,12 +134,26 @@ class Config:
     params: Params = field(default_factory=Params)
     models: List[ModelSpec] = field(default_factory=list)
     motif_registry: Any = None      # motifs.MotifRegistry, set by the CLI
+    config_source: Optional[str] = None   # path actually loaded, for logging
 
     # ---------------------------------------------------------------- load
     @classmethod
     def load(cls, config_path: Optional[Path] = None,
              models_yaml: Optional[Path] = None) -> "Config":
+        """Build a Config, searching for a config file when none is given.
+
+        Without a search order every invocation needed an explicit -c, and a
+        run started without one failed deep inside a third-party tool with an
+        error that named neither the config nor the tool. The order below is
+        least-surprise: an explicit path wins, then the working directory,
+        then the user's config home. config.example.yaml is deliberately NOT
+        in the order - an example that silently becomes live configuration is
+        worse than no configuration at all.
+        """
         cfg = cls()
+        if config_path is None:
+            config_path = find_default_config()
+        cfg.config_source = str(config_path) if config_path else None
         if config_path:
             data = _read_yaml(config_path)
             cfg.tools = ToolPaths(**{k: v for k, v in (data.get("tools") or {}).items()
@@ -160,6 +176,21 @@ class Config:
                 seen.add(m.cls)
                 out.append(m.cls)
         return out
+
+
+CONFIG_SEARCH = (
+    Path("config.yaml"),
+    Path("config") / "config.yaml",
+    Path.home() / ".config" / "effectorhunt" / "config.yaml",
+)
+
+
+def find_default_config() -> Optional[Path]:
+    """First existing entry of CONFIG_SEARCH, or None."""
+    for cand in CONFIG_SEARCH:
+        if cand.exists():
+            return cand
+    return None
 
 
 def _read_yaml(path: Path) -> Dict[str, Any]:

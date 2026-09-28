@@ -11,7 +11,7 @@ seconds, not hours.
 
 Topology note (unchanged): by default stage 3 searches the class HMMs against
 the FULL ORF set from stage 1, not only the EffectorP-positive set, because
-CRN effectors frequently lack a signal peptide and WYL proteins are largely
+CRN effectors frequently lack a signal peptide and WY proteins are largely
 intracellular. `--strict` restricts the search to stage 2's output.
 """
 from __future__ import annotations

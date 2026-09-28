@@ -72,6 +72,17 @@ fi
 # ~/EffectorHunt. Pass --prune only when you specifically want that.
 RSYNC_OPTS=(
   -av
+  # PROTECT data/ FIRST. rsync applies rules in order and the first match
+  # wins, so this include must precede the extension excludes below.
+  #
+  # Without it, --exclude '*.tsv' silently dropped data/results_summary.tsv -
+  # the single source of truth for every figure - and the same rule would
+  # eat data/**/*.faa. Those exclusions were written when every .tsv and .faa
+  # in the tree was a run output; that stopped being true once data/ existed.
+  --include 'data/'
+  --include 'data/***'
+  --include 'paper/'
+  --include 'paper/***'
   --exclude 'models/*.hmm'
   --exclude '__pycache__/'
   --exclude '*.pyc'

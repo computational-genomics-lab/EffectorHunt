@@ -1,6 +1,15 @@
 # EffectorHunt configuration
 # Copy to config.yaml and pass with:  effectorhunt -c config.yaml ...
+# With no -c, EffectorHunt searches, in order:
+#     ./config.yaml
+#     ./config/config.yaml
+#     ~/.config/effectorhunt/config.yaml
+# This example file is never loaded automatically - copy it first.
 # Anything left blank/absent is looked up on $PATH instead.
+#
+# NOTE on signalp: leave it BLANK unless you know otherwise. SignalP 5.0
+# resolves its own data files relative to how it was invoked, and giving it
+# an absolute path makes it search <dir><dir>/signalp and fail.
 
 tools:
   # --- freely installable (conda) ---------------------------------------
@@ -18,7 +27,18 @@ tools:
   deeptmhmm:   # path to the `biolib` executable (pip install pybiolib)
 
   # --- EffectorP 3.0 ------------------------------------------------------
+  # Point this at the script INSIDE its own install directory. EffectorP
+  # locates its bundled WEKA jar relative to its own file
+  # (<script_dir>/weka-3-8-4/weka.jar), so a copy of EffectorP.py placed on
+  # $PATH - e.g. /usr/local/bin/EffectorP.py - cannot find WEKA and dies with
+  # a Java error that names neither EffectorP nor this config file.
   effectorp:   # /opt/EffectorP-3.0/EffectorP.py
+
+  # --- aligners (library building only) -----------------------------------
+  # Used by `effectorhunt.twoloop build`. The MAFFT version affects the
+  # profiles a library contains, so it is recorded in every manifest.
+  mafft:       # /usr/bin/mafft
+  clustalw:    # /usr/bin/clustalw
 
 params:
   # ORF calling (getorf). minsize/maxsize are in NUCLEOTIDES.

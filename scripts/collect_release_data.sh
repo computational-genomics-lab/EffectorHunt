@@ -41,26 +41,36 @@ copy ~/validation/PvRXLR_functional_83.faa validation
 copy ~/validation/Baxter_set_all.csv       validation
 
 say ""
-say "=== benchmark: curated positives and ID lists ==="
-copy ~/bench/positives.faa            benchmark
-copy ~/bench/pos_ha.txt               benchmark
-copy ~/bench/decoy_ids.txt            benchmark
-copy ~/bench/bg_ids.txt               benchmark
-copy ~/bench/decoys.faa               benchmark
-copy ~/bench/bg.negative.faa          benchmark
-# benchmark_all.faa is ~860 KB - small enough to keep, and it is THE file every
-# tool was run on, so reproducibility depends on the exact copy.
-copy ~/bench/benchmark_all.faa        benchmark
-
+say "=== benchmark (212 positives, 4,332 sequences) - the one the paper reports ==="
+B=~/eh_final/bench212
+for f in benchmark212.faa decoys212.faa bg.negative.faa pos212.ids pos212_clean.ids \
+         decoy212.ids bg212.ids; do copy "$B/$f" benchmark; done
 say ""
-say "=== comparator outputs (small tables, needed to re-score) ==="
-copy ~/bench/effectorp_out.tsv        benchmark/comparators
-copy ~/bench/effectoro_out.csv        benchmark/comparators
-# NOTE: copy() appends basename(src), so the destination subdir must NOT
-# repeat it or you get comparators/effectr/effectr/.
-copy ~/bench/effectr                  benchmark/comparators
 
+say "=== tool predictions on the benchmark (re-scorable) ==="
+for f in eh212_strict.ids eh212_rxlr.ids eh212_rxlrwy.ids effectorp212.tsv effectorp212.ids \
+         effectoro212.csv effectoro212.ids; do copy "$B/$f" benchmark/predictions; done
+copy "$B/effectr"          benchmark/predictions
+copy ~/eh_final/bench212_out/benchmark212/effectorhunt_results.tsv benchmark/predictions eh212_results.tsv
 say ""
+
+say "=== paired tests and leakage ==="
+for f in "$B"/mcnemar/*.json; do copy "$f" benchmark/mcnemar; done
+for f in ~/eh_runs/leak212_v2/leak_pairs.tsv ~/eh_runs/leak212_v2/leaked_ids.txt; do copy "$f" benchmark/leakage; done
+say ""
+
+say "=== the nine sequences no tool recovers ==="
+for f in ~/eh_final/invisible/{ids.txt,invisible9.faa,sp9_summary.signalp5,pf16810.tbl,wy.tbl}; do
+  copy "$f" benchmark/invisible9; done
+say ""
+
+say "=== CRN sensitivity on the Haas 2009 catalogue (Section 3.6) ==="
+H=~/eh_final/crn_haas
+for f in MOESM282.xls crn_pos_PITG.faa crn_pos_PsG.faa crn_pos_PrG.faa \
+         pf.tbl sharp.tbl nt.tbl id_pf.tsv id_sharp.tsv id_nt.tsv pf20147_seed.faa pep.name; do
+  copy "$H/$f" validation/crn_haas2009; done
+say ""
+
 say "=== WY validation (held-out design) ==="
 copy ~/bench/bg.heldout.faa           validation/wy   wy_heldout_blactucae.faa
 copy ~/bench/bg.train.faa             validation/wy   wy_train.faa
@@ -70,23 +80,18 @@ copy ~/bench/wy_decoy_ids.txt         validation/wy
 copy ~/bench/wy_decoys.faa            validation/wy
 
 say ""
-say "=== timing records (tiny, and the runtime table depends on them) ==="
-for t in ~/bench/*_time.txt; do copy "$t" benchmark/timing; done
-copy ~/bench/effectr.log              benchmark/timing
-
+say "=== timing records at 212 (Figure S3; three replicates per tool) ==="
+for t in ~/eh_final/bench212/timing/*.txt; do copy "$t" benchmark/timing; done
+copy ~/eh_final/bench212/effectr212.log benchmark/timing
 say ""
+
 say "=== CRN validation and training provenance ==="
-# crn_training_482.faa was nearly lost when a 2025 clustering run overwrote the
-# original file. It exists only on this server. This is the highest-priority
-# item in the whole script.
-copy ~/validation/crn/crn_training_482.faa        validation/crn
-copy ~/validation/crn/pcin/crn_curated_213.faa    validation/crn  crn_curated_nterm85.faa
-copy ~/validation/crn/pcin/pcin_crns.faa          validation/crn
-copy ~/validation/crn/pcin/crn_nterm_156.faa      validation/crn
-copy ~/validation/crn/crn_candidates.faa          validation/crn
-copy ~/validation/crn/exclude_ids.txt             validation/crn
-
+# The repository copies under data/validation/crn/ are authoritative: they carry
+# Fix 8's rename (crn_nterm_156.faa -> crn_nterm_79.faa, which holds 79 sequences).
+# Copying from ~/validation/crn/ would silently undo it, so nothing is copied here.
+say "  data/validation/crn/ is tracked in the repository - nothing to collect"
 say ""
+
 say "=== model training provenance ==="
 # Where each shipped HMM came from. The CRN 482-sequence alignment was nearly
 # destroyed when a 2025 clustering run reused the name 'clustered_CRN' and
@@ -104,11 +109,11 @@ copy ~/hm_models/CRN/128_Phytopthora_CRN.fa      provenance/crn
 
 say ""
 say "=== per-genome result summaries (small; the 3.7 table depends on them) ==="
-copy ~/eh_psorp6/GCA_026184515.1_PsorP6_UCD_v1_genomic/summary.json \
+copy ~/eh_final/eh_psorp6/GCA_026184515.1_PsorP6_UCD_v1_genomic/summary.json \
      genomes  P_sorghi_P6.summary.json
-copy ~/eh_pinf/Pinf1306_UCR1/summary.json        genomes  P_infestans_1306.summary.json
-copy ~/eh_multigenome/batch_summary.tsv          genomes  agathidicida_melonis.batch_summary.tsv
-for f in ~/eh_multigenome/*/summary.json; do
+copy ~/eh_final/eh_pinf/Pinf1306_UCR1/summary.json        genomes  P_infestans_1306.summary.json
+copy ~/eh_final/eh_multigenome/batch_summary.tsv          genomes  agathidicida_melonis.batch_summary.tsv
+for f in ~/eh_final/eh_multigenome/*/summary.json; do
   copy "$f" genomes "$(basename "$(dirname "$f")").summary.json"
 done
 

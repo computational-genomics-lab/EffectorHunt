@@ -13,7 +13,7 @@ questions you actually have:
 
 Usage
 -----
-    python3 scripts/summarise_results.py ~/eh_psorp6/*/effectorhunt_results.tsv
+    python3 scripts/summarise_results.py ~/eh_final/eh_psorp6/*/effectorhunt_results.tsv
     python3 scripts/summarise_results.py results.tsv --min-evidence strong
 """
 from __future__ import annotations

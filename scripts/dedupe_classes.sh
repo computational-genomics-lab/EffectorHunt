@@ -2,7 +2,7 @@
 # Report each effector class at three levels of deduplication.
 #
 #     bash scripts/dedupe_classes.sh ~/eh_bench/Phy_inf/*/
-#     bash scripts/dedupe_classes.sh ~/eh_psorp6/*/  0.9
+#     bash scripts/dedupe_classes.sh ~/eh_final/eh_psorp6/*/  0.9
 #
 # The three numbers mean different things and a paper should give at least two:
 #

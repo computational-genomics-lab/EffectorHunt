@@ -191,22 +191,41 @@ show the model works, the genome sweep to show where to cut. Conflating them
 produced a threshold chosen on a saturated curve, which happened to be right
 for a reason not yet established at the time.
 
-### Independent convergence with Pfam
+### Independent containment within Pfam
 
-At T=50, `CRN_nterm` returns 16 *P. sorghi* hits — and they are **the same 16
-sequences PF20147 returns at its gathering threshold**, an exact set identity
-(16/16), at the same 56% architecture precision.
+**Corrected 2026-09-24.** An earlier version of this section claimed exact set
+identity (16/16) between `CRN_nterm` at T=50 and PF20147 at its gathering
+threshold. That was wrong: PF20147 returns **23** *P. sorghi* ORF hits, not 16.
+The relationship is containment, not identity.
 
-The two models share nothing: `CRN_nterm` was built from 85 curated N-terminal
-50-mers published by Midgley et al. 2024; PF20147 was built by Pfam from 185
-seed sequences; their thresholds were set by unrelated criteria (architecture
-precision on a genome vs Pfam's curated GA). Converging on an identical set
-from independent data and independent calibration is mutual corroboration.
+Re-measured on the *P. sorghi* P6 assembly (1,882,961 ORFs):
 
-Practical consequence for reporting: those 16 are the best-supported CRN calls
-in the *P. sorghi* set — two independent models agree on them. The additional
-8 that `CRN_128_sharp` contributes (24 total) rest on a single uncalibrated
-model and should be reported as a separate, weaker tier.
+| model | threshold | ORF hits | relation |
+|---|---|---|---|
+| `CRN_nterm` | T >= 57.5 (shipped) | 14 | strict subset of PF20147 |
+| `CRN_nterm` | T >= 50 | 16 | strict subset of PF20147 |
+| `CRN_PF20147` | Pfam GA | 23 | strict subset of `CRN_128_sharp` |
+| `CRN_128_sharp` | E <= 1e-5 | 30 | — |
+
+The three models form a strict nested hierarchy. `CRN_nterm` finds nothing
+PF20147 misses, and PF20147 finds nothing `CRN_128_sharp` misses.
+
+The two models still share nothing by construction: `CRN_nterm` was built from
+85 curated N-terminal 50-mers published by Midgley et al. 2024; PF20147 was
+built by Pfam from 185 seed sequences; their thresholds were set by unrelated
+criteria. Containment from independent data and independent calibration is
+corroboration — but it is one-directional corroboration, and weaker than the
+convergence originally claimed here.
+
+Practical consequence for reporting: `CRN_nterm`'s calls are the
+best-supported CRN candidates in the *P. sorghi* set, being endorsed by both
+other models. Candidates that only `CRN_128_sharp` contributes rest on a
+single uncalibrated model and should be reported as a separate, weaker tier.
+
+(ORF hits exceed reported candidates — 14 against 12, 23 against 22 — because
+the pipeline consolidates overlapping ORFs of one locus into one candidate.
+The architecture-precision figures quoted elsewhere in this file were computed
+against the earlier hit sets and have not been re-derived.)
 
 This is also the clearest evidence that `CRN_nterm` is sound. It was validated
 on 20 held-out *P. cinnamomi* proteins and 17 *P. megakarya* sequences; it then
@@ -275,10 +294,13 @@ sequences. Do not report one model as more precise than another on this data.
 
 Two things the table does support:
 
-* The in-house models find the same 16 that PF20147 finds, plus 8 more. Of
-  those 8 marginal hits, only 2 are architecture-supported. The extra recall
-  over Pfam is largely unsupported by motif evidence, which is worth stating
-  when reporting CRN counts.
+* The in-house models CONTAIN everything PF20147 finds and add more:
+  PF20147 returns 23 ORF hits, `CRN_128_sharp` 30, so the excess is 7, not the
+  "8 more than 16" stated in an earlier version of this file (which wrongly
+  put PF20147 at 16). The marginal hits are largely unsupported by motif
+  evidence, which is worth stating when reporting CRN counts; the exact
+  architecture-supported fraction has not been re-derived since the counts
+  were corrected.
 * `CRN_nterm` and `128_CRN_model` share 23 of 24 hits. Truncating the model
   from 653 to 141 positions changed one hit in each direction, so the shipped
   model's length is not causing spurious matches — the variable C-terminus

@@ -1,0 +1,28 @@
+# wiring check only - NOT for results
+defaults: {calibration_shuffles: 5, max_expected_fp: 0, discovery_decoy_seed: 202}
+classes:
+    RXLR:
+    library: models/rxlr_v1.2.hmmlib
+    manifest: models/rxlr_v1.2.manifest.json
+    motif: {regex: "R.LR", window: [1, 100]}
+    iterate: true
+    max_iterations: 10
+    cdhit_c: 0.5
+    min_cluster_size: 3
+    bitscore: null
+    build: {seeds: data/seeds/rxlr_PF16810_hits.faa, pool: data/pool/protein_pool.faa,
+            evalue: 1.0e-5, cdhit_c: 0.50, min_cluster_size: 3, max_iterations: 20,
+            growth_cap: 1.0, min_gate_rate: null, aligner: mafft}
+
+  CRN:
+    library: models/crn_v1.0.hmmlib
+    manifest: models/crn_v1.0.manifest.json
+    motif: {regex: "L.LFLAK", window: [1, 90]}
+    iterate: true
+    max_iterations: 10
+    cdhit_c: 0.5
+    min_cluster_size: 5
+    bitscore: null
+    build: {seeds: data/seeds/crn_training_482.faa, pool: data/pool/protein_pool.faa,
+            evalue: 1.0e-5, cdhit_c: 0.50, min_cluster_size: 5, max_iterations: 20,
+            growth_cap: 1.0, min_gate_rate: null, aligner: mafft}

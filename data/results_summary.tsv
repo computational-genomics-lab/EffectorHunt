@@ -1,0 +1,123 @@
+#	EffectorHunt measured results. Single source of truth for manuscript and figures.
+#	Every row traces to a logged run; see FINDINGS.md for the pointer.
+#	Edit here, regenerate figures, update the manuscript. Do not hand-copy numbers.
+section	metric	group	subgroup	value	unit	note
+calibration	recall	WY	heldout_blactucae_n39	89.7	pct	35/39 at the shipped E<=1e-5 in a 2,858-sequence database; identical at bit 25
+calibration	rxlr_carriage	WY	curated129	46.5	pct	60/129 at the shipped E<=1e-5 in the 4,332-sequence benchmark; published rate ~44
+calibration	recall	CRN_nterm	heldout_pcinnamomi_n20	95.0	pct	at score 57.5
+calibration	recall	CRN_nterm	heldout_pmegakarya_n17	82.0	pct	at score 57.5
+calibration	recall	PF16810	curated129_at_GA	1.6	pct	2/129 at GA 26.9
+calibration	recall	PF16810	curated129_at_12.5bits	23.3	pct	30/129
+dbsize	class_sensitivity	EffectorHunt	n129	89.0	pct	same models, 129-sequence database
+dbsize	class_sensitivity	EffectorHunt	n3419	80.0	pct	3,419-sequence database
+dbsize	class_sensitivity	EffectorHunt	n1882961	66.0	pct	1.88M ORFs via -Z
+topology	crn_recovered	parallel	P_sorghi	30	count	class models searched over all ORFs
+topology	crn_recovered	nested	P_sorghi	1	count	secretome-first; 0 at 100 aa minimum
+inputtype	rxlr	P_sojae_proteome	GCF_000149755.1	371	count	published 385 (Jiang 2008)
+inputtype	rxlr	P_ramorum_NA1_proteome	GCA_020800215.1	329	count
+inputtype	rxlr	P_capsici_orfs	GCA_000325885.1	289	count	published 357
+inputtype	rxlr	P_ramorum_2006_orfs	GCA_000149735.1	392	count	published ~282
+inputtype	rxlr	P_infestans_orfs	Pinf1306_UCR1	653	count	published 563 (Haas 2009)
+inputtype	rxlr	P_sorghi_orfs	GCA_026184515.1	181	count
+inputtype	secretome_frac	P_sojae_proteome	GCF_000149755.1	7.4	pct	1966/26489
+inputtype	secretome_frac	P_ramorum_NA1_proteome	GCA_020800215.1	9.0	pct	1392/15506
+inputtype	secretome_frac	P_capsici_orfs	GCA_000325885.1	2.5	pct	8429/339835
+inputtype	secretome_frac	P_ramorum_2006_orfs	GCA_000149735.1	2.4	pct	8377/351658
+inputtype	secretome_frac	P_infestans_orfs	Pinf1306_UCR1	2.0	pct	30665/1523490
+inputtype	secretome_frac	P_sorghi_orfs	GCA_026184515.1	1.5	pct	28479/1882961
+crn_concordance	count	CRN_nterm	P_infestans	191	count	published 196 (Haas 2009)
+crn_concordance	count	CRN_PF20147	P_infestans	302	count
+crn_concordance	count	CRN_128_sharp	P_infestans	325	count
+benchmark	sensitivity	EffectorO	full212	89.2	pct	189/212
+benchmark	sensitivity	EffectorP	full212	87.3	pct	185/212
+benchmark	sensitivity	EffectorHunt	full212	75.0	pct	159/212; RXLR family u WY
+benchmark	sensitivity	effectR_hmm	full212	53.8	pct	114/212
+benchmark	sensitivity	effectR_regex	full212	34.4	pct	73/212
+benchmark	decoy_fp	EffectorO	full212	89.2	pct	1890/2120; equals its recall exactly - order-invariant, control invalid
+benchmark	decoy_fp	EffectorP	full212	87.3	pct	1850/2120; equals its recall exactly - order-invariant, control invalid
+benchmark	decoy_fp	EffectorHunt	full212	0.0	pct	0/2120
+benchmark	decoy_fp	effectR_hmm	full212	0.1	pct	3/2120
+benchmark	decoy_fp	effectR_regex	full212	0.1	pct	3/2120
+benchmark	background_fp	EffectorO	full212	24.6	pct	493/2000
+benchmark	background_fp	EffectorP	full212	35.8	pct	716/2000
+benchmark	background_fp	EffectorHunt	full212	2.5	pct	51/2000
+benchmark	background_fp	effectR_hmm	full212	1.6	pct	31/2000
+benchmark	background_fp	effectR_regex	full212	0.8	pct	16/2000
+benchmark	sensitivity	EffectorO	leakfree146	84.9	pct	124/146
+benchmark	sensitivity	EffectorP	leakfree146	83.6	pct	122/146
+benchmark	sensitivity	EffectorHunt	leakfree146	68.5	pct	100/146
+benchmark	sensitivity	effectR_hmm	leakfree146	54.1	pct	79/146
+benchmark	sensitivity	effectR_regex	leakfree146	37.7	pct	55/146
+benchmark	runtime_classify	EffectorO	full212	2.75	s	mean of 3 runs; run with PYTHONNOUSERSITE=1 (requires NumPy<2)
+benchmark	runtime_classify	EffectorP	full212	70.43	s	mean of 3 runs
+benchmark	runtime_classify	EffectorHunt	full212	1.43	s	mean of 3 runs; stage 3 only
+benchmark	runtime_classify	effectR_hmm	full212	13.56	s	mean of 3 runs; regex + HMM workflow, MAFFT and hmmbuild included
+benchmark	union_all_tools	all	full212	95.8	pct	203/212; 9 missed by every tool
+benchmark	leakage	EffectorHunt	train_overlap	31.1	pct	66/212 homologous to the EffectorHunt training set at E<=1e-10 (bench-leak, 92 training sequences)
+complementarity	unique_to_A	EffectorHunt	vs_EffectorP	12	count	at 212
+complementarity	unique_to_A	EffectorHunt	vs_EffectorO	10	count	at 212
+complementarity	unique_to_A	EffectorHunt	vs_effectR_hmm	57	count	at 212
+complementarity	unique_to_A	EffectorP	vs_EffectorHunt	38	count	at 212
+complementarity	unique_to_A	EffectorP	vs_EffectorO	8	count	at 212
+complementarity	unique_to_A	EffectorP	vs_effectR_hmm	75	count	at 212
+complementarity	unique_to_A	EffectorO	vs_EffectorHunt	40	count	at 212
+complementarity	unique_to_A	EffectorO	vs_EffectorP	12	count	at 212
+complementarity	unique_to_A	EffectorO	vs_effectR_hmm	79	count	at 212
+complementarity	unique_to_A	effectR_hmm	vs_EffectorHunt	12	count	at 212
+complementarity	unique_to_A	effectR_hmm	vs_EffectorP	4	count	at 212
+complementarity	unique_to_A	effectR_hmm	vs_EffectorO	4	count	at 212
+motif	unique_contribution	benchmark	n212	36	count	motif-only, no HMM no EffectorP (4,332 scanned, 194 satisfy a class rule)
+motif	unique_contribution	P_sorghi	n1882961	392	count	motif-only, no HMM no EffectorP (698 satisfy a class rule)
+species	RXLR	P_sojae	proteome	371	count
+species	RXLR	P_ramorum_NA1	proteome	329	count
+species	RXLR	P_capsici	orfs	289	count
+species	RXLR	P_ramorum_2006	orfs	392	count
+species	RXLR	P_infestans	orfs	653	count
+species	RXLR	P_sorghi	orfs	181	count
+species	RXLR	P_agathidicida	orfs	212	count
+species	RXLR	P_melonis	orfs	382	count
+species	CRN	P_sojae	proteome	162	count
+species	CRN	P_ramorum_NA1	proteome	42	count
+species	CRN	P_capsici	orfs	189	count
+species	CRN	P_ramorum_2006	orfs	59	count
+species	CRN	P_infestans	orfs	351	count
+species	CRN	P_sorghi	orfs	30	count
+species	CRN	P_agathidicida	orfs	49	count
+species	CRN	P_melonis	orfs	163	count
+species	WY	P_sojae	proteome	428	count
+species	WY	P_ramorum_NA1	proteome	322	count
+species	WY	P_capsici	orfs	273	count
+species	WY	P_ramorum_2006	orfs	378	count
+species	WY	P_infestans	orfs	527	count
+species	WY	P_sorghi	orfs	173	count
+species	WY	P_agathidicida	orfs	206	count
+species	WY	P_melonis	orfs	383	count
+architecture	precision	CRN_PF20147	P_sorghi	56.0	pct	9/16 carry LXLFLAK+HVLVXXP
+architecture	precision	CRN_nterm	P_sorghi	50.0	pct	12/24 at score 20
+architecture	precision	CRN_128_sharp	P_sorghi	46.0	pct	11/24
+motif	unique_contribution	P_infestans	n1291	426	count
+window	recall	w40	benchmark212	53.3	pct	113/212
+window	background_fp	w40	benchmark212	2.1	pct	42/2000
+window	decoy_fp	w40	benchmark212	0.0	pct	0/2120
+window	recall	w45	benchmark212	53.8	pct	114/212
+window	background_fp	w45	benchmark212	2.2	pct	44/2000
+window	decoy_fp	w45	benchmark212	0.0	pct	0/2120
+window	recall	w50	benchmark212	54.7	pct	116/212
+window	background_fp	w50	benchmark212	2.25	pct	45/2000
+window	decoy_fp	w50	benchmark212	0.0	pct	0/2120
+window	recall	w60	benchmark212	56.1	pct	119/212
+window	background_fp	w60	benchmark212	2.35	pct	47/2000
+window	decoy_fp	w60	benchmark212	0.0	pct	0/2120
+window	recall	w80	benchmark212	58.0	pct	123/212
+window	background_fp	w80	benchmark212	2.65	pct	53/2000
+window	decoy_fp	w80	benchmark212	0.0	pct	0/2120
+window	recall	w100	benchmark212	59.0	pct	125/212
+window	background_fp	w100	benchmark212	2.65	pct	53/2000
+window	decoy_fp	w100	benchmark212	0.0	pct	0/2120
+window	w100_only	P_sorghi	candidates	167	count	RXLR_W100 candidates not in the RXLR family
+window	w100_only_supported	P_sorghi	candidates	0	count	0/167 with HMM or EffectorP support
+window	family_supported	P_sorghi	pct	23.7	pct	137/579 RxLR family corroborated
+benchmark	runtime_classify_sd	EffectorHunt	full212	0.12	s	SD of 3 runs
+benchmark	runtime_classify_sd	EffectorO	full212	0.08	s	SD of 3 runs
+benchmark	runtime_classify_sd	effectR_hmm	full212	1.56	s	SD of 3 runs
+benchmark	runtime_classify_sd	EffectorP	full212	0.31	s	SD of 3 runs

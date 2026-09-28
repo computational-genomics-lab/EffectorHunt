@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "effectorhunt"
-version = "0.6.0"
-description = "Predict secreted effectors and RXLR / CRN / WYL / custom classes from genome assemblies, and train new class HMMs"
+version = "0.8.0"
+description = "Predict secreted effectors and RXLR / CRN / WY / custom classes from genome assemblies, and train new class HMMs"
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "MIT" }
 authors = [{ name = "Deepu" }]
-keywords = ["effector", "RxLR", "CRN", "WYL", "oomycete", "phytopathogen", "HMMER"]
+keywords = ["effector", "RxLR", "CRN", "WY", "oomycete", "phytopathogen", "HMMER"]
 dependencies = [
     "pyyaml>=5.4",
 ]

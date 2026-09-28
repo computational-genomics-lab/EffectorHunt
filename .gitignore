@@ -81,3 +81,17 @@ R/library/
 # Filenames corrupted by stray escape codes (one exists in hm_models/CRN)
 *$'\b'*
 *'['*
+config/config.yaml
+models/crn_v1.0.build/
+*.bak
+*.bak[0-9]*
+paper/bmc/
+models/*.build/
+models/rxlr_v1.*
+models/crn_v1.0.*
+data/pool/
+data/validation/crn_haas2009/*.xls
+paper/_superseded/
+paper/figures/_superseded/
+paper/*.docx
+scripts/fetch_proteomes-1.sh

@@ -1,13 +1,14 @@
 {
   "genome": "GCA_026184515.1_PsorP6_UCD_v1_genomic.fna",
-  "generated": "2026-08-04T10:35:22",
+  "generated": "2026-09-24T17:24:23",
   "mode": "sensitive (parallel + provenance)",
   "requested_classes": [
     "EFFECTORS",
     "RXLR",
-    "RXLR_NOEER",
     "RXLR_LIKE",
+    "RXLR_NOEER",
     "CRN",
+    "CRN_NTERM",
     "WY"
   ],
   "n_candidates": 9400,
@@ -15,6 +16,7 @@
   "n_predicted_effectors": 8969,
   "class_counts": {
     "CRN": 30,
+    "CRN_NTERM": 12,
     "EFFECTOR": 8969,
     "RXLR": 181,
     "RXLR_LIKE": 136,
@@ -179,6 +181,17 @@
       "evalue": 1e-05,
       "dom_evalue": 0.001,
       "min_score": null,
+      "dom_score": null,
+      "use_ga": null
+    },
+    {
+      "name": "CRN_nterm_strict",
+      "class": "CRN_NTERM",
+      "path": "/home/sutripa/EffectorHunt/models/CRN_nterm.hmm",
+      "source": "inhouse",
+      "evalue": null,
+      "dom_evalue": null,
+      "min_score": 57.5,
       "dom_score": null,
       "use_ga": null
     }

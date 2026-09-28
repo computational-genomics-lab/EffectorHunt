@@ -1,13 +1,14 @@
 {
   "genome": "P_melonis.fa",
-  "generated": "2026-08-03T20:21:42",
+  "generated": "2026-09-24T17:22:16",
   "mode": "sensitive (parallel + provenance)",
   "requested_classes": [
     "EFFECTORS",
     "RXLR",
-    "RXLR_NOEER",
     "RXLR_LIKE",
+    "RXLR_NOEER",
     "CRN",
+    "CRN_NTERM",
     "WY"
   ],
   "n_candidates": 4059,
@@ -15,6 +16,7 @@
   "n_predicted_effectors": 3530,
   "class_counts": {
     "CRN": 163,
+    "CRN_NTERM": 25,
     "EFFECTOR": 3530,
     "RXLR": 382,
     "RXLR_LIKE": 241,
@@ -179,6 +181,17 @@
       "evalue": 1e-05,
       "dom_evalue": 0.001,
       "min_score": null,
+      "dom_score": null,
+      "use_ga": null
+    },
+    {
+      "name": "CRN_nterm_strict",
+      "class": "CRN_NTERM",
+      "path": "/home/sutripa/EffectorHunt/models/CRN_nterm.hmm",
+      "source": "inhouse",
+      "evalue": null,
+      "dom_evalue": null,
+      "min_score": 57.5,
       "dom_score": null,
       "use_ga": null
     }

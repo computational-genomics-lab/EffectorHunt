@@ -28,7 +28,7 @@ from .stages import SECRETOME, Manifest, StageError, describe
 from .utils import (LOG, ToolMissingError, resolve_tool, setup_logging,
                     tool_location)
 
-__version__ = "0.6.0"
+from . import __version__
 
 EXTS = (".fna", ".fa", ".fasta", ".faa", ".fna.gz", ".fa.gz", ".fasta.gz")
 SUBCOMMANDS = {"secretome", "effectors", "classify", "predict", "status",
@@ -133,11 +133,11 @@ def _g_effectorp(ap):
 
 def _g_classes(ap):
     g = ap.add_argument_group("class selection")
-    g.add_argument("--classes", nargs="+", default=["EFFECTORS", "RXLR", "CRN", "WYL"],
-                   help="any combination of EFFECTORS RXLR CRN WYL <custom>, "
+    g.add_argument("--classes", nargs="+", default=["EFFECTORS", "RXLR", "CRN", "WY"],
+                   help="any combination of EFFECTORS RXLR CRN WY <custom>, "
                         "space-separated. Default: all four.")
     g.add_argument("--custom-model", action="append", default=[], metavar="CLASS=PATH",
-                   help="register an extra HMM, e.g. --custom-model WYL=/path/WYL.hmm "
+                   help="register an extra HMM, e.g. --custom-model MYCLASS=/path/model.hmm "
                         "(repeatable; optional :EVALUE suffix)")
     g.add_argument("--models", help="alternative models.yaml registry")
     g.add_argument("--list-classes", action="store_true",
@@ -187,7 +187,7 @@ def _g_hmm(ap):
                         "Set 0 to disable and iterate until --iterate is exhausted.")
     g.add_argument("--strict", action="store_true",
                    help="nested mode: search the class HMMs ONLY against the "
-                        "EffectorP-positive set. Undercounts CRN/WYL - see README.")
+                        "EffectorP-positive set. Undercounts CRN/WY - see README.")
 
 
 def _g_motifs(ap):
@@ -217,7 +217,7 @@ def _g_motifs(ap):
 MAIN_EPILOG = """typical session:
   effectorhunt secretome -i genomes/ -o results/ -t 16     # slow: SignalP + TMHMM
   effectorhunt effectors             -o results/           # minutes
-  effectorhunt classify              -o results/ --classes RXLR CRN WYL
+  effectorhunt classify              -o results/ --classes RXLR CRN WY
   effectorhunt classify              -o results/ --classes CRN --evalue 1e-10
                                      #  ^ seconds; reuses stages 1 and 2
   effectorhunt status                -o results/
@@ -225,7 +225,7 @@ MAIN_EPILOG = """typical session:
 
 CLASSIFY_EPILOG = """examples:
   effectorhunt classify -o results/ --classes RXLR
-  effectorhunt classify -o results/ --classes EFFECTORS CRN WYL
+  effectorhunt classify -o results/ --classes EFFECTORS CRN WY
   effectorhunt classify -o results/ --classes MYCLASS \\
                         --custom-model MYCLASS=/path/model.hmm:1e-8
   effectorhunt classify -o results/ --list-classes
@@ -293,7 +293,7 @@ def build_parser() -> argparse.ArgumentParser:
     _g_common(p2)
     _g_effectorp(p2)
 
-    p3 = sub.add_parser("classify", help="stage 3: RXLR / CRN / WYL / custom classes",
+    p3 = sub.add_parser("classify", help="stage 3: RXLR / CRN / WY / custom classes",
                         formatter_class=argparse.RawDescriptionHelpFormatter,
                         epilog=CLASSIFY_EPILOG)
     _g_common(p3)
@@ -623,7 +623,7 @@ def cmd_classify(a) -> int:
         for c in sorted(motif_cls - {x.upper() for x in cfg.available_classes}):
             print(f"  {c:<10} 0 model(s): motif rule only")
         print(f"  {EFFECTOR_KEY:<10} (SignalP + TM filter + EffectorP 3.0, no HMM)")
-        print("\nSelect several at once:  --classes EFFECTORS RXLR CRN WYL")
+        print("\nSelect several at once:  --classes EFFECTORS RXLR CRN WY")
         print("Motif details:            --list-motifs")
         return 0
 
