@@ -354,6 +354,13 @@ rather than effector activity, which penalises the broader tool.
 
 ## Cross-check against the curators' own confidence tiers
 
+> **Updated 2026-09-28.** The tables below come from an earlier EffectorHunt
+> configuration (110/129 recovered). For the calls reported in the manuscript
+> (Table 2: RxLR family plus WY, clean WY model, 102/129;
+> `scripts/tier_crosscheck_212.py`): tier 1 24/25 (96%, HaRxL19 missed),
+> tier 2 51/68, tier 3 27/36; w/Y-annotated 51/60 (85%), none 51/69 (74%).
+> The figures below are kept for history only.
+
 The Baxter/Tyler curated spreadsheet carries a per-gene `classification` (the
 annotation jamboree confidence tier) and w/Y-motif annotations. All 129 FASTA
 sequences matched the table (`scripts/baxter_crosscheck.py`).

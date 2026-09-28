@@ -390,6 +390,8 @@ def block_f() -> None:
     if got != len(only):
         ISSUES.append(f"W100-only: extracted {got} of {len(only)} sequences - id mismatch between "
                       "RXLR_W100_hits.tsv and all_orfs.faa; W100 support numbers invalid")
+    if got == 0:
+        return
     with tempfile.NamedTemporaryFile("w", suffix=".faa", delete=False) as tf:
         tf.writelines(buf); fa = Path(tf.name)
     res = {}

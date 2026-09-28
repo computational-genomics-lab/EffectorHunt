@@ -204,8 +204,10 @@ bits and 123 at its Pfam gathering cutoff.
 ## 3.3 Curated-set recovery and tiered agreement
 
 Against 129 curated *H. arabidopsidis* RxLR effectors with the curators' own
-confidence annotations, EffectorHunt recovers 25/25 (100%) of tier-1 sequences.
-Recovery is 93% for WY-annotated versus 78% for non-annotated sequences.
+confidence annotations, EffectorHunt recovers 24 of 25 (96%) tier-1 sequences,
+against 75% of tier-2 (51/68) and 75% of tier-3 (27/36); the one tier-1 miss is
+HaRxL19. Recovery is 85% (51/60) for sequences the curators annotated with a
+w/Y motif versus 74% (51/69) for the rest.
 PF16810 alone recovers 2/129 at its gathering threshold; relaxed to 12.5 bits
 the same model recovers 30/129 (Figure 1c). The long-standing observation that
 PF16810 is insensitive to RxLR effectors is therefore a threshold artefact, not

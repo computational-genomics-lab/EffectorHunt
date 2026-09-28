@@ -13,7 +13,7 @@
 # What it does (writes only under $OUT; models/ is NOT touched):
 #   0. evaluates the CURRENT model with scripts/eval_wy.py (harness check)
 #   1. drops every sequence whose header says H. arabidopsidis / P. viticola
-#      (species= tag, plus Plvit* IDs as a belt-and-braces rule)
+#      (species= tag, plus Plvit*/MBPM* (P. viticola assembly) IDs as a backstop)
 #   2. drops anything still within 90% identity of a benchmark positive,
 #      repeating the phmmer + leak_identity check until it reports 0
 #   3. rebuilds exactly as models/WY_domain.provenance.md: a PF16810 bootstrap
@@ -61,7 +61,7 @@ with open(dst, "w") as out:
     for line in open(src):
         if line.startswith(">"):
             hid = line[1:].split()[0]
-            keep = not (drop.search(line) or hid.startswith(("Plvit", "Hpa", "HaRxL", "PvRXLR")))
+            keep = not (drop.search(line) or hid.startswith(("Plvit", "MBPM", "Hpa", "HaRxL", "PvRXLR")))
             kept += keep; dropped += (not keep)
         if keep:
             out.write(line)
