@@ -92,9 +92,9 @@ species	WY	P_infestans	orfs	584	count
 species	WY	P_sorghi	orfs	183	count
 species	WY	P_agathidicida	orfs	221	count
 species	WY	P_melonis	orfs	402	count
-architecture	precision	CRN_PF20147	P_sorghi	56.0	pct	9/16 carry LXLFLAK+HVLVXXP
-architecture	precision	CRN_nterm	P_sorghi	50.0	pct	12/24 at score 20
-architecture	precision	CRN_128_sharp	P_sorghi	46.0	pct	11/24
+architecture	precision	CRN_PF20147	P_sorghi	26.1	pct	6/23 ORF hits carry LXLFLAK+HVLVxxP at GA; scripts/crn_architecture.py
+architecture	precision	CRN_nterm	P_sorghi	42.9	pct	6/14 at score 57.5 (6/26 at 20); scripts/crn_architecture.py
+architecture	precision	CRN_128_sharp	P_sorghi	23.3	pct	7/30 at E<=1e-5; scripts/crn_architecture.py
 motif	unique_contribution	P_infestans	n1291	426	count
 window	recall	w40	benchmark212	53.3	pct	113/212
 window	background_fp	w40	benchmark212	2.1	pct	42/2000

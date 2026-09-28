@@ -99,3 +99,4 @@ scripts/fetch_proteomes-1.sh
 *.pre_pub
 *.pre_v2
 *.pre_bou
+*.pre_arch

@@ -156,18 +156,19 @@ classes:
   # across a 40-bit range. A holdout that small validates that a model works;
   # it cannot say where to cut. Those are different questions.
   #
-  # Architecture precision on P. sorghi (1.88M ORFs) settled it:
+  # Architecture precision on P. sorghi (1.88M ORFs) settled it
+  # (scripts/crn_architecture.py; LXLFLAK within 100 aa AND HVLVxxP):
   #
-  #   T       hits   arch-supported   precision
-  #   20       26         11             44%
-  #   30       21          9             43%
-  #   40       18          9             50%
-  #   50       16          9             56%
-  #   57.5     14          8             57%
+  #   T       hits   LFLAK+HVLVxxP   precision   (LFLAK alone)
+  #   20       26          6            23%          10
+  #   30       21          6            29%           8
+  #   40       18          6            33%           8
+  #   50       16          6            38%           8
+  #   57.5     14          6            43%           8
   #
-  # Going from 57.5 to 20 adds 12 hits but only 3 with CRN architecture - a
-  # 25% precision increment, the same poor marginal quality seen when relaxing
-  # PF16810. 57.5 is kept as a HIGH-CONFIDENCE tier, analogous to WY_STRICT.
+  # Going from 57.5 to 20 adds 12 hits and NONE with CRN architecture.
+  # 57.5 is kept as a HIGH-CONFIDENCE tier, analogous to WY_STRICT. (An
+  # earlier version of this table counted LFLAK alone as support.)
   #
   # Do not claim this model improves CRN detection. Re-measured 2026-09-24 on
   # P. sorghi (1,882,961 ORFs), the three CRN models form a strict NESTED
