@@ -116,7 +116,7 @@ confined to the WY model.
 
 **Conclusions:** Class detection should not be gated on secretome prediction,
 and effector class counts are reproducible only when reported with their
-threshold, database size and input type: identical models span 89% to 66%
+threshold, database size and input type: identical models span 86% to 69%
 sensitivity with database size alone, and annotated proteomes undercount published
 genome-wide RxLR scans by 6–12%. Shuffled-decoy
 controls are invalid for composition-based effector predictors.
@@ -271,8 +271,8 @@ def main() -> int:
     body = sub(body, "held-out *P. megakarya* CRNs (Figure 1c).",
                "held-out *P. megakarya* CRNs (Fig. 3b).",
                what="CONTENT §3.6 'Figure 1c' -> Fig. 3b")
-    body = sub(body, "66% in a 1,882,961-ORF database (Supplementary Figure S1).",
-               "66% in a 1,882,961-ORF database (Fig. 3c; Supplementary Figure S1).",
+    body = sub(body, "69% in a 1,882,961-ORF database (Supplementary Figure S1).",
+               "69% in a 1,882,961-ORF database (Fig. 3c; Supplementary Figure S1).",
                what="CONTENT §3.4 cite Fig. 3c (was never cited)")
     body = sub(body, "published figures (Table 3, Supplementary Figure S2):",
                "published figures (Table 3, Fig. 3d; Supplementary Figure S2):",

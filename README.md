@@ -114,7 +114,7 @@ Every candidate keeps its evidence separate — signal peptide, transmembrane he
 
 ## Choosing thresholds and inputs
 
-**Quote sensitivity with its scale.** An E-value scales with the number of sequences searched: the same models recover 89% of a curated set in a 129-sequence file and 66% in 1.88 M ORFs. Bit-score thresholds (`--min-score`) are independent of database size; `--db-size` fixes the E-value scale explicitly.
+**Quote sensitivity with its scale.** An E-value scales with the number of sequences searched: the same models recover 86% of a curated set in a 129-sequence file and 69% in 1.88 M ORFs. Bit-score thresholds (`--min-score`) are independent of database size; `--db-size` fixes the E-value scale explicitly.
 
 ```bash
 effectorhunt classify -o results/ --classes WY --min-score 25
