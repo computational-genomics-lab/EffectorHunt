@@ -213,7 +213,9 @@ bits and 123 at its Pfam gathering cutoff.
 Against 129 curated *H. arabidopsidis* RxLR effectors with the curators' own
 confidence annotations, EffectorHunt recovers 24 of 25 (96%) tier-1 sequences,
 against 75% of tier-2 (51/68) and 75% of tier-3 (27/36); the one tier-1 miss is
-HaRxL19. Recovery is 85% (51/60) for sequences the curators annotated with a
+HaRxL19, which carries no R.LR motif anywhere and whose WY domain scores
+17.9 bits, below the shipped threshold (E = 7.8 × 10⁻⁴ at the benchmark's
+size); it was missed before the WY retrain too. Recovery is 85% (51/60) for sequences the curators annotated with a
 w/Y motif versus 74% (51/69) for the rest.
 PF16810 alone recovers 2/129 at its gathering threshold; relaxed to 12.5 bits
 the same model recovers 30/129 (Figure 1c). The long-standing observation that
