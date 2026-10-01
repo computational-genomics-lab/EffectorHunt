@@ -28,9 +28,9 @@ from pathlib import Path
 
 HOME = Path.home()
 REPO = Path(__file__).resolve().parent.parent
-TRUTH = HOME / "eh_runs/bench_rxlr/truth.faa"
+TRUTH = REPO / "data/benchmark/positives212.faa"
 FAMILY = REPO / "data/benchmark/predictions/eh212_rxlr.ids"
-OLD_WY = HOME / "eh_archive_superseded/wy_v1/WY_domain_trained_with_Hpa_Pv.hmm"
+OLD_WY = REPO / "data/superseded/WY_domain_pre_retrain.hmm"
 NEW_WY = REPO / "models/WY_domain.hmm"
 PF = REPO / "models/RxLR_PF16810.hmm"
 OLD_CALLS_REV = "bff37cc:data/benchmark/predictions/eh212_rxlrwy.ids"
@@ -166,7 +166,7 @@ def main():
             print(f"{lab:<8} bit {sc:6.1f}   E at 4,332 = {p * 4332:.2e}")
         else:
             print(f"{lab:<8} no score")
-    sp = glob.glob(str(HOME / "eh_final/bench212_out/*/calls_signalp.tsv"))
+    sp = glob.glob(str(Path(os.environ.get("EH_FINAL", HOME / "eh_final")) / "bench212_out/*/calls_signalp.tsv"))
     for f in sp[:1]:
         for line in open(f):
             if line.split("\t")[0] == k or line.startswith(k + "\t"):

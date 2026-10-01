@@ -26,10 +26,10 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 OUT="${OUT:-$HOME/eh_runs/wy_clean}"
-TRUTH="${TRUTH:-$HOME/eh_runs/bench_rxlr/truth.faa}"
+TRUTH="${TRUTH:-data/benchmark/positives212.faa}"
 W=data/validation/wy/wy_train.faa
 SEED_HMM=models/RxLR_PF16810.hmm
-CUR_HMM="${CUR_HMM:-models/WY_domain.hmm}"
+CUR_HMM="${CUR_HMM:-data/superseded/WY_domain_pre_retrain.hmm}"   # harness: the model before the retrain
 CPU="${CPU:-8}"
 ROUNDS=4
 RELEASED=3

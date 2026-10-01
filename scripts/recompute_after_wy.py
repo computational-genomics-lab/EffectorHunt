@@ -40,8 +40,8 @@ import eval_wy as ev  # noqa: E402
 
 REPO = HERE.parent
 HOME = Path.home()
-FINAL = HOME / "eh_final"
-OLD_WY = HOME / "eh_archive_superseded/wy_v1/WY_domain_trained_with_Hpa_Pv.hmm"
+FINAL = Path(__import__("os").environ.get("EH_FINAL", HOME / "eh_final"))
+OLD_WY = REPO / "data/superseded/WY_domain_pre_retrain.hmm"
 NEW_WY = REPO / "models/WY_domain.hmm"
 PF = REPO / "models/RxLR_PF16810.hmm"
 BACKUP = HOME / "eh_archive_superseded/stage3_before_20260928_1323"
@@ -200,7 +200,7 @@ def block_bc() -> None:
     hdr("C  invisible set: is anything threshold-limited?")
     if not invisible:
         return
-    truth = HOME / "eh_runs/bench_rxlr/truth.faa"
+    truth = REPO / "data/benchmark/positives212.faa"
     seqs, cur = {}, None
     for line in open(truth):
         if line.startswith(">"):

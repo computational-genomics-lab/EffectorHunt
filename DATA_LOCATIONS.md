@@ -78,3 +78,15 @@ which would inflate every count.
 - [ ] Rebuild all models under one HMMER version (currently 3.2.1 models,
       3.4 runtime) or state the version per model
 - [ ] Deposit large data in Zenodo and cite the DOI
+
+## External inputs used by the verification scripts (added 2026-10-01)
+
+| input | where | used by |
+|---|---|---|
+| 212 benchmark positives | `data/benchmark/positives212.faa` (git; subset of `benchmark212.faa`) | `dbsize_rescale.py`, `recompute_after_wy.py`, `retrain_wy_clean.sh` |
+| pre-retrain WY model | `data/superseded/WY_domain_pre_retrain.hmm` (git; never shipped) | old-model harness checks |
+| genome runs (`eh_*` per-genome output) | `$EH_FINAL`, default `~/eh_final`; archived on Zenodo | `crn_architecture.py`, `recompute_after_wy.py`, `rerun_stage3.py` |
+
+`recompute_after_wy.py` and `rerun_stage3.py` are one-off migration scripts for
+the 2026-09-28 WY retrain; their stage-3 backup lives in
+`~/eh_archive_superseded/` on the server and is not public.

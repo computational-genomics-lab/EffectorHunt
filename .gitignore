@@ -102,3 +102,4 @@ scripts/fetch_proteomes-1.sh
 *.pre_arch
 *.pre_wycfg
 *.pre_dbs
+*.pre_paths

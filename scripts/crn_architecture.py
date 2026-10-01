@@ -26,7 +26,8 @@ from pathlib import Path
 import yaml
 
 REPO = Path(__file__).resolve().parent.parent
-DEF_ORFS = Path.home() / "eh_final/eh_psorp6/GCA_026184515.1_PsorP6_UCD_v1_genomic/all_orfs.faa"
+DEF_ORFS = (Path(__import__("os").environ.get("EH_FINAL", Path.home() / "eh_final"))
+            / "eh_psorp6/GCA_026184515.1_PsorP6_UCD_v1_genomic/all_orfs.faa")
 MODELS = {  # name -> (file, hmmsearch threshold flags, expected ORF hits)
     "CRN_nterm": ("CRN_nterm.hmm", ["-T", "57.5", "--domT", "57.5"], 14),
     "CRN_PF20147": ("CRN_PF20147.hmm", ["--cut_ga"], 23),
