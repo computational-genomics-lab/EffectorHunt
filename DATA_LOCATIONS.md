@@ -71,7 +71,7 @@ which would inflate every count.
 ## Before the repository goes public
 
 - [ ] Remove `paper/`, or move to a separate private repository
-- [ ] Genericise `sync.sh` (hardcodes `sutripa@10.0.0.239`)
+- [x] `sync.sh` removed (2026-10-01); it hardcoded `sutripa@10.0.0.239`. Note it remains in git history
 - [ ] Confirm `HaRxL_baxter129.faa` is redistributable; if not, cite Baxter
       *et al.* and drop the file
 - [ ] Add `LICENSE` and `CITATION.cff`

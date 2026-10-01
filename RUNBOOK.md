@@ -6,10 +6,13 @@ Read step 0 before touching anything.
 
 ## 0. Nothing gets uploaded from the server
 
-The direction of travel is **Windows → server**, one way. Your validation data,
-proteomes and licensed tools already live on aryabhatt and should stay there —
-`DATA_LOCATIONS.md` is explicit that they are deliberately out of git. The only
-thing that moves is code, and `sync.sh` already does that correctly.
+The server (aryabhatt) is the working copy and GitHub is the record. Code is
+edited and committed on the server and pushed to GitHub; any other machine,
+including the Windows PC, is a `git clone` that only pulls. Your validation
+data, proteomes and licensed tools live on aryabhatt and stay there —
+`DATA_LOCATIONS.md` is explicit that they are deliberately out of git.
+(`sync.sh`, which pushed a Windows copy over the server, was removed on
+2026-10-01.)
 
 Two naming collisions to hold in your head, because they will bite:
 
@@ -33,30 +36,20 @@ Step 6 below runs `bench-leak` to prove they did not overlap. Do not skip it.
 
 ---
 
-## 1. Sync the code up
+## 1. Get the code current
 
-From **MobaXterm on Windows**, not from the server:
+On the server, confirm the working copy matches GitHub before running anything:
 
 ```bash
-cd /drives/c/Users/Lab-206/Downloads/EffectorHunt_new_/EffectorHunt
-bash sync.sh            # dry run - read the file list
-bash sync.sh --go       # actually sync, then runs the tests on the server
+cd ~/EffectorHunt
+git fetch -q origin && git status -sb | head -1    # want: ## main...origin/main
+python3 -m pytest -q                                # 150 tests
 ```
 
-New files this carries across:
-
-```
-effectorhunt/twoloop/inflate.py          the shared loop
-effectorhunt/twoloop/{build,genome,cli}.py   adapters + the verify fix
-models.yaml                              two-loop class registry
-TWOLOOP.md  RUNBOOK.md
-scripts/eh_inventory.sh
-tests/test_inflate.py  tests/test_secretome_formats.py  tests/fixtures/*
-validation/secretome_e2e.sh
-```
-
-`sync.sh` excludes `*.faa`, `*.tsv` and `models/*.hmm` by design, so none of
-your server-side data or HMMs can be overwritten by this.
+On any other machine, `git pull` (or a fresh `git clone`). Never copy files from
+another machine over the server's working copy; commit on the server instead.
+Large data and HMM build scratch are excluded by `.gitignore`, so a pull cannot
+overwrite them.
 
 ---
 

@@ -1,7 +1,23 @@
 # Changelog
 
 Check the running version with `python3 -m effectorhunt --version`. If it does
-not match the top entry here, the sync did not land.
+not match the top entry here, that copy is not on the latest commit (`git pull`).
+
+---
+
+## 0.8.0 — calibrated release for the BMC Bioinformatics submission
+
+| area | change |
+|---|---|
+| version | one version string, read from the installed distribution (package, CLI and `twoloop` all report 0.8.0) |
+| classes | default class list referenced a non-existent `WYL` model and failed on fresh installs; now `WY`. `CRN_NTERM` registered as its own class so the high-confidence CRN tier is counted in manifests |
+| config/tools | config discovered without `-c`; configured tool paths honoured by the two-loop engine; absent tools warn instead of being skipped silently; versions of all external tools written into every manifest |
+| `twoloop/bench.py` | FASTA sequence lines no longer counted as identifiers; p-values no longer rounded to zero; leakage pairs persisted |
+| WY model | retrained 2026-09-28 on 928 proteins from 11 species with both benchmark species excluded (0/212 reuse); held-out *B. lactucae* recall unchanged at 35/39. The previous model is kept, unshipped, in `data/superseded/` for harness checks |
+| verification | `scripts/benchmark_stats.py`, `eval_wy.py`, `dbsize_rescale.py`, `crn_architecture.py` and `check_readme.py` regenerate the paper's numbers and fail on mismatch; inputs are all in the repository except the genome runs (`$EH_FINAL`, Zenodo) |
+| workflow | `sync.sh` removed: the server commits and pushes, other machines clone and pull |
+
+Changes between 0.6.0 and 0.8.0 not listed above are in `git log`.
 
 ---
 
