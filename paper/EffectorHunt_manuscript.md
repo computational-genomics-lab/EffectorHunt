@@ -166,6 +166,27 @@ calibration data supporting them.
 
 ---
 
+## A model library built once, then frozen
+
+Model building is separated from classification. In-house models are built
+offline from curated seed sequences, aligned with MAFFT [@katoh2013] and
+converted to profiles with `hmmbuild`, then frozen in a versioned registry
+(`models/`, `models.yaml`) that classification reads but never modifies. Each
+entry records the model's threshold and the calibration data supporting it. The
+WY model was refined iteratively, but only within its curated training set: the
+current profile re-searched the 928 training sequences and was rebuilt, and the
+round released was fixed before evaluation. No sequence outside a curated
+training set entered any shipped model.
+
+The build tool can also recruit sequences from an unlabelled pool. A hit is
+recruited only if it also carries the class motif, and building stops when a
+round adds no recruits or when fewer than half of its hits pass this motif gate.
+Classification offers the same idea per genome as `--iterate N` (off by
+default), guarded by a separate inclusion threshold, a growth cap and a
+diminishing-returns stop. Neither is used for any result reported here; both
+were tested and rejected (see "Iterative recruitment does not improve the
+models").
+
 # 3 Results
 
 ## 3.1 The parallel topology recovers CRN effectors a nested design discards
@@ -514,6 +535,44 @@ single tandem subfamily at *PITG_047xx* whose LFLAK domain has diverged below
 every threshold. The full-length models also return 0 hits on 2,000 shuffled
 sequences, so neither scores on composition or length.
 
+## Iterative recruitment does not improve the models
+
+We tested whether rebuilding profiles from their own hits, and iterating until
+a round finds nothing new, recovers more effectors. It does not, either when
+the model library is built or when a genome is classified.
+
+**Library building.** For an in-house RxLR library, motif-gated recruitment
+converged after two rounds (652 → 707 members, 55 recruits) and left recall
+unchanged on a 41,480-sequence cross-genus target: 4.3% against 4.2% for the
+seeds alone at the zero-decoy operating point (18 bits), with identical
+enrichment (10.3×). Recruiting from a four-species pool of 82,826 proteins
+tripped the gate-rate floor (0.41) and gave a library with 3.7× lower
+enrichment. Without the motif gate the library grew from 652 to 36,273 members
+in 15 rounds without converging, by which point 43.8% of the pool was called
+RxLR. Pfam PF16810 outperformed every in-house library (42 of 42 correct calls
+at 12.5 bits, against 89 of 350), and no in-house RxLR library is shipped.
+
+**Per-genome iteration.** Each shipped model was iterated to convergence in
+three ways: rebuilding from the previous round's hits at E ≤ 10⁻¹⁰ with the
+default guards, the same without guards, and rebuilding from every hit found
+so far. The test used the 4,332-sequence benchmark and all 1,882,961
+*P. sorghi* ORFs, with pass criteria fixed beforehand, and was run with a
+stand-alone HMMER script distributed with the software so that it does not
+depend on the `--iterate` implementation. With the default rebuild, WY gained
+2 of 212 benchmark effectors (exact McNemar p = 0.50) and no other model gained
+any. Rebuilding from every hit raised WY to 120 of 212 with no decoys, but the
+gain came from rebuilding on the benchmark itself, the same circularity noted
+for effectR's `hmm.search` above. A model iterated on the 129
+*H. arabidopsidis* effectors (+20 within that set, p = 1.9 × 10⁻⁶) recovered 5
+of 83 unseen *P. viticola* effectors, against 10 for the shipped model
+(p = 0.125). On *P. sorghi*, hits added by iteration carried independent
+support (a signal peptide, an EffectorP call or a motif rule) in 6 of 36 cases
+(16.7%), against 220 of 376 (58.5%) for single-pass hits (one-sided Fisher
+p = 1.0 × 10⁻⁶). Rebuilding from every hit, PF16810 grew from 126 to 33,526
+hits over 30 rounds without converging, and 2.2% of the added hits were
+supported, close to the 1.5% of all ORFs. All reported runs are therefore
+single-pass.
+
 ## 3.7 Application to eight genomes
 
 Published effector counts are not comparable between studies. We therefore ran
@@ -636,7 +695,7 @@ sequences above this limit at ORF-remapping time and reports them.
 # 4 Discussion
 
 EffectorHunt's contribution is less a new detection algorithm than a change in
-what is reported alongside a prediction. Three practices follow from the
+what is reported alongside a prediction. Four practices follow from the
 results above and we suggest they generalise beyond this tool.
 
 **Class detection should not be gated on secretome prediction.** The *P.
@@ -660,6 +719,13 @@ distinction applies to any effector family defined by a conserved domain. Curren
 a CRN "true" requires several orthogonal lines of evidence per protein
 [@midgley2024]; a sequence-only sensitivity figure for this family was never
 available to us.
+
+**Profile iteration should be judged on held-out sequences.** Rebuilding the
+WY profile from its own hits raised benchmark recall from 31% to 57%, yet on a
+genus the loop never saw it recovered 5 effectors where the shipped model
+recovers 10. A gain measured on the sequences that
+rebuilt a model is not evidence of sensitivity, which is why EffectorHunt
+confines iteration to curated training data and ships frozen models.
 
 **Limitations.** Class sensitivity is measured on curated RxLR sets from two
 species and may not generalise across oomycetes. The WY model in particular is
@@ -709,16 +775,7 @@ searched in parallel with the secretome rather than nested inside it, and every
 shipped threshold is either calibrated against a held-out set or explicitly
 marked uncalibrated.
 
-**Figure 2.** Pipeline design. Three resumable stages, each tracked by a
-manifest recording the parameters its output depends on, so changing a
-classification threshold re-runs only stage 3. Stage 1 calls ORFs and predicts
-the secretome; stage 2 applies EffectorP 3.0; stage 3 classifies. **Class
-models are searched over the complete ORF set** (curved arrow), not over the
-EffectorP-positive subset. The dashed inset details optional profile
-iteration (`--iterate`, off by default) and its three drift guards: a separate
-inclusion threshold controlling what may rebuild the model, a growth cap, and a
-diminishing-returns stop. Every hit records the iteration at which it was
-recruited.
+**Figure 2.** Pipeline design. Loop 1 builds each in-house profile HMM once from curated seeds; sequences recruited from a pool are admitted only if they carry the class motif. Each model's threshold is calibrated on held-out species, decoys and background, or marked uncalibrated, and the model is frozen in the library. Loop 2 classifies each genome in three resumable, manifest-tracked stages using the frozen library, so changing a classification threshold re-runs only stage 3. Class models search all ORFs, not just the secretome; `--strict` restores the nested design.
 
 **Figure 3.** Validation. (**a**) Sensitivity against background false
 positives for five tools on 4,332 sequences; shuffled-decoy rates are not

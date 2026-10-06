@@ -175,6 +175,14 @@ def main() -> int:
 
     rows = mf.load()
     for k, f in mf.FIGS.items():
+        if k == "fig2":  # two-loop Fig. 2 is drawn outside matplotlib; copy the frozen files
+            import shutil
+            src = mf.REPO / "paper" / "figures_frozen"
+            for ext in ("pdf", "tif", "png"):
+                if (src / f"Fig2.{ext}").exists():
+                    shutil.copy2(src / f"Fig2.{ext}", DIRS["main"] / f"Fig2.{ext}")
+            print("Fig2: copied frozen two-loop figure from", src)
+            continue
         if a.only in (None, k):
             CURRENT[0] = k
             f(rows, out)
