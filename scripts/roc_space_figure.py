@@ -139,6 +139,8 @@ def load_curves(cdir):
         with open(path) as fh:
             rows = [l.rstrip("\n").split("\t") for l in fh][1:]
         pts = [(int(r[1]), int(r[2]), r[0]) for r in rows]
+        # proteins tied at the shipped cutoff make one step that jumps over the shipped point; require the
+        # shipped point to lie inside a single step (between two consecutive curve points)
         if not any(k0 <= tp0 <= k1 and f0 <= bg0 <= f1 for (k0, f0, _), (k1, f1, _) in zip(pts, pts[1:])):
             sys.exit(f"CURVE HARNESS FAIL {tool}: shipped point {tp0}/{bg0} not on curve")
         best = max(k for k, f, _ in pts if f <= 51)
@@ -183,10 +185,17 @@ def draw(rows, outdir, curves=None):
         point(ax, rows[t], t)
     ax.text(eo["fpr"], eo["s_ci"][1] + 2.2, "EffectorO", ha="center", va="bottom", fontsize=7)
     ax.text(ep["fpr"] + 2.8, ep["sens"], "EffectorP 3.0", ha="left", va="center", fontsize=7)
-    ax.text(eh["fpr"] + 2.5, eh["sens"] - 4.0, "EffectorHunt", ha="left", va="top", fontsize=7, weight="bold")
-
-    arrow(ax, (eh["fpr"], eh["sens"]), (eo["fpr"], eo["sens"]), INK2)
-    ax.text(30, 79.5, f"EffectorO: {eo['tp'] - eh['tp']} more effectors,\n{eo['bg'] - eh['bg']} more background calls",
+    if curves:
+        # curves fill the space right of the point: label in the free gap between EffectorP's curve and the
+        # diagonal, with a leader line; the default-cutoff comparison is carried by the key instead of an arrow
+        ax.annotate("EffectorHunt", xy=(eh["fpr"], eh["sens"]), xytext=(19, 46), fontsize=7, weight="bold",
+                    ha="left", va="center", zorder=6,
+                    arrowprops=dict(arrowstyle="-", color=INK2, lw=0.6, shrinkA=1, shrinkB=5))
+    else:
+        ax.text(eh["fpr"] + 2.5, eh["sens"] - 4.0, "EffectorHunt", ha="left", va="top", fontsize=7, weight="bold")
+        arrow(ax, (eh["fpr"], eh["sens"]), (eo["fpr"], eo["sens"]), INK2)
+    if not curves:
+      ax.text(30, 79.5, f"EffectorO: {eo['tp'] - eh['tp']} more effectors,\n{eo['bg'] - eh['bg']} more background calls",
             ha="left", va="top", fontsize=6.5, color=INK2, linespacing=1.25)
     fig.text(1.0 / W, (H - top + 0.6) / H, "a", fontsize=9, weight="bold", va="bottom")
     ax.text(0.0, 1.035, "All tools, full ROC space", transform=ax.transAxes, fontsize=7.5, va="bottom")
@@ -213,7 +222,7 @@ def draw(rows, outdir, curves=None):
             bx.plot(mx, my, ls="none", marker=st["marker"], ms=st["ms"] * 0.9, mfc="white", mec=st["color"],
                     mew=1.1, zorder=5)
             bx.text(mx + 0.12, my - 1.5, f"{t}: {c['m'][1]:.1f}%", ha="left", va="top", fontsize=6.5, color=INK2)
-        bx.text(eh["fpr"] - 0.06, 6.0, "EffectorHunt's\nbackground rate", ha="right", va="bottom", fontsize=6.3,
+        bx.text(eh["fpr"] + 0.08, 47.5, "EffectorHunt's\nbackground rate", ha="left", va="bottom", fontsize=6.3,
                 color=MUTED, linespacing=1.15)
     for t in ORDER[:3]:
         point(bx, rows[t], t)
@@ -223,7 +232,9 @@ def draw(rows, outdir, curves=None):
     bx.text(rx["fpr"] + 0.12, rx["sens"] - 1.0, "effectR\nregex only", ha="left", va="top", fontsize=7,
             linespacing=1.15)
     arrow(bx, (er["fpr"], er["sens"]), (eh["fpr"], eh["sens"]), INK2)
-    bx.text(0.1 if curves else 2.17, 69.5 if curves else 59.5, f"EffectorHunt:\n{eh['tp'] - er['tp']} more effectors,\n{eh['bg'] - er['bg']} more background calls",
+    bx.text(0.1 if curves else 2.17, 67 if curves else 59.5,
+            (f"vs effectR: {eh['tp'] - er['tp']} more effectors,\n{eh['bg'] - er['bg']} more background calls" if curves else
+             f"EffectorHunt:\n{eh['tp'] - er['tp']} more effectors,\n{eh['bg'] - er['bg']} more background calls"),
             ha="left", va="center", fontsize=6.5, color=INK2, linespacing=1.25)
     fig.text(87.5 / W, (H - top + 0.6) / H, "b", fontsize=9, weight="bold", va="bottom")
     bx.text(0.0, 1.035, "Low-background region, enlarged" if curves else "Class-aware tools, enlarged", transform=bx.transAxes, fontsize=7.5, va="bottom")
