@@ -104,3 +104,4 @@ scripts/fetch_proteomes-1.sh
 *.pre_dbs
 *.pre_paths
 *.pre_docs
+paper/figures/roc_space/
