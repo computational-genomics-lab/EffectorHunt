@@ -149,7 +149,7 @@ def main() -> int:
         print( "        trained on an 85%-identical sibling finds its partner almost")
         print( "        trivially, so report this benchmark at BOTH --cutoff 90 and 70.")
     if hard:
-        print("  Quote recall on the usable set, and state the exclusion in VALIDATION.md.")
+        print("  Quote recall on the usable set, and state the exclusion in docs/VALIDATION.md.")
     else:
         print("  Every flagged pair is homology, not leakage. The benchmark stands.")
 

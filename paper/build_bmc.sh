@@ -6,7 +6,7 @@
 #
 # Produces, under paper/bmc/:
 #   EffectorHunt_BMC.docx      main manuscript - upload as "Manuscript"
-#   AdditionalFile1.docx       Figs S1-S7, Tables S1-S3 - upload as "Additional file"
+#   AdditionalFile1.docx       Figs S1-S8, Tables S1-S3 - upload as "Additional file"
 #   figures/Fig1.tif .. Fig4.tif (+ .pdf) - upload each as "Figure"
 #
 # The markdown source stays paper/EffectorHunt_manuscript.md. Edit that, never

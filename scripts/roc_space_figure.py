@@ -9,8 +9,10 @@ its parent, so that control is invalid for them (manuscript, "The shuffled-decoy
 for composition-based classifiers"). Precision is not a ROC quantity; it depends on prevalence and is
 shown separately (Fig. 4c).
 
-No curve or AUC is drawn: EffectorHunt combines motif rules and HMMs with per-model thresholds and
-has no single score to sweep, so a curve for the others would not be comparable.
+EffectorHunt combines motif rules and HMMs with per-model thresholds and has no single score to
+sweep, so it is a point. With a curve directory (second argument), EffectorO and EffectorP 3.0 are
+also drawn as curves over their own probabilities (scripts/roc_curve_check.py output); no AUC is
+compared. In the BMC build this figure is Additional file 1, Fig. S8 (scripts/make_figures_bmc.py).
 
 Counts: manuscript Table 2 (post-WY-retrain build) = claude/training-leakage-findings-2026-09-28.md
 section 4 = claude/benchmark212-four-tool-comparison.md (competitor rows). The script refuses to draw
@@ -79,16 +81,18 @@ def harness():
 # ---- style: Liberation Sans is metric-identical to Arial (BMC's recommended face) ----
 INK, INK2, MUTED = "#0b0b0b", "#52514e", "#898781"
 GRID, AXIS = "#e1e0d9", "#c3c2b7"
-BLUE, ORANGE = "#2a78d6", "#eb6834"  # validated pair (all-pairs CVD dE 24.7, normal-vision 33.6)
-GREY_O, GREY_P = "#6b6a66", "#9a9893"
-TINT = "#e8f1fc"
+TINT = "#e6eff5"   # light tint of C_EH
 
+# Same colours and symbols as the main figures (scripts/make_figures.py), so a tool looks the same
+# in Fig. 3a, Fig. 4 and here: EffectorHunt teal star, EffectorO amber circle, EffectorP coral square,
+# effectR green triangles.
+C_EH, C_EO, C_EP, C_ER = "#2A6F97", "#F4A261", "#E56B6F", "#6A994E"
 STYLE = {
-    "EffectorHunt": dict(color=BLUE, marker="o", ms=7.5, mfc=BLUE),
-    "effectR (regex + HMM)": dict(color=ORANGE, marker="^", ms=6.5, mfc=ORANGE),
-    "effectR (regex only)": dict(color=ORANGE, marker="^", ms=6.5, mfc="white"),
-    "EffectorO": dict(color=GREY_O, marker="s", ms=5.5, mfc=GREY_O),
-    "EffectorP 3.0": dict(color=GREY_P, marker="D", ms=5.0, mfc=GREY_P),
+    "EffectorHunt": dict(color=C_EH, marker="*", ms=10.0, mfc=C_EH),
+    "effectR (regex + HMM)": dict(color=C_ER, marker="^", ms=6.5, mfc=C_ER),
+    "effectR (regex only)": dict(color=C_ER, marker="v", ms=6.5, mfc=C_ER),
+    "EffectorO": dict(color=C_EO, marker="o", ms=6.0, mfc=C_EO),
+    "EffectorP 3.0": dict(color=C_EP, marker="s", ms=5.5, mfc=C_EP),
 }
 SHORT = {"effectR (regex + HMM)": "effectR regex+HMM", "effectR (regex only)": "effectR regex only"}
 ORDER = ["EffectorHunt", "effectR (regex + HMM)", "effectR (regex only)", "EffectorO", "EffectorP 3.0"]

@@ -9,6 +9,10 @@ changes:
                           file per figure, as BMC requires)
   * supplementary S1-S7 -> paper/bmc/additional/FigS1.png ...   (bundled into
                           Additional file 1 by build_bmc.sh)
+  * Fig. S8 (ROC space with comparator curves) is drawn by
+    scripts/roc_space_figure.py from data/benchmark/predictions/*_roc.tsv
+  * Fig. 2 (two-loop schematic) is drawn outside matplotlib and copied from
+    paper/figures/frozen/
   * PDF with TrueType (Type 42) fonts, so text stays editable/searchable
   * TIFF at 600 dpi, RGB, LZW-compressed (BMC accepts TIFF, PDF, EPS, PNG)
   * a font floor (default 6 pt): any text drawn smaller is raised to the floor
@@ -177,7 +181,7 @@ def main() -> int:
     for k, f in mf.FIGS.items():
         if k == "fig2":  # two-loop Fig. 2 is drawn outside matplotlib; copy the frozen files
             import shutil
-            src = mf.REPO / "paper" / "figures_frozen"
+            src = mf.REPO / "paper" / "figures" / "frozen"
             for ext in ("pdf", "tif", "png"):
                 if (src / f"Fig2.{ext}").exists():
                     shutil.copy2(src / f"Fig2.{ext}", DIRS["main"] / f"Fig2.{ext}")
@@ -186,6 +190,22 @@ def main() -> int:
         if a.only in (None, k):
             CURRENT[0] = k
             f(rows, out)
+
+    if a.only in (None, "s8"):
+        # Fig. S8: ROC space with comparator curves. Its own harness refuses to draw unless
+        # Table 2 and the matched-rate recalls (75 and 35 of 212) are reproduced.
+        import subprocess
+        tmp = out / "_roc"
+        r = subprocess.run([sys.executable, str(HERE / "roc_space_figure.py"), str(tmp),
+                            str(mf.REPO / "data" / "benchmark" / "predictions")])
+        if r.returncode:
+            print("!! Fig. S8 (roc_space_figure.py) failed - see above")
+            return 1
+        import shutil
+        for ext in ("png", "pdf"):
+            shutil.copy2(tmp / f"roc_space.{ext}", DIRS["add"] / f"FigS8.{ext}")
+        shutil.rmtree(tmp)
+        print("  s8     -> additional/FigS8 (roc_space_figure.py)")
 
     print(f"\nBMC figure check (max {MAX_W_MM:.0f} x {MAX_H_MM:.0f} mm; font floor {FLOOR} pt)")
     print(f"{'file':7s} {'w mm':>6s} {'h mm':>6s} {'min pt':>7s} {'printed':>8s}  issues")

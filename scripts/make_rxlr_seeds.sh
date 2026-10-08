@@ -114,7 +114,7 @@ PY
 echo "  data/pool/protein_pool.faa        $(grep -c '^>' "$EH/data/pool/protein_pool.faa") sequences"
 echo "  data/seeds/rxlr_PF16810_hits.faa  $(grep -c '^>' "$EH/data/seeds/rxlr_PF16810_hits.faa") sequences"
 echo
-echo "Record in VALIDATION.md: seeds = PF16810 hits at >= $T_WRITE bits over a"
+echo "Record in docs/VALIDATION.md: seeds = PF16810 hits at >= $T_WRITE bits over a"
 echo "$NPOOL-protein pool ($(basename "$(ls "$PROT"/*.faa | head -1)") + others), $(date +%Y-%m-%d)."
 echo
 echo "Next:  python3 -m effectorhunt.twoloop build --models models.yaml --cls RXLR \\"

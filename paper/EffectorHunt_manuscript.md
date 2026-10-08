@@ -44,11 +44,12 @@ threshold — containment from entirely independent training sequences. Against 
 83 *Plasmopara viticola* — with composition-matched and biological negatives,
 EffectorHunt recovers 73.1% against 53.8% for effectR, the only other
 class-aware tool (63.9% against 57.8% on the *P. viticola* half, on which no
-threshold was tuned and no model was trained). The two class-agnostic predictors recover more (EffectorO
-89.2%, EffectorP 87.3%; exact McNemar p = 3.4 × 10⁻⁶ and 3.6 × 10⁻⁵), and
-EffectorHunt trades that recall for specificity and speed: 9.7- and 14.0-fold
-fewer background false positives respectively, at 49.3-fold faster
-classification than EffectorP, with 0 of 2,120 shuffled decoys called. We
+threshold was tuned and no model was trained). The two class-agnostic predictors recover more at their default cutoffs
+(EffectorO 89.2%, EffectorP 87.3%; exact McNemar p = 3.4 × 10⁻⁶ and
+3.6 × 10⁻⁵) but make 9.7- and 14.0-fold more background calls; held to
+EffectorHunt's background rate, they recover 35.4% and 16.5%. EffectorHunt
+classifies 49.3-fold faster than EffectorP and calls 0 of 2,120 shuffled
+decoys. We
 further show that shuffled-decoy controls are invalid for composition-based
 effector predictors, that 31% of the benchmark is homologous to one
 comparator's published training data without changing the ranking, and that agreement with published RxLR counts depends on input type, assembly and
@@ -61,8 +62,8 @@ archived at [[Zenodo DOI]] under [[MIT]]. Python 3.8+.
 
 **Contact.** [[email]]
 
-**Supplementary information.** Supplementary Figures S1–S6 and Supplementary
-Tables S1–S3 are available at *Bioinformatics Advances* online.
+**Supplementary information.** Supplementary Figures S1–S8 and Supplementary
+Tables S1–S3 are available online.
 
 ---
 
@@ -202,6 +203,10 @@ pipelines and the primary justification for the parallel design (Figure 1a).
 
 No Pfam family exists for the oomycete WY fold. We built a WY HMM from the
 motif table of @wood2020, holding out all *B. lactucae* sequences (Table 1).
+The WY labels in that table were themselves assigned with a profile HMM built
+in effectR [@tabima2019], so the model learns that definition of the fold: the
+held-out recall measures agreement with it, while the decoy and background
+rates bound the model's specificity independently of it.
 
 **Table 1.** WY model performance at the shipped threshold (E ≤ 1 × 10⁻⁵).
 Recall, decoy and background rates were measured in a 2,429-sequence
@@ -237,7 +242,9 @@ against 75% of tier-2 (51/68) and 75% of tier-3 (27/36); the one tier-1 miss is
 HaRxL19, which carries no R.LR motif anywhere and whose WY domain scores
 17.9 bits, below the shipped threshold (E = 7.8 × 10⁻⁴ at the benchmark's
 size); it was missed before the WY retrain too. Recovery is 85% (51/60) for sequences the curators annotated with a
-w/Y motif versus 74% (51/69) for the rest.
+w/Y motif versus 74% (51/69) for the rest, a difference in the expected
+direction that is not significant (Fisher exact p = 0.14); tier 1 against
+tiers 2 and 3 gives p = 0.026, uncorrected.
 PF16810 alone recovers 2/129 at its gathering threshold; relaxed to 12.5 bits
 the same model recovers 30/129 (Figure 1c). The long-standing observation that
 PF16810 is insensitive to RxLR effectors is therefore a threshold artefact, not
@@ -272,16 +279,17 @@ positive is within 90% identity of any training sequence (0/212).
 **Table 2.** Benchmark on 4,332 sequences. EffectorHunt's row is the union of
 the RxLR family (`RXLR` ∪ `RXLR_LIKE` ∪ `RXLR_NOEER`) with `WY`. Precision
 treats background as negatives and excludes decoys; it is an upper bound for
-all tools. Runtime is classification only. Brackets give Wilson 95% confidence
-intervals.
+all tools. Background FP is the fraction of 2,000 background proteins called,
+given to two decimals. Runtime is classification only. Brackets give Wilson
+95% confidence intervals.
 
 | tool | class-aware | sensitivity | decoy FP | background FP | precision | runtime |
 |---|---|---|---|---|---|---|
-| EffectorO | no | 89.2% (189/212) [84.2–92.7] | 89.2% | 24.6% | 27.7% | 2.8 s |
-| EffectorP 3.0 | no | 87.3% (185/212) [82.1–91.1] | 87.3% | 35.8% | 20.5% | 70.4 s |
-| **EffectorHunt** | **yes** | **73.1% (155/212)** [66.8–78.6] | **0.0%** | 2.5% | **75.2%** | **1.4 s** |
-| effectR (regex+HMM) | yes | 53.8% (114/212) [47.1–60.4] | 0.1% | 1.6% | 78.6% | 13.6 s |
-| effectR (regex only) | yes | 34.4% (73/212) [28.4–41.1] | 0.1% | 0.8% | 82.0% | — |
+| EffectorO | no | 89.2% (189/212) [84.2–92.7] | 89.2% | 24.65% | 27.7% | 2.8 s |
+| EffectorP 3.0 | no | 87.3% (185/212) [82.1–91.1] | 87.3% | 35.80% | 20.5% | 70.4 s |
+| **EffectorHunt** | **yes** | **73.1% (155/212)** [66.8–78.6] | **0.0%** | 2.55% | **75.2%** | **1.4 s** |
+| effectR (regex+HMM) | yes | 53.8% (114/212) [47.1–60.4] | 0.1% | 1.55% | 78.6% | 13.6 s |
+| effectR (regex only) | yes | 34.4% (73/212) [28.4–41.1] | 0.1% | 0.80% | 82.0% | — |
 
 The effectR regex path is not timed separately: the R workflow runs regex and
 HMM in one invocation, and 13.6 s covers both, MAFFT and `hmmbuild` included. Runtimes are means of three
@@ -316,7 +324,7 @@ composition-matched shuffled decoy (E = 3.3 × 10⁻³) as an RxLR candidate.
 EffectorHunt's class models return 0 of 2,120 decoys.
 
 Two points of fairness. effectR is more *specific* than EffectorHunt on the
-background set (0.8–1.6% versus 2.5%); the two occupy different operating
+background set (0.80–1.55% versus 2.55%); the two occupy different operating
 points. And effectR was designed for exploratory analysis of a single
 secretome: its `hmm.search` builds a profile from the regex hits in the input
 it is given, so on this benchmark its HMM stage reports 148 candidates against
@@ -338,6 +346,20 @@ than EffectorP, at 82% and 84% of their respective sensitivities, with the
 shortest classification time of any tool tested — 1.4 s against EffectorP's
 70.4 s (means of three runs), a factor of 49.3 (Supplementary Figure S3). Precision on this benchmark
 is 75.2% against 27.7% and 20.5%.
+
+The class-agnostic tools' extra recall at their default cutoff is bought with
+background calls, not better ranking. Both output an effector probability, so
+each can be held to EffectorHunt's background rate by raising its own cutoff
+until it makes no more than 51 background calls of 2,000. EffectorO then
+recovers 75 of 212 curated effectors (35.4%, probability ≥ 0.83) and
+EffectorP 3.0 recovers 35 (16.5%, ≥ 0.899), against 155 (73.1%) for
+EffectorHunt (exact McNemar p = 2.1 × 10⁻¹⁵ and 4.4 × 10⁻³¹; Figure 3a,
+Supplementary Figure S8). No cutoff of either tool's score gives more
+sensitivity at that background rate. The curves are computed from each tool's
+reported probabilities by `scripts/roc_curve_check.py`, which first reproduces
+the tool's own calls. Areas under the curves are not compared, because
+EffectorHunt combines motif rules with per-model thresholds and has no single
+score to sweep.
 
 Precision on a benchmark is fixed by its composition — here 212 effectors in
 2,212 real proteins, 9.6% — and a genome search will not share it. Because each
@@ -560,12 +582,13 @@ so far. The test used the 4,332-sequence benchmark and all 1,882,961
 stand-alone HMMER script distributed with the software so that it does not
 depend on the `--iterate` implementation. With the default rebuild, WY gained
 2 of 212 benchmark effectors (exact McNemar p = 0.50) and no other model gained
-any. Rebuilding from every hit raised WY to 120 of 212 with no decoys, but the
-gain came from rebuilding on the benchmark itself, the same circularity noted
+any. Rebuilding from every hit raised WY from 66 to 120 of 212, adding no decoys
+and 4 background proteins, but the gain came from rebuilding on the benchmark
+itself, the same circularity noted
 for effectR's `hmm.search` above. A model iterated on the 129
 *H. arabidopsidis* effectors (+20 within that set, p = 1.9 × 10⁻⁶) recovered 5
 of 83 unseen *P. viticola* effectors, against 10 for the shipped model
-(p = 0.125). On *P. sorghi*, hits added by iteration carried independent
+(p = 0.125): the in-sample gain did not transfer. On *P. sorghi*, hits added by iteration carried independent
 support (a signal peptide, an EffectorP call or a motif rule) in 6 of 36 cases
 (16.7%), against 220 of 376 (58.5%) for single-pass hits (one-sided Fisher
 p = 1.0 × 10⁻⁶). Rebuilding from every hit, PF16810 grew from 126 to 33,526
@@ -721,9 +744,10 @@ a CRN "true" requires several orthogonal lines of evidence per protein
 available to us.
 
 **Profile iteration should be judged on held-out sequences.** Rebuilding the
-WY profile from its own hits raised benchmark recall from 31% to 57%, yet on a
-genus the loop never saw it recovered 5 effectors where the shipped model
-recovers 10. A gain measured on the sequences that
+WY profile from every hit it found on the benchmark raised its recall there
+from 31% to 57%. A profile iterated in the same way on the *H. arabidopsidis*
+effectors alone recovered 5 of 83 *P. viticola* effectors, which it never saw,
+where the shipped model recovers 10. A gain measured on the sequences that
 rebuilt a model is not evidence of sensitivity, which is why EffectorHunt
 confines iteration to curated training data and ships frozen models.
 
@@ -777,10 +801,13 @@ marked uncalibrated.
 
 **Figure 2.** Pipeline design. Loop 1 builds each in-house profile HMM once from curated seeds; sequences recruited from a pool are admitted only if they carry the class motif. Each model's threshold is calibrated on held-out species, decoys and background, or marked uncalibrated, and the model is frozen in the library. Loop 2 classifies each genome in three resumable, manifest-tracked stages using the frozen library, so changing a classification threshold re-runs only stage 3. Class models search all ORFs, not just the secretome; `--strict` restores the nested design.
 
-**Figure 3.** Validation. (**a**) Sensitivity against background false
-positives for five tools on 4,332 sequences; shuffled-decoy rates are not
-plotted because that control is invalid for the two composition-based tools
-(Section 3.5.3). (**b**) Recall on held-out sets at the shipped thresholds. WY
+**Figure 3.** Validation. (**a**) Sensitivity against background false-positive
+rate for five tools on 4,332 sequences. Lines sweep EffectorO's and
+EffectorP 3.0's own effector probabilities; hollow symbols mark each tool at
+EffectorHunt's background rate (51/2,000), where they recover 35.4% and 16.5%.
+EffectorHunt has no single score to sweep and is shown as a point.
+Shuffled-decoy rates are not plotted because that control is invalid for the
+two composition-based tools (Section 3.5.3). (**b**) Recall on held-out sets at the shipped thresholds. WY
 and CRN thresholds were set by species holdouts whose recall decays with
 threshold; PF16810 is shown at its Pfam gathering cutoff and relaxed,
 demonstrating that a GA cutoff is not a sensitivity floor. (**c**) Class
@@ -831,6 +858,23 @@ width, confirming that an anchored RxLR is not a compositional artefact.
 beyond the shipped RxLR family, of which **none** carries HMM
 support, against 23.8% for the family itself. A window width cannot be
 calibrated on a curated set.
+
+**Supplementary Figure S8.** ROC-space comparison on the 212-effector
+benchmark. Sensitivity on 212 curated RxLR effectors against false-positive
+rate on 2,000 secreted background proteins; bars are Wilson 95% intervals.
+(**a**) Each tool at its shipped setting, with curves sweeping EffectorO's and
+EffectorP 3.0's own effector probabilities; below the lowest probability a tool
+reports, no curve is drawn. (**b**) The low-background region enlarged. The
+vertical line marks EffectorHunt's background rate (51/2,000), at which
+EffectorO recovers 75/212 (35.4%) and EffectorP 3.0 35/212 (16.5%), against
+155/212 (73.1%) for EffectorHunt. No tool lies in the shaded region, where it
+would be both more sensitive than EffectorHunt and make fewer background calls.
+Nine background proteins score exactly 0.5 in EffectorO and are not called by
+it, so its curve passes 189/502 at that cutoff; Table 2 uses the tool's own
+calls (493). Shuffled decoys are not used as negatives (main text, "The
+shuffled-decoy control is invalid for composition-based classifiers").
+EffectorHunt has no single score to sweep, so it is shown as a point and no
+area under the curve is reported.
 
 ---
 

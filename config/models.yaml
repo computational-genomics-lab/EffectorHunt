@@ -108,7 +108,7 @@ classes:
 
   # THE TWO MODELS ABOVE REMAIN UNCALIBRATED. Their 482-sequence training set
   # has no species labels and no motif verification, so no holdout design
-  # succeeded against them - see VALIDATION.md, "CRN". Every available CRN
+  # succeeded against them - see docs/VALIDATION.md, "CRN". Every available CRN
   # positive set is already inside that alignment (21 of 23 literature-derived
   # CRNs had a training homologue at E<=1e-10). What IS established: both
   # return 0 hits on 2,000 shuffled sequences, so neither scores on composition

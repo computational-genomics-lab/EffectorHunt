@@ -52,7 +52,7 @@ printf '  %-12s %s\n' "EffectorP.py" "${EP:-MISSING  -> set EFFECTORP=/path/to/E
 
 hr "3. two-loop engine present?"
 for f in effectorhunt/twoloop/inflate.py effectorhunt/twoloop/build.py \
-         effectorhunt/twoloop/genome.py models.yaml TWOLOOP.md \
+         effectorhunt/twoloop/genome.py models.yaml docs/TWOLOOP.md \
          tests/test_inflate.py tests/test_secretome_formats.py \
          tests/fixtures/effectorp3_real_output.txt \
          validation/secretome_e2e.sh; do

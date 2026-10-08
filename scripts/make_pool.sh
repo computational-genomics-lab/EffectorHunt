@@ -17,7 +17,7 @@
 # the training set, and the recall that follows is memorisation.
 #
 # This is a different failure from the cross-genus orthology already documented
-# in FINDINGS_twoloop.md (18-44% identity, which a profile method SHOULD find).
+# in docs/FINDINGS_twoloop.md (18-44% identity, which a profile method SHOULD find).
 # This is 100% identity: the same protein.
 #
 # So the pool is filtered against the truth set at 98% identity before it is

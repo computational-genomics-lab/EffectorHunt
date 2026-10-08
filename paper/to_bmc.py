@@ -7,7 +7,7 @@
 Outputs
   paper/bmc/EffectorHunt_BMC.md        main manuscript (figures NOT embedded;
                                         BMC takes them as separate files)
-  paper/bmc/AdditionalFile1.md         Figs S1-S7 + Tables S1-S3
+  paper/bmc/AdditionalFile1.md         Figs S1-S8 + Tables S1-S3
 
 Every edit below is an exact-match replacement that asserts how many times it
 matched. If the source manuscript is edited so that a pattern no longer
@@ -104,13 +104,14 @@ recovers 90% (35/39) of held-out *Bremia lactucae* WY sequences and calls WY on
 43.4% of curated *Hyaloperonospora arabidopsidis* RxLRs but 12.0% of
 *Plasmopara viticola* RxLRs, neither species being in its training data. Full-length CRN models recover 87.6–88.2% of
 leakage-free curated CRNs. On 212 curated RxLR effectors from
-*H. arabidopsidis* and *Plasmopara viticola*, with 2,120 shuffled decoys and
-2,000 secreted background proteins, EffectorHunt recovers 73.1% against 53.8%
+these two species, with 2,120 shuffled decoys and
+2,000 background proteins, EffectorHunt recovers 73.1% against 53.8%
 for effectR, the only other class-aware tool. The class-agnostic predictors
-EffectorO and EffectorP 3.0 recover more (89.2% and 87.3%; exact McNemar
-p = 3.4 × 10⁻⁶ and 3.6 × 10⁻⁵); EffectorHunt trades that recall for 9.7- and
-14.0-fold fewer background false positives, no decoy calls, and
-classification 49.3-fold faster than EffectorP. On *P. viticola*, on which no
+EffectorO and EffectorP 3.0 recover more at their default cutoffs (89.2% and
+87.3%; McNemar p = 3.4 × 10⁻⁶ and 3.6 × 10⁻⁵) with 9.7- and 14.0-fold
+more background calls; held to EffectorHunt's background rate, they
+recover 35.4% and 16.5%. EffectorHunt calls no decoys and classifies 49.3-fold
+faster than EffectorP. On *P. viticola*, on which no
 threshold was tuned and no model trained, recall falls to 63.9%, a loss
 confined to the WY model.
 
@@ -222,11 +223,12 @@ ADDITIONAL_FILES = """\
 # Additional files
 
 **Additional file 1** (.docx). Supplementary figures and tables.
-Figures S1–S7 and Tables S1a, S1b, S2 and S3: class sensitivity against
+Figures S1–S8 and Tables S1a, S1b, S2 and S3: class sensitivity against
 database size (S1), secretome fraction and published-count differences by input
 type (S2), classification runtime (S3), pairwise tool complementarity (S4),
 class counts across eight genomes (S5), the training-set leakage control (S6),
-the RxLR window-width sweep (S7), assemblies and full class breakdown for the
+the RxLR window-width sweep (S7), the ROC-space comparison with comparator
+curves (S8), assemblies and full class breakdown for the
 eight genomes (S1a, S1b), per-model CRN comparison on *P. infestans* (S2), and
 CRN architecture precision on *P. sorghi* (S3).
 
@@ -366,7 +368,7 @@ def main() -> int:
         leg = re.sub(r"\(Section (\d+(?:\.\d+)*)\)",
                      lambda k: f'(main text, "{heads[k.group(1)]}")', leg)
         sup_legs.append((sid, leg))
-    if [s for s, _ in sup_legs] != [f"S{i}" for i in range(1, 8)]:
+    if [s for s, _ in sup_legs] != [f"S{i}" for i in range(1, 9)]:
         sys.exit(f"!! supplementary legends parsed: {[s for s, _ in sup_legs]}")
 
     st = suptables.split("\n", 1)[1].replace("\n---\n", "\n")
@@ -375,7 +377,7 @@ def main() -> int:
                 lambda k: f'(main text, "{heads[k.group(1)]}")', st)
 
     add = ["---", 'title: "Additional file 1"', "---", "",
-           "Supplementary figures S1–S7 and tables S1–S3 for: *EffectorHunt: staged,",
+           "Supplementary figures S1–S8 and tables S1–S3 for: *EffectorHunt: staged,",
            "independently validated prediction of oomycete effector classes from",
            "genome assemblies*. Deepbendu Das, [[co-author]], Sucheta Tripathy.", "",
            "# Supplementary figures", ""]

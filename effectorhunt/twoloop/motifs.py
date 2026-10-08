@@ -34,7 +34,7 @@ The old form `{regex, window}` still means exactly what it always meant, so
 libraries built before 0.8.0 are reproducible from their manifests.
 
 WHY ANCHORING EXISTS, measured on 212 curated RxLRs vs 41,480 background
-proteins (FINDINGS_twoloop.md, 2026-09-21). Enrichment = recall/background-rate:
+proteins (docs/FINDINGS_twoloop.md, 2026-09-21). Enrichment = recall/background-rate:
 
     plain window 1-60,  no anchor      58.5% recall,  4.6% bg    12.8x
     cleavage-anchored, within 40       52.8% recall,  0.5% bg   106x

@@ -162,12 +162,41 @@ def panel_topology(ax):
     ax.set_title("a", loc="left", fontweight="bold", fontsize=11)
 
 
+ROC_DIR = REPO / "data" / "benchmark" / "predictions"
+N_POS, N_BG = 212, 2000
+
+
+def roc_curve(fname):
+    """(bg calls, tp) per threshold from scripts/roc_curve_check.py output."""
+    pts = []
+    for line in open(ROC_DIR / fname):
+        f = line.rstrip("\n").split("\t")
+        if f[0] == "threshold" or f[0] == "-inf":
+            continue
+        pts.append((int(f[2]), int(f[1])))
+    return pts
+
+
 def panel_benchmark(ax, rows):
+    """Sensitivity against background FP rate. The two class-agnostic tools
+    output a probability, so each is drawn as a curve over its own score, with
+    a hollow symbol where it makes as many background calls as EffectorHunt.
+    EffectorHunt has no single score to sweep and is a point."""
     tools = [("EffectorO", C_EO, "o", "EffectorO"),
              ("EffectorP", C_EP, "s", "EffectorP 3.0"),
              ("EffectorHunt", C_EH, "*", "EffectorHunt"),
              ("effectR_hmm", C_ER, "^", "effectR regex+HMM"),
              ("effectR_regex", C_ER, "v", "effectR regex")]
+    eh_bg = round(one(rows, section="benchmark", metric="background_fp",
+                      group="EffectorHunt", subgroup="full212") * N_BG / 100)
+    matched = {}
+    for key, col, fname in (("EffectorO", C_EO, "effectoro_roc.tsv"),
+                            ("EffectorP", C_EP, "effectorp_roc.tsv")):
+        pts = roc_curve(fname)
+        ax.plot([100 * b / N_BG for b, _ in pts], [100 * t / N_POS for _, t in pts],
+                color=col, linewidth=1.0, drawstyle="steps-post", zorder=2)
+        tp = max(t for b, t in pts if b <= eh_bg)
+        matched[key] = (100 * eh_bg / N_BG, 100 * tp / N_POS)
     for key, col, mk, lab in tools:
         x = one(rows, section="benchmark", metric="background_fp",
                 group=key, subgroup="full212")
@@ -175,15 +204,27 @@ def panel_benchmark(ax, rows):
                 group=key, subgroup="full212")
         big = key == "EffectorHunt"
         ax.scatter(x, y, s=230 if big else 55, marker=mk, color=col,
-                   edgecolor="black", linewidth=0.6, zorder=4 if big else 3,
+                   edgecolor="black", linewidth=0.6, zorder=5 if big else 4,
                    label=lab)
+    # same tool, threshold raised until it makes no more background calls
+    # than EffectorHunt: hollow symbol on its own curve
+    for (key, col, mk, lab), (dx, dy) in zip(tools[:2], ((16, 41), (16, 34))):
+        mx, my = matched[key]
+        ax.scatter(mx, my, s=40, marker=mk, facecolor="white", edgecolor=col,
+                   linewidth=1.3, zorder=5)
+        # leader drawn as a plain line so the figure check sees only the text box
+        ax.plot([mx + 0.9, dx - 0.4], [my, dy], color=C_GREY, linewidth=0.6, zorder=3)
+        ax.text(dx, dy, f"{lab}: {my:.1f}%", fontsize=6.4, color="#41505c",
+                va="center", ha="left")
+    ax.text(16, 49, f"at EffectorHunt's background\nrate ({eh_bg}/{N_BG:,} calls):",
+            fontsize=6.4, color="#41505c", va="center", ha="left", linespacing=1.2)
     ax.set_xlabel("background false positives (%)")
     ax.set_ylabel("sensitivity, 212 curated RxLRs (%)")
-    ax.set_xlim(-2.5, 42); ax.set_ylim(22, 102)
+    ax.set_xlim(-2.5, 42); ax.set_ylim(0, 102)
     ax.grid(alpha=0.18, linewidth=0.5)
     ax.set_axisbelow(True)
-    ax.legend(loc="center right", frameon=False, handletextpad=0.3,
-              borderpad=0.2, labelspacing=0.45)
+    ax.legend(loc="lower right", frameon=False,
+              handletextpad=0.3, borderpad=0.2, labelspacing=0.45)
     ax.annotate("better", xy=(1.5, 96), xytext=(11, 99),
                 fontsize=6.5, color=C_GREY, va="center",
                 arrowprops=dict(arrowstyle="-|>", color=C_GREY, lw=0.8))
@@ -217,7 +258,7 @@ def panel_calibration(ax, rows):
     # Threshold goes in the tick label: a label drawn inside the bar collides
     # with the value label whenever the bar is short (PF16810 at GA is 2%).
     ax.set_xticks(xs)
-    ax.set_xticklabels([f"{i[0]}\n{i[2]}" for i in items], fontsize=6.2)
+    ax.set_xticklabels([f"{i[0]}\n{i[2]}" for i in items], fontsize=6.0)
     ax.set_ylabel("recall on held-out set (%)")
     # Headroom above the tallest bar reserved for the group labels, so no
     # annotation can land on a bar. The previous version placed a note at
@@ -452,8 +493,8 @@ def fig2(rows, out):
 # ================================================== Figure 3: validation
 def fig3(rows, out):
     """Validation: benchmark, calibration, scale, input type."""
-    fig = plt.figure(figsize=(7.2, 7.6), layout="constrained")
-    gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 1.0])
+    fig = plt.figure(figsize=(6.69, 7.6), layout="constrained")   # 170 mm: BMC full width
+    gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 1.0], width_ratios=[0.88, 1.12])
 
     panel_benchmark(fig.add_subplot(gs[0, 0]), rows)
     panel_calibration(fig.add_subplot(gs[0, 1]), rows)

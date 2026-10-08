@@ -1,5 +1,5 @@
 #	EffectorHunt measured results. Single source of truth for manuscript and figures.
-#	Every row traces to a logged run; see FINDINGS.md for the pointer.
+#	Every row traces to a logged run; see docs/FINDINGS.md for the pointer.
 #	Edit here, regenerate figures, update the manuscript. Do not hand-copy numbers.
 section	metric	group	subgroup	value	unit	note
 calibration	recall	WY	heldout_blactucae_n39	89.7	pct	35/39 at the shipped E<=1e-5 in a 2,429-sequence calibration database; WY retrained without H. arabidopsidis and P. viticola (928 training seqs)
@@ -38,11 +38,11 @@ benchmark	decoy_fp	EffectorP	full212	87.3	pct	1850/2120; equals its recall exact
 benchmark	decoy_fp	EffectorHunt	full212	0.0	pct	0/2120
 benchmark	decoy_fp	effectR_hmm	full212	0.1	pct	3/2120
 benchmark	decoy_fp	effectR_regex	full212	0.1	pct	3/2120
-benchmark	background_fp	EffectorO	full212	24.6	pct	493/2000
-benchmark	background_fp	EffectorP	full212	35.8	pct	716/2000
+benchmark	background_fp	EffectorO	full212	24.65	pct	493/2000
+benchmark	background_fp	EffectorP	full212	35.80	pct	716/2000
 benchmark	background_fp	EffectorHunt	full212	2.55	pct	51/2000
-benchmark	background_fp	effectR_hmm	full212	1.6	pct	31/2000
-benchmark	background_fp	effectR_regex	full212	0.8	pct	16/2000
+benchmark	background_fp	effectR_hmm	full212	1.55	pct	31/2000
+benchmark	background_fp	effectR_regex	full212	0.80	pct	16/2000
 benchmark	sensitivity	EffectorO	leakfree146	84.9	pct	124/146
 benchmark	sensitivity	EffectorP	leakfree146	83.6	pct	122/146
 benchmark	sensitivity	EffectorHunt	leakfree146	65.8	pct	96/146

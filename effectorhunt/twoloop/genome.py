@@ -37,7 +37,7 @@ CLASS_DEFAULTS = dict(iterate=True, max_iterations=10, cdhit_c=0.9, min_cluster_
                       # more bad things, so the gate buys specificity, while a
                       # reported call costs only a line in a TSV. For RXLR the
                       # difference is worth 6.6 points of union recall
-                      # (FINDINGS_twoloop.md). None = report the gate rule only.
+                      # (docs/FINDINGS_twoloop.md). None = report the gate rule only.
                       report_motif=None,
                       # None = off. The library loop has always had this brake;
                       # discovery did not, so slow creep (a handful of recruits a

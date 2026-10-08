@@ -1,5 +1,13 @@
 # WY_domain.hmm — provenance and validation
 
+> **Note (2026-10-07).** This file describes the WY model as first built (round r3 on 1,488
+> sequences from 13 genomes). That model included *H. arabidopsidis* and *P. viticola*
+> sequences and was replaced on 2026-09-28 by a retrain on 928 proteins from 11 species with
+> both benchmark species excluded (`scripts/retrain_wy_clean.sh`; manuscript Table 1). The old
+> model is kept, unshipped, as `data/superseded/WY_domain_pre_retrain.hmm`. The labelling,
+> seeding and refinement procedure below is unchanged; the validation table is for the old model.
+
+
 **What it is:** a profile HMM for the oomycete WY domain, the three-helix
 alpha-helical fold found in the C-terminal effector domain of cytoplasmic
 oomycete effectors (Boutemy et al. 2011, PLOS Pathog 7:e1002400). Not to be

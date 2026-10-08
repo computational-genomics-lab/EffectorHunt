@@ -45,7 +45,7 @@ classes:
     library: models/rxlr_v1.3.hmmlib
     manifest: models/rxlr_v1.3.manifest.json
     # CLEAVAGE-ANCHORED, not a plain window. MEASURED on 212 curated RxLRs vs
-    # 41,480 background proteins (FINDINGS_twoloop.md). Enrichment =
+    # 41,480 background proteins (docs/FINDINGS_twoloop.md). Enrichment =
     # recall / background-rate:
     #
     # Background = 41,268 = the pool with the 212 curated positives REMOVED. An
@@ -251,7 +251,7 @@ classes:
       aligner: mafft
 
   # -----------------------------------------------------------------------
-  # MEASURED 2026-09-21 (FINDINGS_twoloop.md): the iterated library crn_v1.0
+  # MEASURED 2026-09-21 (docs/FINDINGS_twoloop.md): the iterated library crn_v1.0
   # gives NO recall advantage here and costs precision. On 167 held-out curated
   # CRNs, at PF20147's gathering cutoff of 24.6 bits:
   #
@@ -306,7 +306,7 @@ classes:
   # WY stays single-pass until it has a seed set and a benchmark. It has no
   # string motif, so with iterate: true recruitment would rest on the profile
   # and the decoy guard alone - that is the configuration that produced the
-  # 166 -> 191 non-converging creep recorded in TWOLOOP.md.
+  # 166 -> 191 non-converging creep recorded in docs/TWOLOOP.md.
   WY:
     library: models/WY_domain.hmm      # IN-HOUSE model. See models/WY_domain.provenance.md
     motif: null

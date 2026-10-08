@@ -8,7 +8,7 @@
 # that library's training set and counts how many have a near-identical match.
 # A non-zero count is not automatically fatal - homology between a training set
 # and a benchmark can be real biology - but it must be REPORTED per sequence in
-# VALIDATION.md, never absorbed into a recall figure.
+# docs/VALIDATION.md, never absorbed into a recall figure.
 #
 # Env overrides: EH, VAL, EVALUE, THREADS
 set -uo pipefail
@@ -68,5 +68,5 @@ check "pcin mega_test"             "$CR" "$VAL/crn/pcin/mega_test.faa"
 
 echo
 echo "  Any non-zero count: open <workdir>/leak.tbl, list the pairs in"
-echo "  VALIDATION.md, and either drop those truth sequences before quoting"
+echo "  docs/VALIDATION.md, and either drop those truth sequences before quoting"
 echo "  recall or report the figure both ways."

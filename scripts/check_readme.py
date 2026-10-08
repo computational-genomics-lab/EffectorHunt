@@ -84,10 +84,10 @@ def main() -> int:
                     bad.append(f"class {cl} not registered   ({c[:70]})")
                 i += 1
     for f in set(re.findall(r"\]\(([A-Za-z0-9_./-]+\.md)\)", README)) | \
-            set(re.findall(r"`((?:scripts|config|paper|data)/[A-Za-z0-9_./-]+)`", README)):
+            set(re.findall(r"`((?:scripts|config|paper|data|docs|analyses|models)/[A-Za-z0-9_./-]+)`", README)):
         if not (REPO / f).exists():
             bad.append(f"README names {f}, which does not exist")
-    for name in ("VALIDATION.md", "PREREQUISITES.md", "MIGRATION.md"):
+    for name in ("docs/VALIDATION.md", "PREREQUISITES.md", "docs/MIGRATION.md"):
         if name in README and not (REPO / name).exists():
             bad.append(f"README names {name}, which does not exist")
     print(f"checked {len(cmds)} commands across {len(helps)} subcommands")

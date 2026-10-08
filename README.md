@@ -169,7 +169,31 @@ python3 scripts/make_figures.py           # all figures from the data files
 bash paper/build_bmc.sh                   # manuscript, Additional file 1 and figures
 ```
 
-`VALIDATION.md` documents each calibration and holdout, including the designs that failed. The benchmark sequences, the curated validation sets and each model's training data are distributed so that leakage can be checked by anyone: no benchmark positive is within 90% identity of any EffectorHunt training sequence.
+The ROC-space comparison (Fig. 3a, Additional file 1 Fig. S8) uses each comparator's own probabilities. `scripts/roc_curve_check.py` builds the curves in `data/benchmark/predictions/effector{o,p}_roc.tsv` only after reproducing that tool's shipped calls, and `scripts/roc_space_figure.py` refuses to draw unless Table 2 and the matched-rate recalls (75 and 35 of 212 at 51 background calls) are reproduced.
+
+Profile iteration is off by default (`--iterate 1`). The test behind that decision, iteration to convergence on every shipped model with pass criteria fixed in advance, is in `analyses/iteration_test/` (see its `README.txt`); no model passed.
+
+`docs/VALIDATION.md` documents each calibration and holdout, including the designs that failed. The benchmark sequences, the curated validation sets and each model's training data are distributed so that leakage can be checked by anyone: no benchmark positive is within 90% identity of any EffectorHunt training sequence.
+
+---
+
+## Repository layout
+
+| path | contents |
+|---|---|
+| `effectorhunt/` | the package: pipeline stages, motif engine, HMM search, two-loop engine (`twoloop/`) |
+| `config/` | `models.yaml` (shipped HMM registry with calibration notes), `motifs.yaml`, example machine configs |
+| `models/` | shipped profile HMMs and their provenance |
+| `models.yaml`, `models.pilot.yaml` | two-loop (library build) class registries |
+| `data/` | benchmark sets and call lists, validation sets, seeds, `results_summary.tsv` (every number in the paper) |
+| `scripts/` | figure, benchmark and verification scripts; `scripts/patches/` holds one-off manuscript and config patches, kept as an audit trail (already applied; do not rerun) |
+| `analyses/iteration_test/` | iterate-to-convergence test of every shipped model (manuscript, "Iterative recruitment does not improve the models") |
+| `validation/` | end-to-end validation runners |
+| `paper/` | manuscript source (`EffectorHunt_manuscript.md`), BMC build (`build_bmc.sh`, `to_bmc.py`), figure sources (`paper/figures/`; the two-loop Fig. 2 is drawn outside matplotlib and kept in `paper/figures/frozen/`) |
+| `docs/` | runbook, validation and benchmark protocols, two-loop design, findings logs, data locations, migration notes |
+| `tests/` | pytest suite with recorded tool outputs |
+
+Generated output (the BMC build in paper/bmc and the stand-alone ROC figure in paper/figures/roc_space) and run logs are not tracked.
 
 ---
 
@@ -186,7 +210,7 @@ Parsers for every external tool are tested against recorded outputs, so the suit
 
 ## Coming from the Snakemake workflow?
 
-Read [MIGRATION.md](MIGRATION.md). Two defects in `mult_effector_motif_prediction_user_io` change results: the TM filter kept transmembrane proteins instead of removing them, and HMM hits were scraped from `hmmsearch`'s human-readable report. Both are documented with fixes.
+Read [docs/MIGRATION.md](docs/MIGRATION.md). Two defects in `mult_effector_motif_prediction_user_io` change results: the TM filter kept transmembrane proteins instead of removing them, and HMM hits were scraped from `hmmsearch`'s human-readable report. Both are documented with fixes.
 
 ---
 

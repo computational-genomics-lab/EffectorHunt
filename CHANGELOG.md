@@ -5,6 +5,15 @@ not match the top entry here, that copy is not on the latest commit (`git pull`)
 
 ---
 
+## Unreleased - repository layout and ROC-space comparison (2026-10-07)
+
+| area | change |
+|---|---|
+| layout | research and process notes moved to `docs/`; the iteration test to `analyses/iteration_test/`; one-off patch scripts to `scripts/patches/`; the frozen two-loop Fig. 2 to `paper/figures/frozen/`. Backup files (`*.pre_*`, `*.bak_*`) are ignored |
+| benchmark | comparator curves from each tool's own probability (`scripts/roc_curve_check.py`, `data/benchmark/predictions/effector{o,p}_roc.tsv`); at EffectorHunt's background rate (51/2,000) EffectorO recovers 75/212 and EffectorP 3.0 35/212, against 155/212 |
+| figures | Fig. 3a draws those curves; the two-panel ROC-space figure is Additional file 1, Fig. S8, in the main-figure colours. Fig. 3 is 170 mm wide (BMC full width) |
+| manuscript | matched-rate result in Results and abstract; Table 2 background rates to two decimals; WY label provenance (Wood 2020 labels came from an effectR-built HMM); w/Y recovery difference stated as not significant; iteration paragraph and Discussion separate the in-sample WY gain from the held-out test |
+
 ## 0.8.0 — calibrated release for the BMC Bioinformatics submission
 
 | area | change |

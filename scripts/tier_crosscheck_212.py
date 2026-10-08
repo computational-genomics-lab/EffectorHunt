@@ -10,7 +10,7 @@ w/Y-motif columns) and the EffectorHunt benchmark call lists:
   old  the same file at commit bff37cc               (previous WY, 159/212)
 
 Harness checks (properties of the curated table, independent of any model):
-tiers 25 / 68 / 36 and 60 sequences with a w/Y annotation, as in VALIDATION.md.
+tiers 25 / 68 / 36 and 60 sequences with a w/Y annotation, as in docs/VALIDATION.md.
 """
 from __future__ import annotations
 
