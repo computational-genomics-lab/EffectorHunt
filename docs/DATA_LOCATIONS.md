@@ -27,7 +27,7 @@ Excluded for size or licensing. Back these up independently of git.
 | `~/bench/eh*`, `~/eh_*` | run directories, GB-scale | yes — rerun, summaries are in `data/genomes/` |
 | `~/*/all_orfs.faa` | 100s of MB per genome | yes — rerun `getorf` |
 | `~/assemblies/*.fna` | large; public under accession | yes — `datasets download` |
-| `~/Pcapsici_LT1534_v11/` etc. | NCBI download packages | yes — accessions in `data/genomes/` and manuscript 3.7.2 |
+| `~/genomes/oomycetes/<name>/` (+ .zip) | NCBI download packages | yes — accessions in `data/genomes/` and manuscript 3.7.2 |
 | `~/Bremia-lactucae-WY-effector-characterization/` | external repository | yes — clone from github.com/kelseywood |
 | `~/oomycete-effector-prediction/` | EffectorO, external | yes — clone from github.com/mjnur |
 | `~/hm_models/` | historical model-building workspace | **PARTIAL — see below** |
