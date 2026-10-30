@@ -43,13 +43,12 @@ directory also contains intermediate clustering rounds
 anything in git.
 
 A 2025 clustering run there already destroyed one training file by reusing the
-name `clustered_CRN`. **Take a compressed archive of `~/hm_models/` and store
-it off this server.**
-
-```bash
-tar czf ~/hm_models_$(date +%Y%m%d).tar.gz -C ~ hm_models
-ls -lh ~/hm_models_*.tar.gz
-```
+name `clustered_CRN`. **Archived 2026-10-29, verified (file counts + gzip test + SHA256):**
+`~/eh_archive_superseded/hm_models_20261029/` = `core.tar.gz` (3.1 G, all files except
+hmmsearch `.out`) + `out.tar.gz` (17 G, 78,329 `.out` files) + `SHA256SUMS`.
+Off-server copy: `D:\EH_offsite\hm_models_20261029\` (lab PC).
+The `.out` files were then deleted from `~/hm_models/` (153 G -> 30 G remaining);
+restore with `tar xzf out.tar.gz -C ~`. The 2026-08-10 tarball was truncated and deleted.
 
 ## Genome accessions used
 
