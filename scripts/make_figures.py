@@ -520,33 +520,47 @@ def fig3(rows, out):
     ax.text(0.5, 0.06, "identical models, thresholds and input sequences",
             transform=ax.transAxes, ha="center", fontsize=6.2, color=C_GREY)
 
-    # -- d: input type -----------------------------------------------------
+    # -- d: published counts, ORF vs proteome --------------------------------
     ax = fig.add_subplot(gs[1, 1])
-    keys = ["P_sojae_proteome", "P_capsici_orfs", "P_infestans_orfs",
-            "P_ramorum_2006_orfs"]
-    labs = ["P. sojae\nproteome", "P. capsici\nORFs",
-            "P. infestans\nORFs", "P. ramorum\nORFs"]
-    pub = {"P_sojae_proteome": 396, "P_capsici_orfs": 357,   # Jiang 2008; Lamour 2012
-           "P_infestans_orfs": 563, "P_ramorum_2006_orfs": 374}  # Haas 2009; Jiang 2008
-    dif = [100 * (one(rows, section="inputtype", metric="rxlr", group=k)
-                  - pub[k]) / pub[k] for k in keys]
-    cols = [C_EH if "proteome" in k else C_GREY for k in keys]
+
+    def _get(**kw):
+        try:
+            return one(rows, **kw)
+        except Exception:
+            return None
+    gens = [("P_sojae", "P. sojae"), ("P_ramorum_v1", "P. ramorum\nPr-102 v1"),
+            ("P_ramorum_v3", "P. ramorum\nPr-102 v3"),
+            ("P_infestans_1306", "P. infestans\n1306\u2021"),
+            ("P_capsici_v11", "P. capsici\nLT1534")]
+    w = 0.38
+    for i, (g, _) in enumerate(gens):
+        pub = one(rows, section="published2026", metric="rxlr", group=g)
+        for off, inp, col, hatch in ((-w / 2, "orfs", C_GREY, None),
+                                     (w / 2, "proteome", C_EH, "///")):
+            v = _get(section="genomes2026", metric="rxlr", group=f"{g}_{inp}")
+            if v is None:
+                continue
+            d = 100 * (v - pub) / pub
+            ax.bar(i + off, d, width=w, color=col, hatch=hatch, edgecolor="black",
+                   linewidth=0.5)
+            ax.annotate(f"{d:+.0f}%", (i + off, d), textcoords="offset points",
+                        xytext=(0, 3 if d >= 0 else -9), ha="center", fontsize=6.2,
+                        fontweight="bold")
     ax.axhline(0, color="black", linewidth=0.9)
-    ax.bar(range(4), dif, color=cols, edgecolor="black", linewidth=0.5,
-           width=0.6)
-    for i, d in enumerate(dif):
-        ax.annotate(f"{d:+.0f}%", (i, d), textcoords="offset points",
-                    xytext=(0, 5 if d >= 0 else -12), ha="center",
-                    fontsize=7.5, fontweight="bold")
-    ax.set_xticks(range(4))
-    ax.set_xticklabels(labs, fontsize=6.2)
+    ax.set_xticks(range(len(gens)))
+    ax.set_xticklabels([l.replace("\n", " ") for _, l in gens], fontsize=6.0,
+                       style="italic", rotation=30, ha="right")
     ax.set_ylabel("difference from published RxLR count (%)")
-    ax.set_ylim(-30, 30)
+    ax.set_ylim(-85, 35)
     ax.grid(axis="y", alpha=0.18, linewidth=0.5); ax.set_axisbelow(True)
     ax.set_title("d", loc="left", fontweight="bold", fontsize=11)
-    ax.text(0.5, 0.95, "proteome input undercounts; ORF input scatters",
-            transform=ax.transAxes, ha="center", va="top", fontsize=6.2,
-            color=C_GREY)
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(facecolor=C_GREY, edgecolor="black", label="six-frame ORFs"),
+                       Patch(facecolor=C_EH, edgecolor="black", hatch="///",
+                             label="annotated proteome")],
+              frameon=False, fontsize=6.0, loc="lower left")
+    ax.text(0.5, 0.98, "ORF counts track published scans;\nproteome counts track the annotation",
+            transform=ax.transAxes, ha="center", va="top", fontsize=6.0, color=C_GREY)
 
     save(fig, out, "figure3_validation")
 
@@ -571,45 +585,38 @@ def figS1(rows, out):
 
 
 def figS2(rows, out):
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.2, 3.2), layout="constrained")
-    keys = ["P_sojae_proteome", "P_ramorum_NA1_proteome", "P_capsici_orfs",
-            "P_ramorum_2006_orfs", "P_infestans_orfs", "P_sorghi_orfs"]
-    labs = ["P. sojae\nproteome", "P. ramorum NA1\nproteome",
-            "P. capsici\nORFs", "P. ramorum 2006\nORFs",
-            "P. infestans\nORFs", "P. sorghi\nORFs"]
-    cols = [C_EH, C_EH, C_GREY, C_GREY, C_GREY, C_GREY]
-
-    frac = [one(rows, section="inputtype", metric="secretome_frac", group=k)
-            for k in keys]
-    a1.axhspan(5, 10, color="#dbe7ef", zorder=0)
-    a1.bar(range(6), frac, color=cols, edgecolor="black", linewidth=0.5)
-    a1.set_xticks(range(6))
-    a1.set_xticklabels(labs, rotation=40, ha="right", fontsize=6)
-    a1.set_ylabel("secretome (% of sequences)")
+    """Input type on the same assembly: secretome fraction (a) and the ratio of
+    RxLR candidates from six-frame ORFs to those from the annotated proteome (b),
+    for the seven assemblies with a public annotation (Table 4 of the source)."""
+    gens = [("P_ramorum_v1", "P. ramorum Pr-102 v1"), ("P_ramorum_v3", "P. ramorum Pr-102 v3"),
+            ("P_sojae", "P. sojae P6497"), ("P_agathidicida_chr", "P. agathidicida 3770"),
+            ("P_capsici_pcap41", "P. capsici Pcap_4.1"), ("P_infestans_1306", "P. infestans 1306"),
+            ("P_sorghi", "P. sorghi P6")]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(6.6, 3.0), layout="constrained")
+    x = range(len(gens)); w = 0.38
+    fo = [one(rows, section="genomes2026", metric="secretome_frac", group=f"{g}_orfs") for g, _ in gens]
+    fp = [one(rows, section="genomes2026", metric="secretome_frac", group=f"{g}_proteome") for g, _ in gens]
+    a1.bar([i - w / 2 for i in x], fo, w, color=C_GREY, edgecolor="black", linewidth=0.5, label="six-frame ORFs")
+    a1.bar([i + w / 2 for i in x], fp, w, color=C_EH, hatch="///", edgecolor="black", linewidth=0.5,
+           label="annotated proteome")
+    a1.set_xticks(list(x)); a1.set_xticklabels([l for _, l in gens], rotation=40, ha="right",
+                                               fontsize=6, style="italic")
+    a1.set_ylabel("secretome (% of input sequences)")
     a1.set_title("a  spurious ORFs dilute the secretome", loc="left", fontsize=8)
-    a1.text(0.97, 0.93, "expected range\nfor a real proteome",
-            transform=a1.transAxes, ha="right", va="top", fontsize=6,
-            color=C_GREY)
-
-    pub = {"P_sojae_proteome": 396, "P_capsici_orfs": 357,   # Jiang 2008; Lamour 2012
-           "P_ramorum_2006_orfs": 374, "P_infestans_orfs": 563}  # Jiang 2008; Haas 2009
-    ks = [k for k in keys if k in pub]
-    dif = [100 * (one(rows, section="inputtype", metric="rxlr", group=k)
-                  - pub[k]) / pub[k] for k in ks]
-    a2.axhline(0, color="black", linewidth=0.8)
-    a2.bar(range(len(ks)), dif,
-           color=[C_EH if "proteome" in k else C_GREY for k in ks],
-           edgecolor="black", linewidth=0.5)
-    for i, d in enumerate(dif):
-        a2.annotate(f"{d:+.0f}%", (i, d), textcoords="offset points",
-                    xytext=(0, 4 if d >= 0 else -11), ha="center", fontsize=7)
-    a2.set_xticks(range(len(ks)))
-    a2.set_xticklabels([l for l, k in zip(labs, keys) if k in pub],
-                       rotation=40, ha="right", fontsize=6)
-    a2.set_ylabel("difference from published RxLR count (%)")
-    a2.set_ylim(-30, 30)
-    a2.set_title("b  proteome input undercounts published scans", loc="left",
-                 fontsize=8)
+    a1.set_ylim(0, max(fp) * 1.3)
+    a1.legend(frameon=False, fontsize=6, loc="upper center", ncol=2)
+    ratio = [one(rows, section="genomes2026", metric="rxlr", group=f"{g}_orfs")
+             / one(rows, section="genomes2026", metric="rxlr", group=f"{g}_proteome") for g, _ in gens]
+    a2.bar(list(x), ratio, 0.6, color=C_EH, edgecolor="black", linewidth=0.5)
+    a2.axhline(1, color="black", linewidth=0.8, linestyle="--")
+    for i, r in enumerate(ratio):
+        a2.annotate(f"{r:.2f}", (i, r), textcoords="offset points", xytext=(0, 3),
+                    ha="center", fontsize=6.5)
+    a2.set_xticks(list(x)); a2.set_xticklabels([l for _, l in gens], rotation=40, ha="right",
+                                               fontsize=6, style="italic")
+    a2.set_ylabel("RxLR candidates, ORFs / proteome")
+    a2.set_ylim(0, max(ratio) * 1.15)
+    a2.set_title("b  ORF input finds more RxLRs on every assembly", loc="left", fontsize=8)
     save(fig, out, "figureS2_input_type")
 
 
@@ -676,24 +683,24 @@ def figS4(rows, out):
 
 
 def figS5(rows, out):
-    """Class counts across eight genomes, one pipeline, one threshold set."""
-    order = ["P_sojae", "P_ramorum_NA1", "P_capsici", "P_ramorum_2006",
-             "P_agathidicida", "P_melonis", "P_infestans", "P_sorghi"]
-    fig, ax = plt.subplots(figsize=(7.2, 3.4), layout="constrained")
+    """RXLR, CRN and WY counts for the eight assemblies of the source Table 3,
+    six-frame ORF input, one pipeline, one threshold set; ordered by ORF count."""
+    gens = [("P_agathidicida_v2", "P. agathidicida NZFS3770"), ("P_capsici_v11", "P. capsici LT1534"),
+            ("P_ramorum_v1", "P. ramorum Pr-102 v1"), ("P_ramorum_v3", "P. ramorum Pr-102 v3"),
+            ("P_melonis", "P. melonis"), ("P_sojae", "P. sojae P6497"),
+            ("P_infestans_1306", "P. infestans 1306"), ("P_sorghi", "P. sorghi P6")]
+    fig, ax = plt.subplots(figsize=(6.6, 3.2), layout="constrained")
     w = 0.27
-    for k, (cls, col) in enumerate([("RXLR", C_EH), ("CRN", C_EP),
-                                    ("WY", C_EO)]):
-        vals = [one(rows, section="species", metric=cls, group=g)
-                for g in order]
-        ax.bar([i + (k - 1) * w for i in range(len(order))], vals, width=w,
-               color=col, edgecolor="black", linewidth=0.4, label=cls)
-    ax.set_xticks(range(len(order)))
-    ax.set_xticklabels([SP[g] for g in order], rotation=35, ha="right",
-                       fontsize=6.5, style="italic")
+    for k, (cls, col) in enumerate([("rxlr", C_EH), ("crn", C_EP), ("wy", C_EO)]):
+        vals = [one(rows, section="genomes2026", metric=cls, group=f"{g}_orfs") for g, _ in gens]
+        ax.bar([i + (k - 1) * w for i in range(len(gens))], vals, width=w,
+               color=col, edgecolor="black", linewidth=0.4, label=cls.upper())
+    ax.set_xticks(range(len(gens)))
+    ax.set_xticklabels([l for _, l in gens], rotation=35, ha="right", fontsize=6.5, style="italic")
     ax.set_ylabel("candidates")
     ax.legend(frameon=False, ncol=3, loc="upper left")
-    ax.set_title("Eight genomes, one pipeline, one calibrated threshold per class "
-                 "(first two are proteome input)", fontsize=7.5)
+    ax.set_title("Eight assemblies, six-frame ORFs, one calibrated threshold per class "
+                 "(ordered by ORF count)", fontsize=7.5)
     save(fig, out, "figureS5_species_counts")
 
 

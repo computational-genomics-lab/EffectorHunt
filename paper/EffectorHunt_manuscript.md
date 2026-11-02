@@ -599,37 +599,46 @@ single-pass.
 ## 3.7 Application to eight genomes
 
 Published effector counts are not comparable between studies. We therefore ran
-eight genomes through one configuration, with the thresholds calibrated in
-Sections 3.2, 3.3 and 3.6, and record the accession and input type for each
-(Table 4, Supplementary Figure S5).
+eight assemblies of seven species through one configuration (version 0.8.0),
+with the thresholds calibrated in Sections 3.2, 3.3 and 3.6, using six-frame
+ORFs of each assembly as input (Table 3, Supplementary Figure S5). Re-running
+the earlier analysis with this version reproduced every count exactly. For the
+seven assemblies with a public annotation, we also ran the annotated proteome
+(Section 3.7.2).
 
-**Table 4.** Eight oomycete genomes under one pipeline and one calibrated
-threshold per class. `CRN` is the class total; `CRN_nterm` is the
-high-confidence subset at bit score 57.5 (Section 3.6). Proteome and ORF counts
-are not directly comparable (Section 3.7.2). Accessions, `RXLR_LIKE` and
-`RXLR_NOEER` counts are in Supplementary Table S1.
+**Table 3.** Eight assemblies, six-frame ORFs, one pipeline and one calibrated
+threshold per class. `CRN` is the union of the three CRN models; the
+high-confidence `CRN_nterm` subset (Section 3.6) lies within it in every genome
+and is listed with the motif-only classes in Supplementary Table S1a. Published
+counts were made with each study's own method (footnotes).
 
-| species | input | sequences | secretome | RXLR | CRN | CRN_nterm | WY |
-|---|---|---|---|---|---|---|---|
-| *P. ramorum* NA1 | proteome | 15,506 | 1,392 | 329 | 42 | 21 | 328 |
-| *P. sojae* P6497 | proteome | 26,489 | 1,966 | 371 | 162 | 56 | 445 |
-| *P. agathidicida* NZFS3770 | ORFs | 237,993 | 6,185 | 212 | 49 | 14 | 221 |
-| *P. capsici* LT1534 | ORFs | 339,835 | 8,429 | 289 | 189 | 79 | 287 |
-| *P. ramorum* Pr-102 | ORFs | 351,658 | 8,377 | 392 | 59 | 24 | 397 |
-| *P. melonis* | ORFs | 412,421 | 9,912 | 382 | 163 | 25 | 402 |
-| *P. infestans* 1306 | ORFs | 1,523,490 | 30,665 | 653 | 351 | 191 | 584 |
-| *P. sorghi* P6 | ORFs | 1,882,961 | 28,479 | 181 | 30 | 12 | 183 |
+| species (assembly) | accession | size (Mb) / sequences | ORFs | secretome | RXLR | CRN | WY | published RxLR | published CRN (+pseudogenes) |
+|---|---|---|---|---|---|---|---|---|---|
+| *P. agathidicida* NZFS3770 (v2) | GCA_001314445.1 | 37.2 / 3,689 | 237,993 | 6,185 | 212 | 49 | 221 | 78 [@guo2020]ᵃ | — |
+| *P. capsici* LT1534 (v11) | GCA_000325885.1 | 56.0 / 10,750 | 339,835 | 8,429 | 289 | 189 | 287 | 357 [@lamour2012]ᵇ | 29 (+70) [@lamour2012]ᵇ |
+| *P. ramorum* Pr-102 (v1, 2006) | GCA_000149735.1 | 66.7 / 2,576 | 351,658 | 8,377 | 392 | 59 | 397 | 374 [@jiang2008]ᶜ | 19 (+42) [@haas2009]ᵈ |
+| *P. ramorum* Pr-102 (v3 principal, 2021) | GCA_020800215.1 | 57.5 / 28 | 362,800 | 8,481 | 383 | 50 | 372 | 374 [@jiang2008]ᶜ† | 19 (+42) [@haas2009]ᵈ† |
+| *P. melonis* | local | 78.8 / 7,449 | 412,421 | 9,912 | 382 | 163 | 402 | — | — |
+| *P. sojae* P6497 | GCF_000149755.1 | 82.6 / 82 | 489,670 | 11,040 | 412 | 207 | 435 | 396 [@jiang2008]ᶜ | 100 (+102) [@haas2009]ᵈ |
+| *P. infestans* 1306 | GCA_026225685.1 | 246.9 / 632 | 1,523,490 | 30,665 | 653 | 351 | 584 | 563 [@haas2009]ᵈ‡ | 196 (+255) [@haas2009]ᵈ‡ |
+| *P. sorghi* P6 | GCA_026184515.1 | 325.3 / 6,744 | 1,882,961 | 28,479 | 181 | 30 | 183 | — | — |
 
-The secretome fraction declines monotonically with sequence count, from 9.0% at
-15.5 K proteins to 1.5% at 1.88 M ORFs — the expected signature of dilution by
-spurious six-frame reading frames (Supplementary Figure S2a).
+ᵃ Gene models of the same assembly; an RxLR was called only when three
+motif-based predictors (the Bhattacharjee, Whisson and Win rules) agreed.
+ᵇ RxLR: all ORFs longer than 210 nt with RXLR at residues 30–60, a SignalP
+score above 0.9 and cleavage before the motif; CRN: BLASTP of 16 *P. infestans*
+CRNs against the JGI gene models, curated for the LFLAK motif and C-terminal
+domain. ᶜ Genome-wide six-frame search. ᵈ CRN genes, with pseudogenes in
+parentheses. † Counted on the v1 assembly of the same isolate. ‡ Counted on
+isolate T30-4.
 
-WY counts track RxLR counts closely across all eight genomes (Pearson *r* =
-0.97 on the values in Table 4), consistent with the WY fold being carried
-within a substantial fraction of the RxLR repertoire rather than forming an
-independent class. The two proteome-based genomes give WY:RXLR ratios of 1.20
-(*P. sojae*) and 1.00 (*P. ramorum* NA1); the ORF-based genomes range from
-0.89 (*P. infestans*) to 1.05 (*P. melonis*).
+Among ORF inputs the secretome fraction falls from 2.6% (238 K ORFs) to 1.5%
+(1.88 M ORFs), the expected signature of dilution by spurious six-frame reading
+frames (Supplementary Figure S2a); annotated proteomes run at 3.6–9.0%
+(Table 4). WY counts track RxLR counts closely (Pearson *r* = 0.99 across
+Table 3; WY:RXLR 0.89–1.06), consistent with the WY fold being carried within
+a substantial fraction of the RxLR repertoire rather than forming an
+independent class.
 
 ### 3.7.1 Recovery of a published catalogue, gene by gene
 
@@ -647,53 +656,87 @@ figures as the evidence that the calibration transfers.
 
 ### 3.7.2 Published counts confound input type, assembly and search method
 
-Comparing RxLR totals against the literature for the three species with
-published figures (Table 3, Supplementary Figure S2):
+Three factors separate our counts from the literature: input type, assembly
+version and the published search method. We measured the first two directly.
 
-**Table 3.** RxLR counts against published figures. Our thresholds, models and
-configuration were identical throughout; the published counts were made with
-their own search methods.
+**Input type.** For every assembly with a public annotation, six-frame ORF
+calling returned more RxLR candidates than the annotated proteome (1.11–4.08×; Table 4, Supplementary Figure S2b), and the gap tracked the annotation rather than the species. The same
+isolate shows this most clearly: *P. ramorum* Pr-102 yields 166 RxLRs from the
+2006 gene models and 329 from the 2021 annotation, but 392 and 383 from
+six-frame ORFs of the two assemblies. Proteome counts therefore measure the
+annotation as much as the genome, consistent with 327 of 755 RxLR-family genes
+having been absent from the automated annotations of *P. sojae* and
+*P. ramorum* [@jiang2008].
 
-| species | accession | input | RxLR | published | difference |
+**Table 4.** Annotated proteome against six-frame ORFs of the same assembly
+(proteome / ORFs). Pr-102 v1: JGI gene models (via Ensembl Protists);
+*P. agathidicida* 3770: chromosome-level assembly GCA_025722995.1 with the
+annotation of Cox *et al.* [@cox2022]; all others: NCBI annotation of the
+accession in Table 3 or listed here.
+
+| genome (annotation) | sequences | secretome | RXLR | CRN | WY |
 |---|---|---|---|---|---|
-| *P. sojae* P6497 | GCF_000149755.1 | proteome | 371 | 396 [@jiang2008] | −6.3% |
-| *P. ramorum* NA1 | GCA_020800215.1 | proteome | 329 | 374 [@jiang2008]† | −12.0% |
-| *P. capsici* LT1534 | GCA_000325885.1 | ORFs | 289 | 357 [@lamour2012] | −19.0% |
-| *P. infestans* 1306 | Pinf1306_UCR1 | ORFs | 653 | 563 [@haas2009]‡ | +16.0% |
-| *P. ramorum* Pr-102 | GCA_000149735.1 | ORFs | 392 | 374 [@jiang2008] | **+4.8%** |
+| *P. ramorum* Pr-102 v1 (2006 gene models) | 15,605 / 351,658 | 1,380 / 8,377 | 166 / 392 | 22 / 59 | 207 / 397 |
+| *P. ramorum* Pr-102 v3 (2021 annotation) | 15,506 / 362,800 | 1,392 / 8,481 | 329 / 383 | 42 / 50 | 328 / 372 |
+| *P. sojae* P6497 | 26,489 / 489,670 | 1,966 / 11,040 | 371 / 412 | 162 / 207 | 445 / 435 |
+| *P. agathidicida* 3770 (chromosome-level) | 16,902 / 359,218 | 1,339 / 8,145 | 202 / 266 | 174 / 228 | 211 / 261 |
+| *P. capsici* LT1534 (Pcap_4.1, GCA_016618375.1) | 23,748 / 566,106 | 1,958 / 12,987 | 304 / 440 | 117 / 283 | 336 / 455 |
+| *P. infestans* 1306 | 19,981 / 1,523,490 | 1,385 / 30,665 | 160 / 653 | 72 / 351 | 239 / 584 |
+| *P. sorghi* P6 | 19,118 / 1,882,961 | 693 / 28,479 | 112 / 181 | 24 / 30 | 193 / 183 |
 
-† The published figure derives from the 2006 Pr-102 assembly; the NA1 row uses
-the 2021 phased assembly of the same isolate, so the comparison spans both
-input type and assembly version. ‡ The published count is for isolate T30-4.
+**Assembly version.** With input type held constant, the assembly mattered
+only where one assembly was fragmented (Table 5). The 2006 and 2021
+*P. ramorum* Pr-102 assemblies give 392 and 383 RxLRs. The 37-Mb short-read
+*P. agathidicida* assembly gives 49 CRN candidates; the 57-Mb chromosome-level
+assembly of the same isolate gives 228, consistent with CRNs residing in
+repeat-rich regions that short-read assemblies lose [@cox2022].
 
-Neither input type reproduces the published counts on its own. Both
-proteome-based counts fall below the published figures (−6.3% and −12.0%), the
-direction expected if gene annotation misses RxLR genes: the published counts
-for these species come from six-frame searches of the genome, in which 327 of
-755 RxLR-family genes were absent from the automated annotation [@jiang2008].
-ORF-based counts fall on both sides (−19.0% to +16.0%). The closest match,
-+4.8%, is the one comparison in which both counts come from six-frame
-translations of the same assembly (*P. ramorum* Pr-102). Differences from
-published counts therefore confound input type, assembly and search method,
-and are not evidence about thresholds.
+**Table 5.** The same isolate on two assemblies, six-frame ORFs.
 
-***P. ramorum* isolates the effect with the species held constant:** 392 RxLR
-from six-frame ORF calling of the 2006 assembly against 329 from the annotated
-proteome of the 2021 phased assembly, a 19% difference from input type and
-assembly version alone.
+| isolate | assemblies | ORFs | RXLR | CRN | WY |
+|---|---|---|---|---|---|
+| *P. ramorum* Pr-102 | v1 2006 (66.7 Mb, 2,576 scaffolds) → v3 principal 2021 (57.5 Mb, 28 scaffolds) | 351,658 → 362,800 | 392 → 383 | 59 → 50 | 397 → 372 |
+| *P. agathidicida* 3770 | v2 (37.2 Mb, 3,689 scaffolds) → chromosome-level (57.0 Mb) | 237,993 → 359,218 | 212 → 266 | 49 → 228 | 221 → 261 |
+| *P. capsici* LT1534 | v11 (56.0 Mb, 10,750 contigs) → Pcap_4.1 (94.2 Mb) | 339,835 → 566,106 | 289 → 440 | 189 → 283 | 287 → 455 |
 
-*P. capsici* is the one species where ORF calling **under**-counts (−19%). The
-likely cause is assembly fragmentation splitting loci below the 90-nt `getorf`
-minimum, but we have not tested this and report it as an outlier rather than
-explaining it.
+**Search method.** Six-frame RxLR counts lie within 5% of the published
+figures for *P. sojae* (+4.0%) and both *P. ramorum* assemblies (+4.8% and
++2.4%; Table 3, Fig. 3d), and CRN counts fall at the top of the published range of genes
+plus pseudogenes (207 against 100–202 for *P. sojae*; 59 against 19–61 for
+*P. ramorum*), as expected when ORF calling also translates pseudogenes. The
+larger differences follow from the published methods. For *P. agathidicida*
+(+172% on the v2 assembly; 266 against 147 [@cox2022] on the chromosome-level
+assembly), the published counts accept an RxLR only when three motif
+predictors agree. For *P. capsici* (−19%), Lamour *et al.* counted every
+secreted ORF with an RXLR at residues 30–60 [@lamour2012]; a comparable
+motif-only rule in EffectorHunt (`RXLR_NOEER`) gives 361 against their 357.
+EffectorHunt's `RXLR` class keeps 212 of these and adds 77 recognised by the
+RxLR-domain HMM alone (289 in all). The 149 it excludes remain listed under
+`RXLR_NOEER` and resemble random secreted ORFs: 32% carry an EffectorP effector
+call, against 39% of all secreted *P. capsici* ORFs, and none carries a WY
+domain.
 
-**Recommendation.** Report the input type with every count, and compare counts
-only within an input type. An annotated proteome gives a conservative catalogue
-but inherits the annotation's omissions: both proteome counts here fall 6–12%
-below published genome-wide scans, and 43% of the RxLR-family genes in one such
-scan were absent from the gene models [@jiang2008]. Six-frame ORF calling
-recovers effectors absent from gene models — notably CRNs (Section 3.1) — at
-the cost of spurious reading frames (Section 3.7.4).
+The same pattern holds in all ten ORF-mode runs (Supplementary Table S1b). An RxLR-domain HMM
+hit places a sequence in `RXLR` by definition, so we judged each group by two
+lines of evidence that do not use that model: EffectorP 3.0 and the WY-domain
+HMM. Retained motif candidates were EffectorP-positive in 84–94% of cases,
+against 31–39% of secreted ORFs; excluded motif-only candidates sat at
+background (22–42%) and carried a WY domain in 0–4% of cases. RxLR calls made
+by the HMM without a canonical-window motif (69–240 per genome) were not
+enriched for EffectorP calls (20–48%), as expected for a predictor that relies
+on N-terminal features, but carried a WY domain in 26–74% of cases, 6–14 times
+the rate among all candidates. *P. sorghi*, the largest and among the most
+fragmented assemblies (325 Mb in 6,744 sequences), is the weakest case: its
+HMM-only calls have the lowest median score (17.5 bits against a cutoff of
+12.5) and WY rate (26%).
+
+**Recommendation.** Report the input type and assembly with every count, and
+compare counts only within an input type. Six-frame ORF calling came within 5%
+of published genome-wide scans where the published method was comparable, and
+was stable across assembly versions of the same isolate; annotated proteomes
+inherit the annotation's omissions, with up to four-fold fewer RxLRs on the
+same assembly. ORF calling recovers effectors absent from gene models — notably
+CRNs (Section 3.1) — at the cost of spurious reading frames (Section 3.7.4).
 
 ### 3.7.3 Runtime is dominated by third-party secretome prediction
 
@@ -727,8 +770,9 @@ marginal difference.
 
 **Sensitivity must be reported with its operating scale, and counts with their
 input type.** The same models and configuration span 86% to 69% purely as a
-function of database size; RxLR counts differ from published figures by
-−19.0% to +16.0%, and annotated proteomes fall 6–12% short of genome-wide scans. A class count
+function of database size; RxLR counts depend on input type: six-frame ORF counts come within 5% of
+published genome-wide scans where the methods are comparable, while annotated
+proteomes return up to four-fold fewer RxLRs on the same assembly. A class count
 quoted without a threshold, a database size and an input type cannot be
 reproduced.
 
@@ -783,9 +827,11 @@ None declared.
 Source code, HMM models, motif registry, curated validation sets and the
 complete benchmark are available at [[repository URL]] and archived at
 [[Zenodo DOI]]. Public genome assemblies are listed with their accessions in
-Table 3 and Supplementary Table S1; the two marked "local" there
-(*P. agathidicida* NZFS3770 and *P. melonis*) are available from the
-corresponding author on request. SignalP, TMHMM and EffectorP require separate
+Table 3 and Supplementary Table S1a. The *P. melonis* assembly, marked
+"local" there, is available from the corresponding author on request. The
+*P. agathidicida* 3770 annotation used in Table 4 is that of Cox *et al.*
+[@cox2022] (Zenodo record 7996430), with two sequence names corrected to the
+GenBank chromosome accessions. SignalP, TMHMM and EffectorP require separate
 registration and are not redistributed.
 
 ---
@@ -812,7 +858,10 @@ and CRN thresholds were set by species holdouts whose recall decays with
 threshold; PF16810 is shown at its Pfam gathering cutoff and relaxed,
 demonstrating that a GA cutoff is not a sensitivity floor. (**c**) Class
 sensitivity against database size, with models, thresholds and input sequences
-held identical. (**d**) Difference from published RxLR counts by input type.
+held identical. (**d**) Difference from the published RxLR count for the same isolate:
+six-frame ORFs (grey) against the annotated proteome (hatched), Table 3.
+*P. agathidicida* is omitted because its published counts required three
+predictors to agree; ‡ published count for isolate T30-4.
 
 **Figure 4.** Benchmark statistics on 212 curated RxLR effectors, 2,000
 background proteins and 2,120 decoys. (**a**) Recovery of each curated effector
@@ -831,7 +880,10 @@ Background rates are upper bounds, so these precisions are lower bounds.
 models and thresholds throughout.
 
 **Supplementary Figure S2.** (**a**) Secretome as a percentage of input
-sequences. (**b**) Difference from published RxLR counts by input type.
+sequences for the seven assemblies with a public annotation: six-frame ORFs
+against the annotated proteome of the same assembly. (**b**) RxLR candidates
+from six-frame ORFs divided by those from the annotated proteome (Table 4);
+the dashed line marks equality.
 
 **Supplementary Figure S3.** Classification time for 4,332 sequences, mean ± SD of three runs.
 effectR's regex and HMM stages run in a single invocation and are timed
@@ -840,8 +892,9 @@ together.
 **Supplementary Figure S4.** Pairwise complementarity: curated effectors found
 by one tool and missed by another.
 
-**Supplementary Figure S5.** RxLR, CRN and WY candidate counts across eight
-genomes under one pipeline and one calibrated threshold per class.
+**Supplementary Figure S5.** RxLR, CRN and WY candidate counts for the
+eight assemblies of Table 3 (six-frame ORFs) under one pipeline and one
+calibrated threshold per class, ordered by ORF count.
 
 **Supplementary Figure S6.** Sensitivity before and after removing the 66
 positives homologous to EffectorO's published 92-sequence positive training
@@ -880,40 +933,63 @@ area under the curve is reported.
 
 # Supplementary tables
 
-**Supplementary Table S1a.** Assemblies and secretome prediction for the eight
-genomes of Table 4. Rows are ordered by input type, then by sequence count.
+**Supplementary Table S1a.** Assemblies, secretome prediction and all
+EffectorHunt classes for every run in Section 3.7 (version 0.8.0). `CRN` is the
+union of the CRN models; `CRN_nterm` and `WY_STRICT` are subsets of `CRN` and
+`WY` in every run. `RXLR_NOEER`, `RXLR_W100` and `RXLR_LIKE` are motif-only
+diagnostic classes, not reported as RxLR calls. EffectorP+ is the EffectorP 3.0
+stage-2 call on the secretome.
 
-| species | accession | input | sequences | secretome | EffectorP+ |
-|---|---|---|---|---|---|
-| *P. ramorum* NA1 | GCA_020800215.1 | proteome | 15,506 | 1,392 | 657 |
-| *P. sojae* P6497 | GCF_000149755.1 | proteome | 26,489 | 1,966 | 1,023 |
-| *P. agathidicida* NZFS3770 | local | ORFs | 237,993 | 6,185 | 2,325 |
-| *P. capsici* LT1534 | GCA_000325885.1 | ORFs | 339,835 | 8,429 | 3,285 |
-| *P. ramorum* Pr-102 | GCA_000149735.1 | ORFs | 351,658 | 8,377 | 2,987 |
-| *P. melonis* | local | ORFs | 412,421 | 9,912 | 3,530 |
-| *P. infestans* 1306 | Pinf1306_UCR1 | ORFs | 1,523,490 | 30,665 | 11,786 |
-| *P. sorghi* P6 | GCA_026184515.1 | ORFs | 1,882,961 | 28,479 | 8,969 |
+| species (assembly) | accession | input | sequences | secretome | EffectorP+ | RXLR | RXLR_LIKE | RXLR_NOEER | RXLR_W100 | CRN | CRN_nterm | WY | WY_STRICT |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| *P. agathidicida* NZFS3770 (v2) | GCA_001314445.1 | ORFs | 237,993 | 6,185 | 2,325 | 212 | 132 | 270 | 357 | 49 | 14 | 221 | 141 |
+| *P. capsici* LT1534 (v11) | GCA_000325885.1 | ORFs | 339,835 | 8,429 | 3,285 | 289 | 211 | 361 | 453 | 189 | 79 | 287 | 152 |
+| *P. ramorum* Pr-102 (v1) | GCA_000149735.1 | ORFs | 351,658 | 8,377 | 2,987 | 392 | 221 | 353 | 478 | 59 | 24 | 397 | 274 |
+| *P. agathidicida* 3770 (chromosome-level) | GCA_025722995.1 | ORFs | 359,218 | 8,145 | 2,815 | 266 | 168 | 323 | 485 | 228 | 172 | 261 | 164 |
+| *P. ramorum* Pr-102 (v3 principal) | GCA_020800215.1 | ORFs | 362,800 | 8,481 | 3,065 | 383 | 224 | 364 | 523 | 50 | 23 | 372 | 259 |
+| *P. melonis* | local | ORFs | 412,421 | 9,912 | 3,530 | 382 | 241 | 439 | 584 | 163 | 25 | 402 | 234 |
+| *P. sojae* P6497 | GCF_000149755.1 | ORFs | 489,670 | 11,040 | 4,017 | 412 | 243 | 484 | 654 | 207 | 82 | 435 | 226 |
+| *P. capsici* LT1534 (Pcap_4.1) | GCA_016618375.1 | ORFs | 566,106 | 12,987 | 4,838 | 440 | 353 | 627 | 785 | 283 | 121 | 455 | 259 |
+| *P. infestans* 1306 | GCA_026225685.1 | ORFs | 1,523,490 | 30,665 | 11,786 | 653 | 434 | 974 | 1,192 | 351 | 191 | 584 | 308 |
+| *P. sorghi* P6 | GCA_026184515.1 | ORFs | 1,882,961 | 28,479 | 8,969 | 181 | 136 | 481 | 648 | 30 | 12 | 183 | 73 |
+| *P. ramorum* Pr-102 (v3 principal) | GCA_020800215.1 | proteome | 15,506 | 1,392 | 657 | 329 | 220 | 250 | 281 | 42 | 21 | 328 | 237 |
+| *P. ramorum* Pr-102 (v1, JGI models) | GCA_000149735.1 | proteome | 15,605 | 1,380 | 507 | 166 | 111 | 130 | 150 | 22 | 17 | 207 | 161 |
+| *P. agathidicida* 3770 (chromosome-level) | GCA_025722995.1 | proteome | 16,902 | 1,339 | 593 | 202 | 170 | 190 | 213 | 174 | 130 | 211 | 147 |
+| *P. sorghi* P6 | GCA_026184515.1 | proteome | 19,118 | 693 | 407 | 112 | 94 | 126 | 137 | 24 | 12 | 193 | 86 |
+| *P. infestans* 1306 | GCA_026225685.1 | proteome | 19,981 | 1,385 | 586 | 160 | 120 | 138 | 166 | 72 | 33 | 239 | 159 |
+| *P. capsici* LT1534 (Pcap_4.1) | GCA_016618375.1 | proteome | 23,748 | 1,958 | 1,016 | 304 | 286 | 320 | 346 | 117 | 39 | 336 | 205 |
+| *P. sojae* P6497 | GCF_000149755.1 | proteome | 26,489 | 1,966 | 1,023 | 371 | 258 | 315 | 357 | 162 | 56 | 445 | 255 |
 
-Assemblies marked "local" were supplied by the authors and are not deposited
-under an accession at the time of writing. `GCA_003956735.1` (*P. ramorum*
-Pr102_V2) was evaluated and excluded: NCBI flags it `is_atypical: genome length
-too large`, consistent with uncollapsed haplotypes, which inflates every count.
+The *P. melonis* assembly was supplied by the authors and matches none of the
+five *P. melonis* assemblies in NCBI; the *P. agathidicida* NZFS3770 and
+*P. infestans* 1306 files used are sequence-identical to the accessions given.
+`GCA_003956735.1` (*P. ramorum* Pr102_V2) was evaluated and excluded: NCBI
+flags it `is_atypical: genome length too large`, consistent with uncollapsed
+haplotypes, which inflates every count.
 
-**Supplementary Table S1b.** Full class breakdown for the same eight genomes,
-in the same row order. `RXLR_LIKE` and `RXLR_NOEER` are motif-only classes with
-no associated HMM; `CRN_nterm` is the calibrated high-confidence subset of
-`CRN`.
+**Supplementary Table S1b.** RxLR evidence by group, six-frame ORFs. Motif-only = `RXLR_NOEER`;
+kept = motif-only candidates also in `RXLR`; HMM-only = `RXLR` calls without a
+canonical-window motif; excluded = motif-only candidates not in `RXLR` (still
+reported under `RXLR_NOEER`). EffectorP and WY rates are the independent
+evidence; an RxLR-domain HMM hit defines membership of `RXLR` and is not used as
+evidence. Background = EffectorP+ / secretome for the genome; "all" = WY rate
+among all candidate rows.
 
-| species | RXLR | RXLR_LIKE | RXLR_NOEER | CRN | CRN_nterm | WY |
-|---|---|---|---|---|---|---|
-| *P. ramorum* NA1 | 329 | 220 | 250 | 42 | 21 | 328 |
-| *P. sojae* P6497 | 371 | 258 | 315 | 162 | 56 | 445 |
-| *P. agathidicida* NZFS3770 | 212 | 132 | 270 | 49 | 14 | 221 |
-| *P. capsici* LT1534 | 289 | 211 | 361 | 189 | 79 | 287 |
-| *P. ramorum* Pr-102 | 392 | 221 | 353 | 59 | 24 | 397 |
-| *P. melonis* | 382 | 241 | 439 | 163 | 25 | 402 |
-| *P. infestans* 1306 | 653 | 434 | 974 | 351 | 191 | 584 |
-| *P. sorghi* P6 | 181 | 136 | 481 | 30 | 12 | 183 |
+| genome | motif-only | kept | HMM-only | excluded | EffectorP+ kept % | EffectorP+ HMM-only % | EffectorP+ excluded % | EffectorP+ background % | WY HMM-only % | WY excluded % | WY all % | median HMM score, HMM-only / kept |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| *P. agathidicida* v2 | 270 | 136 | 76 | 134 | 89.7 | 31.6 | 41.8 | 37.6 | 52.6 | 0.7 | 8.4 | 34.4 / 55.6 |
+| *P. capsici* v11 | 361 | 212 | 77 | 149 | 93.9 | 20.8 | 32.2 | 39.0 | 63.6 | 0.0 | 7.7 | 36.0 / 48.7 |
+| *P. ramorum* Pr-102 v1 | 353 | 212 | 180 | 141 | 88.2 | 43.9 | 30.5 | 35.7 | 70.0 | 3.5 | 11.7 | 41.6 / 68.7 |
+| *P. agathidicida* chromosome-level | 323 | 172 | 94 | 151 | 87.2 | 31.9 | 38.4 | 34.6 | 55.3 | 0.7 | 7.8 | 37.0 / 55.6 |
+| *P. ramorum* Pr-102 v3 | 364 | 219 | 164 | 145 | 91.8 | 48.2 | 29.7 | 36.1 | 73.8 | 2.8 | 10.7 | 43.2 / 73.8 |
+| *P. melonis* | 439 | 237 | 145 | 202 | 89.0 | 24.8 | 41.6 | 35.6 | 57.9 | 1.5 | 9.7 | 34.4 / 51.9 |
+| *P. sojae* P6497 | 484 | 250 | 162 | 234 | 91.2 | 32.7 | 38.0 | 36.4 | 51.9 | 2.1 | 9.2 | 31.3 / 44.8 |
+| *P. capsici* Pcap_4.1 | 627 | 347 | 93 | 280 | 92.8 | 20.4 | 22.1 | 37.3 | 73.1 | 0.0 | 8.1 | 38.3 / 52.0 |
+| *P. infestans* 1306 | 974 | 413 | 240 | 561 | 91.5 | 32.1 | 28.9 | 38.4 | 31.2 | 3.2 | 4.5 | 22.4 / 40.5 |
+| *P. sorghi* P6 | 481 | 112 | 69 | 369 | 83.9 | 31.9 | 29.3 | 31.5 | 26.1 | 4.3 | 1.9 | 17.5 / 32.5 |
+
+Regenerate with `scripts/rxlr_decompose_all.py` and `scripts/genome_class_table.py`
+on `$EH_FINAL/eh_rerun_20261030`.
 
 **Supplementary Table S2.** Per-model CRN comparison on *P. infestans*
 (Section 3.7.1).
@@ -969,7 +1045,7 @@ submission** — it is a working aid, not part of the manuscript.
 | 6 | @tabima2019 | §1 ¶3; §3.5.1; Table 2 | effectR as the only class-aware comparator | not checked; CRAN archival date 2025-06-13 web-verified |
 | 7 | @jiang2008 | §3.7.2; Table 3 | *P. sojae* published RxLR count | YES — read from the PDF: final list 396 *P. sojae*, 374 *P. ramorum*; 385 was an intermediate Avh count |
 | 8 | @tyler2006 | §3.7.2; Table 3 | *P. ramorum* ~282 RxLR | REMOVED — replaced by Jiang 2008 (374, same Pr-102 assembly) |
-| 9 | @stam2013 | §3.7.2; Table 3 | *P. capsici* 357 RxLR | REPLACED by @lamour2012 (stam2013 is a CRN paper); verify 357 in Lamour |
+| 9 | @stam2013 | §3.7.2; Table 3 | *P. capsici* 357 RxLR | REPLACED by @lamour2012 (stam2013 is a CRN paper); 357 verified in Lamour et al. 2012, MPMI 25(10):1350–1360 (ORF-based RxLR rule) |
 | 10 | @midgley2024 | §3.6 (×2); §4 | *P. cinnamomi* CRN set; 85 species-labelled N-terminal training sequences; four-evidence standard for calling a CRN "true" | YES — web-verified, BMC Genomics 25:435 |
 | 11 | @wood2020 | §3.2 | source motif table for WY training labels | not checked |
 | 12 | @eddy2011 | §2.1 | HMMER 3 | not checked (standard) |

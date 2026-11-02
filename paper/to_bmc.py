@@ -224,12 +224,11 @@ ADDITIONAL_FILES = """\
 
 **Additional file 1** (.docx). Supplementary figures and tables.
 Figures S1–S8 and Tables S1a, S1b, S2 and S3: class sensitivity against
-database size (S1), secretome fraction and published-count differences by input
-type (S2), classification runtime (S3), pairwise tool complementarity (S4),
-class counts across eight genomes (S5), the training-set leakage control (S6),
+database size (S1), secretome fraction and RxLR ratio by input type on the same assembly (S2), classification runtime (S3), pairwise tool complementarity (S4),
+class counts across eight assemblies (S5), the training-set leakage control (S6),
 the RxLR window-width sweep (S7), the ROC-space comparison with comparator
-curves (S8), assemblies and full class breakdown for the
-eight genomes (S1a, S1b), per-model CRN comparison on *P. infestans* (S2), and
+curves (S8), assemblies and all class counts for every genome run (S1a), RxLR evidence by
+group (S1b), per-model CRN comparison on *P. infestans* (S2), and
 CRN architecture precision on *P. sorghi* (S3).
 
 """
@@ -276,19 +275,16 @@ def main() -> int:
     body = sub(body, "69% in a 1,882,961-ORF database (Supplementary Figure S1).",
                "69% in a 1,882,961-ORF database (Fig. 3c; Supplementary Figure S1).",
                what="CONTENT §3.4 cite Fig. 3c (was never cited)")
-    body = sub(body, "published figures (Table 3, Supplementary Figure S2):",
-               "published figures (Table 3, Fig. 3d; Supplementary Figure S2):",
-               what="CONTENT §3.7.2 cite Fig. 3d (was never cited)")
     # 2. Figure 1 was never cited in the text; BMC requires every figure cited.
     body = sub(body, "EffectorHunt addresses these three points directly.",
                "EffectorHunt addresses these three points directly (Fig. 1).",
                what="CONTENT Background: cite Fig. 1 (was never cited)")
     # 3. Tables. BMC requires every table numbered, titled and cited in
     #    order. The per-species recall table had no number; it becomes
-    #    Table 3. The eight-genome table stays Table 4, and the published-count
-    #    table (was 3, cited after Table 4) becomes Table 5.
-    body = re.sub(r"\bTable 3\b", "Table 5", body)
-    data_avail = re.sub(r"\bTable 3\b", "Table 5", data_avail)
+    #    Table 3. Source Tables 3-5 (Section 3.7: ORF genomes, input type,
+    #    assembly version) become Tables 4-6.
+    body = re.sub(r"\bTable ([345])\b", lambda m: f"Table {int(m.group(1)) + 1}", body)
+    data_avail = re.sub(r"\bTable ([345])\b", lambda m: f"Table {int(m.group(1)) + 1}", data_avail)
     body = sub(body, "threshold-naive positives. Split by species:\n",
                "threshold-naive positives. Split by species (Table 3):\n\n"
                "**Table 3.** Sensitivity by species on the 212-effector benchmark. "
@@ -297,7 +293,7 @@ def main() -> int:
                what="CONTENT per-species table numbered (Table 3) and cited")
     LOG.append("CONTENT tables renumbered into citation order (old 3 -> 5)")
     # 4. Section cross-references -> BMC has no numbered sections.
-    body = sub(body, "with the thresholds calibrated in\nSections 3.2, 3.3 and 3.6,",
+    body = sub(body, "with the thresholds calibrated in Sections 3.2, 3.3 and 3.6,",
                "with the thresholds calibrated above,",
                what="FORMAT 'Sections 3.2, 3.3 and 3.6' -> 'above'")
 
