@@ -27,12 +27,14 @@ Excluded for size or licensing. Back these up independently of git.
 | `~/bench/eh*`, `~/eh_*` | run directories, GB-scale | yes — rerun, summaries are in `data/genomes/` |
 | `~/*/all_orfs.faa` | 100s of MB per genome | yes — rerun `getorf` |
 | `~/assemblies/*.fna` | large; public under accession | yes — `datasets download` |
-| `~/genomes/oomycetes/<name>/` (+ .zip) | NCBI download packages | yes — accessions in `data/genomes/` and manuscript 3.7.2 |
+| `~/genomes/oomycetes/` | genome store: NCBI packages (+ .zip), `local/` (MD5SUMS, PROVENANCE.tsv), `orfs/` (standalone getorf, MD5SUMS) | yes — accessions below; `local/P_melonis.fa` is the only unpublished file, **back it up** |
+| `~/eh_runs/eh_rerun_20261030/` | 0.8.0 rerun: 10 ORF + 7 proteome runs (manuscript 3.7) | yes — copy in `~/eh_final/eh_rerun_20261030/` (Zenodo) |
+| `~/eh_final/` | Zenodo deposit, 9.3 G | deposit, then it is the archive |
 | `~/Bremia-lactucae-WY-effector-characterization/` | external repository | yes — clone from github.com/kelseywood |
 | `~/oomycete-effector-prediction/` | EffectorO, external | yes — clone from github.com/mjnur |
 | `~/hm_models/` | historical model-building workspace | **PARTIAL — see below** |
 | `~/tools/EffectorP-3.0/`, SignalP, TMHMM | licensed, non-redistributable | yes — re-register |
-| `~/eh-venv/` | virtualenv | yes — `pip install -e .` |
+| `~/eh-venv/` | stale, not a working venv; 0.8.0 runs from `~/.local/bin/effectorhunt` | yes — `pip install -e .` |
 
 ### The one irreplaceable directory
 
@@ -52,16 +54,21 @@ restore with `tar xzf out.tar.gz -C ~`. The 2026-08-10 tarball was truncated and
 
 ## Genome accessions used
 
-| species | accession | input type |
-|---|---|---|
-| *P. sojae* P6497 | GCF_000149755.1 | proteome |
-| *P. ramorum* NA1 (principal haplotype) | GCA_020800215.1 | proteome |
-| *P. capsici* LT1534 | GCA_000325885.1 | ORFs |
-| *P. ramorum* Pr-102 | GCA_000149735.1 | ORFs |
-| *P. sorghi* P6 | GCA_026184515.1 | ORFs |
-| *P. agathidicida* NZFS3770 | (local) | ORFs |
-| *P. melonis* | (local) | ORFs |
-| *P. infestans* 1306 | Pinf1306_UCR1 (local) | ORFs |
+Manuscript Section 3.7 (0.8.0 rerun, `eh_rerun_20261030`). ORF runs use the
+assembly; proteome runs use the annotation of the same assembly.
+
+| species, assembly | accession | ORF run | proteome source |
+|---|---|---|---|
+| *P. agathidicida* NZFS3770 v2 | GCA_001314445.1 (local copy sequence-identical) | yes | none exists |
+| *P. agathidicida* 3770 chromosome-level | GCA_025722995.1 | yes | Cox et al. 2022 GFF (Zenodo 7996430); seqids CP106971.10 -> CP106980.1, Pag3770_9 -> CP106979.1 |
+| *P. capsici* LT1534 v11 | GCA_000325885.1 | yes | JGI Phyca11 only (not run) |
+| *P. capsici* LT1534 Pcap_4.1 | GCA_016618375.1 | yes | NCBI |
+| *P. infestans* 1306 | GCA_026225685.1 (local Pinf1306_UCR1.fna sequence-identical) | yes | NCBI |
+| *P. melonis* | local, unpublished (matches none of 5 NCBI assemblies) | yes | none exists |
+| *P. ramorum* Pr-102 v1 (2006) | GCA_000149735.1 | yes | JGI v1.1 models via Ensembl Protists (ASM14973v1) |
+| *P. ramorum* Pr-102 v3 principal (2021) — formerly labelled "NA1" | GCA_020800215.1 | yes | NCBI |
+| *P. sojae* P6497 | GCF_000149755.1 | yes | NCBI RefSeq |
+| *P. sorghi* P6 | GCA_026184515.1 | yes | NCBI |
 
 Not used: `GCA_003956735.1` (*P. ramorum* Pr102_V2) — NCBI flags it
 `is_atypical: genome length too large`, consistent with uncollapsed haplotypes,

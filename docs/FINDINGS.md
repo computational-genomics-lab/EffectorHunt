@@ -37,20 +37,41 @@ independent of database size; E-values are not.
 
 ## 3. Input type, not threshold choice, explains disagreement with published counts
 
-| species | input | RXLR | published | difference |
-|---|---|---|---|---|
-| *P. sojae* | proteome | 371 | 374 | **−0.8%** |
-| *P. infestans* | ORFs | 653 | 563 | +16% |
-| *P. ramorum* | ORFs | 392 | ~282 | +39% |
+*Rewritten 2026-11-02 from the 0.8.0 rerun (`$EH_FINAL/eh_rerun_20261030`,
+commit 372713e); supersedes the 0.6.0 table, which compared against a
+superseded *P. sojae* figure (374) and Tyler 2006 for *P. ramorum* (~282).
+Manuscript Section 3.7, BMC Tables 4-6.*
 
-*P. ramorum* with the species held constant: 392 (ORFs, 2006 assembly) vs 329
-(proteome, 2021 phased assembly).
+**ORF counts track published genome-wide scans; proteome counts track the
+annotation.** On the same assembly, six-frame ORFs give more RxLRs than the
+annotated proteome in all 7 paired genomes (1.11-4.08x). Same isolate, two
+annotations: *P. ramorum* Pr-102 gives 166 (2006 JGI models) and 329 (2021
+annotation) as proteomes, but 392 and 383 as ORFs.
 
-Secretome fraction: **7.4-9.0% for proteomes, 1.5-2.5% for ORF sets.** Real
-proteomes are ~5-10% secreted, so ORF sets are diluted ~3-fold by spurious
-frames. Use an annotated proteome where one exists.
+| genome | ORFs | proteome | published | ORF diff | proteome diff |
+|---|---|---|---|---|---|
+| *P. sojae* P6497 | 412 | 371 | 396 (Jiang 2008) | +4.0% | -6.3% |
+| *P. ramorum* Pr-102 v1 (2006) | 392 | 166 | 374 (Jiang 2008) | +4.8% | -55.6% |
+| *P. ramorum* Pr-102 v3 (2021) | 383 | 329 | 374 (counted on v1) | +2.4% | -12.0% |
+| *P. infestans* 1306 | 653 | 160 | 563 (Haas 2009, strain T30-4) | +16.0% | -71.6% |
+| *P. capsici* LT1534 v11 | 289 | - | 357 (Lamour 2012) | -19.0% | - |
 
-→ manuscript 3.7.2, 3.7.3
+*P. capsici*: Lamour's 357 is an ORF + motif rule (RXLR at residues 30-60,
+SignalP > 0.9). Our comparable `RXLR_NOEER` gives 361; `RXLR` keeps 212 of
+those and adds 77 HMM-only calls (289). The 149 excluded sit at background for
+EffectorP (32% vs 39% of secreted ORFs) and carry WY in 0%. Across all 10 ORF
+runs: excluded motif-only candidates 22-42% EffectorP, 0-4% WY; HMM-only calls
+WY 26-74% (5-14x all candidates). Evidence table: manuscript S1b;
+`scripts/rxlr_decompose_all.py`.
+
+Assembly matters only when one is fragmented: *P. agathidicida* 3770 v2
+(37 Mb, 3,689 scaffolds) gives 49 CRNs, the chromosome-level assembly 228.
+
+Secretome fraction: 1.5-2.6% for ORF sets, 3.6-9.0% for annotated proteomes;
+ORF sets are diluted by spurious frames, which the class models tolerate.
+
+**Rule: use six-frame ORFs for counts; report input type and assembly with
+every count. A proteome count measures the annotation as much as the genome.**
 
 ## 4. Shuffled decoys are an invalid control for composition-based classifiers
 
