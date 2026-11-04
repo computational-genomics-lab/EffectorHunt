@@ -723,8 +723,8 @@ against 31–39% of secreted ORFs; excluded motif-only candidates sat at
 background (22–42%) and carried a WY domain in 0–4% of cases. RxLR calls made
 by the HMM without a canonical-window motif (69–240 per genome) were not
 enriched for EffectorP calls (20–48%), as expected for a predictor that relies
-on N-terminal features, but carried a WY domain in 26–74% of cases, 6–14 times
-the rate among all candidates. *P. sorghi*, the largest and among the most
+on N-terminal features, but carried a WY domain in 26–74% of cases, 5.6–13.7 times the rate among all
+candidates. *P. sorghi*, the largest and among the most
 fragmented assemblies (325 Mb in 6,744 sequences), is the weakest case: its
 HMM-only calls have the lowest median score (17.5 bits against a cutoff of
 12.5) and WY rate (26%).
