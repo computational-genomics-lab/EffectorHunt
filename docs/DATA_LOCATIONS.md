@@ -27,7 +27,7 @@ Excluded for size or licensing. Back these up independently of git.
 | `~/bench/eh*`, `~/eh_*` | run directories, GB-scale | yes — rerun, summaries are in `data/genomes/` |
 | `~/*/all_orfs.faa` | 100s of MB per genome | yes — rerun `getorf` |
 | `~/assemblies/*.fna` | large; public under accession | yes — `datasets download` |
-| `~/genomes/oomycetes/` | genome store: NCBI packages (+ .zip), `local/` (MD5SUMS, PROVENANCE.tsv), `orfs/` (standalone getorf, MD5SUMS) | yes — accessions below; `local/P_melonis.fa` is the only unpublished file, **back it up** |
+| `~/genomes/oomycetes/` | genome store: NCBI packages (+ .zip), `local/` (MD5SUMS, PROVENANCE.tsv), `orfs/` (standalone getorf, MD5SUMS) | yes — accessions below; all assemblies in the paper are public; `local/P_melonis.fa` is an earlier draft of *P. melonis* WB, kept for provenance |
 | `~/eh_runs/eh_rerun_20261030/` | 0.8.0 rerun: 10 ORF + 7 proteome runs (manuscript 3.7) | yes — copy in `~/eh_final/eh_rerun_20261030/` (Zenodo) |
 | `~/eh_final/` | Zenodo deposit, 9.3 G | deposit, then it is the archive |
 | `~/Bremia-lactucae-WY-effector-characterization/` | external repository | yes — clone from github.com/kelseywood |
@@ -64,7 +64,7 @@ assembly; proteome runs use the annotation of the same assembly.
 | *P. capsici* LT1534 v11 | GCA_000325885.1 | yes | JGI Phyca11 only (not run) |
 | *P. capsici* LT1534 Pcap_4.1 | GCA_016618375.1 | yes | NCBI |
 | *P. infestans* 1306 | GCA_026225685.1 (local Pinf1306_UCR1.fna sequence-identical) | yes | NCBI |
-| *P. melonis* | local, unpublished (matches none of 5 NCBI assemblies) | yes | none exists |
+| *P. melonis* WB | GCA_042257365.1 (CSIR-IICB, PRJNA1095365, SPAdes, Illumina); earlier draft `local/P_melonis.fa` 99.74% identical over 77% aligned, not used in the paper | yes | none exists |
 | *P. ramorum* Pr-102 v1 (2006) | GCA_000149735.1 | yes | JGI v1.1 models via Ensembl Protists (ASM14973v1) |
 | *P. ramorum* Pr-102 v3 principal (2021) — formerly labelled "NA1" | GCA_020800215.1 | yes | NCBI |
 | *P. sojae* P6497 | GCF_000149755.1 | yes | NCBI RefSeq |

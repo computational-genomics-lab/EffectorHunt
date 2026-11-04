@@ -687,7 +687,7 @@ def figS5(rows, out):
     six-frame ORF input, one pipeline, one threshold set; ordered by ORF count."""
     gens = [("P_agathidicida_v2", "P. agathidicida NZFS3770"), ("P_capsici_v11", "P. capsici LT1534"),
             ("P_ramorum_v1", "P. ramorum Pr-102 v1"), ("P_ramorum_v3", "P. ramorum Pr-102 v3"),
-            ("P_melonis", "P. melonis"), ("P_sojae", "P. sojae P6497"),
+            ("P_melonis_wb", "P. melonis WB"), ("P_sojae", "P. sojae P6497"),
             ("P_infestans_1306", "P. infestans 1306"), ("P_sorghi", "P. sorghi P6")]
     fig, ax = plt.subplots(figsize=(6.6, 3.2), layout="constrained")
     w = 0.27

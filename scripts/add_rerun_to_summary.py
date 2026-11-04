@@ -14,6 +14,7 @@ GENOMES = {  # batch_summary stem -> (key, accession)
     "Pcapsici_Pcap4.1":       ("P_capsici_pcap41", "GCA_016618375.1"),
     "Pinfestans_1306":        ("P_infestans_1306", "GCA_026225685.1"),
     "Pmelonis":               ("P_melonis", "local"),
+    "Pmelonis_WB":            ("P_melonis_wb", "GCA_042257365.1"),
     "Pramorum_Pr102_v1":      ("P_ramorum_v1", "GCA_000149735.1"),
     "Pramorum_Pr102_v3p":     ("P_ramorum_v3", "GCA_020800215.1"),
     "Psojae_P6497":           ("P_sojae", "GCF_000149755.1"),
@@ -58,8 +59,8 @@ expect = {("rxlr", "P_sojae_orfs"): 412, ("rxlr", "P_ramorum_v1_proteome"): 166,
           ("rxlr", "P_capsici_v11_orfs"): 289, ("crn", "P_agathidicida_chr_orfs"): 228,
           ("wy", "P_infestans_1306_orfs"): 584, ("sequences", "P_sorghi_orfs"): 1882961}
 bad = {k: (got.get(k), v) for k, v in expect.items() if got.get(k) != v}
-if bad or len(got) != 17 * 9:
-    sys.exit(f"HARNESS FAIL: {bad} | rows {len(got)} (expected {17 * 9}) -- results_summary.tsv not changed")
+if bad or len(got) != 18 * 9:
+    sys.exit(f"HARNESS FAIL: {bad} | rows {len(got)} (expected {18 * 9}) -- results_summary.tsv not changed")
 
 lines = open(TSV, encoding="utf-8").read().splitlines()
 keep = [l for l in lines if not (l.startswith("genomes2026\t") or l.startswith("published2026\t"))]

@@ -618,7 +618,7 @@ counts were made with each study's own method (footnotes).
 | *P. capsici* LT1534 (v11) | GCA_000325885.1 | 56.0 / 10,750 | 339,835 | 8,429 | 289 | 189 | 287 | 357 [@lamour2012]ᵇ | 29 (+70) [@lamour2012]ᵇ |
 | *P. ramorum* Pr-102 (v1, 2006) | GCA_000149735.1 | 66.7 / 2,576 | 351,658 | 8,377 | 392 | 59 | 397 | 374 [@jiang2008]ᶜ | 19 (+42) [@haas2009]ᵈ |
 | *P. ramorum* Pr-102 (v3 principal, 2021) | GCA_020800215.1 | 57.5 / 28 | 362,800 | 8,481 | 383 | 50 | 372 | 374 [@jiang2008]ᶜ† | 19 (+42) [@haas2009]ᵈ† |
-| *P. melonis* | local | 78.8 / 7,449 | 412,421 | 9,912 | 382 | 163 | 402 | — | — |
+| *P. melonis* WB | GCA_042257365.1 | 62.8 / 158 | 374,380 | 8,972 | 341 | 145 | 348 | — | — |
 | *P. sojae* P6497 | GCF_000149755.1 | 82.6 / 82 | 489,670 | 11,040 | 412 | 207 | 435 | 396 [@jiang2008]ᶜ | 100 (+102) [@haas2009]ᵈ |
 | *P. infestans* 1306 | GCA_026225685.1 | 246.9 / 632 | 1,523,490 | 30,665 | 653 | 351 | 584 | 563 [@haas2009]ᵈ‡ | 196 (+255) [@haas2009]ᵈ‡ |
 | *P. sorghi* P6 | GCA_026184515.1 | 325.3 / 6,744 | 1,882,961 | 28,479 | 181 | 30 | 183 | — | — |
@@ -635,8 +635,7 @@ isolate T30-4.
 Among ORF inputs the secretome fraction falls from 2.6% (238 K ORFs) to 1.5%
 (1.88 M ORFs), the expected signature of dilution by spurious six-frame reading
 frames (Supplementary Figure S2a); annotated proteomes run at 3.6–9.0%
-(Table 4). WY counts track RxLR counts closely (Pearson *r* = 0.99 across
-Table 3; WY:RXLR 0.89–1.06), consistent with the WY fold being carried within
+(Table 4). WY counts track RxLR counts closely (Pearson *r* = 0.99 across Table 3; WY:RXLR 0.89–1.06), consistent with the WY fold being carried within
 a substantial fraction of the RxLR repertoire rather than forming an
 independent class.
 
@@ -826,9 +825,8 @@ None declared.
 
 Source code, HMM models, motif registry, curated validation sets and the
 complete benchmark are available at [[repository URL]] and archived at
-[[Zenodo DOI]]. Public genome assemblies are listed with their accessions in
-Table 3 and Supplementary Table S1a. The *P. melonis* assembly, marked
-"local" there, is available from the corresponding author on request. The
+[[Zenodo DOI]]. All genome assemblies used are public and are listed with their accessions in
+Table 3 and Supplementary Table S1a. The
 *P. agathidicida* 3770 annotation used in Table 4 is that of Cox *et al.*
 [@cox2022] (Zenodo record 7996430), with two sequence names corrected to the
 GenBank chromosome accessions. SignalP, TMHMM and EffectorP require separate
@@ -947,7 +945,7 @@ stage-2 call on the secretome.
 | *P. ramorum* Pr-102 (v1) | GCA_000149735.1 | ORFs | 351,658 | 8,377 | 2,987 | 392 | 221 | 353 | 478 | 59 | 24 | 397 | 274 |
 | *P. agathidicida* 3770 (chromosome-level) | GCA_025722995.1 | ORFs | 359,218 | 8,145 | 2,815 | 266 | 168 | 323 | 485 | 228 | 172 | 261 | 164 |
 | *P. ramorum* Pr-102 (v3 principal) | GCA_020800215.1 | ORFs | 362,800 | 8,481 | 3,065 | 383 | 224 | 364 | 523 | 50 | 23 | 372 | 259 |
-| *P. melonis* | local | ORFs | 412,421 | 9,912 | 3,530 | 382 | 241 | 439 | 584 | 163 | 25 | 402 | 234 |
+| *P. melonis* WB | GCA_042257365.1 | ORFs | 374,380 | 8,972 | 3,102 | 341 | 217 | 398 | 531 | 145 | 24 | 348 | 207 |
 | *P. sojae* P6497 | GCF_000149755.1 | ORFs | 489,670 | 11,040 | 4,017 | 412 | 243 | 484 | 654 | 207 | 82 | 435 | 226 |
 | *P. capsici* LT1534 (Pcap_4.1) | GCA_016618375.1 | ORFs | 566,106 | 12,987 | 4,838 | 440 | 353 | 627 | 785 | 283 | 121 | 455 | 259 |
 | *P. infestans* 1306 | GCA_026225685.1 | ORFs | 1,523,490 | 30,665 | 11,786 | 653 | 434 | 974 | 1,192 | 351 | 191 | 584 | 308 |
@@ -960,8 +958,7 @@ stage-2 call on the secretome.
 | *P. capsici* LT1534 (Pcap_4.1) | GCA_016618375.1 | proteome | 23,748 | 1,958 | 1,016 | 304 | 286 | 320 | 346 | 117 | 39 | 336 | 205 |
 | *P. sojae* P6497 | GCF_000149755.1 | proteome | 26,489 | 1,966 | 1,023 | 371 | 258 | 315 | 357 | 162 | 56 | 445 | 255 |
 
-The *P. melonis* assembly was supplied by the authors and matches none of the
-five *P. melonis* assemblies in NCBI; the *P. agathidicida* NZFS3770 and
+*P. melonis* is isolate WB (GCA_042257365.1, deposited by CSIR-IICB); the *P. agathidicida* NZFS3770 and
 *P. infestans* 1306 files used are sequence-identical to the accessions given.
 `GCA_003956735.1` (*P. ramorum* Pr102_V2) was evaluated and excluded: NCBI
 flags it `is_atypical: genome length too large`, consistent with uncollapsed
@@ -982,7 +979,7 @@ among all candidate rows.
 | *P. ramorum* Pr-102 v1 | 353 | 212 | 180 | 141 | 88.2 | 43.9 | 30.5 | 35.7 | 70.0 | 3.5 | 11.7 | 41.6 / 68.7 |
 | *P. agathidicida* chromosome-level | 323 | 172 | 94 | 151 | 87.2 | 31.9 | 38.4 | 34.6 | 55.3 | 0.7 | 7.8 | 37.0 / 55.6 |
 | *P. ramorum* Pr-102 v3 | 364 | 219 | 164 | 145 | 91.8 | 48.2 | 29.7 | 36.1 | 73.8 | 2.8 | 10.7 | 43.2 / 73.8 |
-| *P. melonis* | 439 | 237 | 145 | 202 | 89.0 | 24.8 | 41.6 | 35.6 | 57.9 | 1.5 | 9.7 | 34.4 / 51.9 |
+| *P. melonis* WB | 398 | 213 | 128 | 185 | 88.7 | 22.7 | 37.8 | 34.6 | 53.9 | 1.6 | 9.5 | 33.0 / 51.9 |
 | *P. sojae* P6497 | 484 | 250 | 162 | 234 | 91.2 | 32.7 | 38.0 | 36.4 | 51.9 | 2.1 | 9.2 | 31.3 / 44.8 |
 | *P. capsici* Pcap_4.1 | 627 | 347 | 93 | 280 | 92.8 | 20.4 | 22.1 | 37.3 | 73.1 | 0.0 | 8.1 | 38.3 / 52.0 |
 | *P. infestans* 1306 | 974 | 413 | 240 | 561 | 91.5 | 32.1 | 28.9 | 38.4 | 31.2 | 3.2 | 4.5 | 22.4 / 40.5 |
