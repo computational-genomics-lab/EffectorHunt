@@ -1,0 +1,6 @@
+tool	shipped_tp	shipped_bg	AUC	pAUC_5pct_normalised
+EffectorHunt	155	51	0.9319	0.5906
+EffectorO	189	493	0.8917	0.3260
+EffectorP 3.0	185	716	0.8238	0.1675
+effectR (regex + HMM)	114	31	NA	NA
+effectR (regex only)	73	16	NA	NA
