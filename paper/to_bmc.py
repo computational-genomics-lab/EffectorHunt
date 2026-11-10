@@ -140,7 +140,7 @@ more sensitive than effectR, the only other class-aware tool, while producing
 an order of magnitude fewer background false positives than the class-agnostic
 tools and classifying fastest of the four. The benchmark, the leakage control
 applied to our own training set and the stage manifests are distributed with
-the software so that every number reported here can be regenerated. More
+the software so that every number reported here can be regenerated. Across ten public *Phytophthora* assemblies, six-frame ORF counts came within 5% of published genome-wide RxLR scans where the published method was comparable, whereas the annotated proteomes of the same assemblies returned up to four-fold fewer RxLRs, and two annotations of one *P. ramorum* isolate differed two-fold (166 against 329). More
 generally, effector class sensitivity should be quoted with its operating
 scale, and class counts with their threshold and input type.
 

@@ -683,12 +683,17 @@ accession in Table 3 or listed here.
 | *P. infestans* 1306 | 19,981 / 1,523,490 | 1,385 / 30,665 | 160 / 653 | 72 / 351 | 239 / 584 |
 | *P. sorghi* P6 | 19,118 / 1,882,961 | 693 / 28,479 | 112 / 181 | 24 / 30 | 193 / 183 |
 
-**Assembly version.** With input type held constant, the assembly mattered
-only where one assembly was fragmented (Table 5). The 2006 and 2021
-*P. ramorum* Pr-102 assemblies give 392 and 383 RxLRs. The 37-Mb short-read
+**Assembly version.** With input type held constant, counts followed how much sequence an assembly
+contains rather than how contiguous it is (Table 5). The 2006 and 2021 *P. ramorum* Pr-102 assemblies, in 2,576 and 28
+scaffolds, give 392 and 383 RxLRs. The 37-Mb short-read
 *P. agathidicida* assembly gives 49 CRN candidates; the 57-Mb chromosome-level
-assembly of the same isolate gives 228, consistent with CRNs residing in
-repeat-rich regions that short-read assemblies lose [@cox2022].
+assembly of the same isolate gives 228, consistent with CRNs residing in repeat-rich regions that short-read assemblies
+lose [@cox2022]. The *P. capsici* Pcap_4.1 assembly is 68% larger than v11
+(94.2 against 56.0 Mb), and ORF, RxLR and CRN counts rise with it (+67%, +52%
+and +50%). We did not establish whether the extra sequence is retained
+haplotype or newly assembled, so this pair compares assembly content rather
+than the isolate's repertoire; the comparison with Lamour *et al.* uses v11,
+the assembly they analysed [@lamour2012].
 
 **Table 5.** The same isolate on two assemblies, six-frame ORFs.
 
@@ -723,7 +728,7 @@ against 31–39% of secreted ORFs; excluded motif-only candidates sat at
 background (22–42%) and carried a WY domain in 0–4% of cases. RxLR calls made
 by the HMM without a canonical-window motif (69–240 per genome) were not
 enriched for EffectorP calls (20–48%), as expected for a predictor that relies
-on N-terminal features, but carried a WY domain in 26–74% of cases, 5.6–13.7 times the rate among all
+on N-terminal features, but carried a WY domain in 26–74% of cases, 5.6–13.6 times the rate among all
 candidates. *P. sorghi*, the largest and among the most
 fragmented assemblies (325 Mb in 6,744 sequences), is the weakest case: its
 HMM-only calls have the lowest median score (17.5 bits against a cutoff of
@@ -731,8 +736,8 @@ HMM-only calls have the lowest median score (17.5 bits against a cutoff of
 
 **Recommendation.** Report the input type and assembly with every count, and
 compare counts only within an input type. Six-frame ORF calling came within 5%
-of published genome-wide scans where the published method was comparable, and
-was stable across assembly versions of the same isolate; annotated proteomes
+of published genome-wide scans where the published method was comparable, and changed little between assembly versions of the same isolate unless one
+lacked or added substantial sequence; annotated proteomes
 inherit the annotation's omissions, with up to four-fold fewer RxLRs on the
 same assembly. ORF calling recovers effectors absent from gene models — notably
 CRNs (Section 3.1) — at the cost of spurious reading frames (Section 3.7.4).
@@ -826,7 +831,8 @@ None declared.
 Source code, HMM models, motif registry, curated validation sets and the
 complete benchmark are available at [[repository URL]] and archived at
 [[Zenodo DOI]]. All genome assemblies used are public and are listed with their accessions in
-Table 3 and Supplementary Table S1a. The
+Table 3 and Supplementary Table S1a. The scripts that regenerate every genome-scale table, figure and provenance
+check in this article are archived with the run outputs at [[Zenodo DOI]]. The
 *P. agathidicida* 3770 annotation used in Table 4 is that of Cox *et al.*
 [@cox2022] (Zenodo record 7996430), with two sequence names corrected to the
 GenBank chromosome accessions. SignalP, TMHMM and EffectorP require separate
@@ -959,7 +965,14 @@ stage-2 call on the secretome.
 | *P. sojae* P6497 | GCF_000149755.1 | proteome | 26,489 | 1,966 | 1,023 | 371 | 258 | 315 | 357 | 162 | 56 | 445 | 255 |
 
 *P. melonis* is isolate WB (GCA_042257365.1, deposited by CSIR-IICB); the *P. agathidicida* NZFS3770 and
-*P. infestans* 1306 files used are sequence-identical to the accessions given.
+*P. infestans* 1306 files used are sequence-identical to the accessions given. Proteins for
+*P. agathidicida* 3770 were translated with gffread from the annotation of
+Cox *et al.* (Zenodo 7996430) after two sequence identifiers were renamed to
+their GenBank chromosomes (CP106971.10 to CP106980.1, Pag3770_9 to
+CP106979.1); all 16,902 translate without an internal stop codon.
+*P. ramorum* Pr-102 v1 proteins are the JGI gene models distributed by
+Ensembl Protists (ASM14973v1), whose genome sequence is identical to the v1
+assembly used for the ORF run.
 `GCA_003956735.1` (*P. ramorum* Pr102_V2) was evaluated and excluded: NCBI
 flags it `is_atypical: genome length too large`, consistent with uncollapsed
 haplotypes, which inflates every count.
