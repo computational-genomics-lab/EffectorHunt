@@ -32,7 +32,7 @@ Excluded for size or licensing. Back these up independently of git.
 | `~/eh_final/` | Zenodo deposit, 9.3 G | deposit, then it is the archive |
 | `~/Bremia-lactucae-WY-effector-characterization/` | external repository | yes — clone from github.com/kelseywood |
 | `~/oomycete-effector-prediction/` | EffectorO, external | yes — clone from github.com/mjnur |
-| `~/hm_models/` | historical model-building workspace | **PARTIAL — see below** |
+| `~/hm_models/` | removed 2026-11-12; superseded model-building tree, verified archive in `~/eh_archive_superseded/hm_models_20261029/` (+ D:\EH_offsite) | archive only |
 | `~/tools/EffectorP-3.0/`, SignalP, TMHMM | licensed, non-redistributable | yes — re-register |
 | `~/eh-venv/` | removed 2026-11-10 (stale); 0.8.0 runs from `~/.local/bin/effectorhunt` | yes — `pip install -e .` |
 
