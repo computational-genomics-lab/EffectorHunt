@@ -34,7 +34,7 @@ Excluded for size or licensing. Back these up independently of git.
 | `~/oomycete-effector-prediction/` | EffectorO, external | yes — clone from github.com/mjnur |
 | `~/hm_models/` | historical model-building workspace | **PARTIAL — see below** |
 | `~/tools/EffectorP-3.0/`, SignalP, TMHMM | licensed, non-redistributable | yes — re-register |
-| `~/eh-venv/` | stale, not a working venv; 0.8.0 runs from `~/.local/bin/effectorhunt` | yes — `pip install -e .` |
+| `~/eh-venv/` | removed 2026-11-10 (stale); 0.8.0 runs from `~/.local/bin/effectorhunt` | yes — `pip install -e .` |
 
 ### The one irreplaceable directory
 
