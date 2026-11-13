@@ -38,7 +38,7 @@ Excluded for size or licensing. Back these up independently of git.
 
 ### The one irreplaceable directory
 
-`~/hm_models/` is the only place the original model-building work exists. The
+`~/hm_models/` was removed on 2026-11-12; the original model-building work now exists only in the verified archive below and its off-server copy on D:\EH_offsite. The
 inputs now archived in `data/provenance/` are the pieces that matter, but the
 directory also contains intermediate clustering rounds
 (`round_*.patmatdb`, `extracted_new_effectors_*.fasta`) not reproducible from
