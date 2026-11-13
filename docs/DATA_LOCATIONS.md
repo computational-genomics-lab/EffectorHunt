@@ -36,21 +36,24 @@ Excluded for size or licensing. Back these up independently of git.
 | `~/tools/EffectorP-3.0/`, SignalP, TMHMM | licensed, non-redistributable | yes — re-register |
 | `~/eh-venv/` | removed 2026-11-10 (stale); 0.8.0 runs from `~/.local/bin/effectorhunt` | yes — `pip install -e .` |
 
-### The one irreplaceable directory
+### `~/hm_models/` (removed 2026-11-12; archive only)
 
-`~/hm_models/` was removed on 2026-11-12; the original model-building work now exists only in the verified archive below and its off-server copy on D:\EH_offsite. The
-inputs now archived in `data/provenance/` are the pieces that matter, but the
-directory also contains intermediate clustering rounds
-(`round_*.patmatdb`, `extracted_new_effectors_*.fasta`) not reproducible from
-anything in git.
+The original model-building tree, including the intermediate clustering rounds
+(`round_*.patmatdb`, `extracted_new_effectors_*.fasta`) that nothing in git can
+reproduce. The inputs that matter are also in `data/provenance/`. (A 2025
+clustering run there destroyed one training file by reusing the name `clustered_CRN`.)
 
-A 2025 clustering run there already destroyed one training file by reusing the
-name `clustered_CRN`. **Archived 2026-10-29, verified (file counts + gzip test + SHA256):**
-`~/eh_archive_superseded/hm_models_20261029/` = `core.tar.gz` (3.1 G, all files except
-hmmsearch `.out`) + `out.tar.gz` (17 G, 78,329 `.out` files) + `SHA256SUMS`.
-Off-server copy: `D:\EH_offsite\hm_models_20261029\` (lab PC).
-The `.out` files were then deleted from `~/hm_models/` (153 G -> 30 G remaining);
-restore with `tar xzf out.tar.gz -C ~`. The 2026-08-10 tarball was truncated and deleted.
+**Archive** `~/eh_archive_superseded/hm_models_20261029/`: `core.tar.gz` (3.1 G, all
+files except hmmsearch `.out`) + `out.tar.gz` (17 G, 78,329 `.out` files) +
+`SHA256SUMS`. Verified 2026-10-29 (file counts, gzip test, SHA256). Off-server copy:
+`D:\EH_offsite\hm_models_20261029\` (lab PC). The 2026-08-10 tarball was truncated
+and deleted.
+
+**Removal 2026-11-12** after a final audit (`eh_home_tidy.sh`): checksums matched,
+every file then on disk was found in `core.tar.gz` or `out.tar.gz`, and nothing in
+config, `models.yaml`, the runs, PATH or cron referenced the directory.
+
+**Restore:** `tar xzf core.tar.gz -C ~` (add `out.tar.gz` for the hmmsearch outputs).
 
 ## Genome accessions used
 
