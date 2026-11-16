@@ -1,0 +1,70 @@
+== 0. inputs
+WY model: /home/sutripa/EffectorHunt/models/WY_domain.hmm
+== 1. EffectorO (own probability; every protein scored)
+positives 212  background 2000  scored 2212  fixed 0 in 0 tier(s)  shipped calls 682
+harness OK: shipped calls = fixed + score >= 0.5 (9 uncalled ids tied exactly at the cutoff)
+per-protein ranks -> /home/sutripa/EffectorHunt/data/benchmark/predictions/roc_curves/effectoro_scores.tsv
+curve: 96 points -> /home/sutripa/EffectorHunt/data/benchmark/predictions/roc_curves/effectoro_roc.tsv
+AUC 0.892   partial AUC to 5% background (normalised) 0.326   share of background axis covered by real scores 100%
+
+AT EFFECTORHUNT'S BACKGROUND RATE (<= 51/2000): 75/212 = 35.4% (rank >= 0.83, 51 background calls)
+EffectorHunt 155/212; only EffectorHunt 95, only this tool 15; exact McNemar p = 2.14e-15
+== 2. EffectorP 3.0 (effector probability; 1 - non-effector probability where none is printed)
+complement column used for 1581 rows (score = 1 - Non-effector)
+positives 212  background 2000  scored 2212  fixed 0 in 0 tier(s)  shipped calls 901
+harness OK: shipped calls = fixed + score >= 0.5
+per-protein ranks -> /home/sutripa/EffectorHunt/data/benchmark/predictions/roc_curves/effectorp_scores.tsv
+curve: 804 points -> /home/sutripa/EffectorHunt/data/benchmark/predictions/roc_curves/effectorp_roc.tsv
+AUC 0.824   partial AUC to 5% background (normalised) 0.168   share of background axis covered by real scores 100%
+
+AT EFFECTORHUNT'S BACKGROUND RATE (<= 51/2000): 35/212 = 16.5% (rank >= 0.899, 51 background calls)
+EffectorHunt 155/212; only EffectorHunt 125, only this tool 5; exact McNemar p = 4.38e-31
+== 3. EffectorHunt (strict RxLR, then RxLR family, each ordered by WY score; then WY swept)
+positives 212  background 2000  scored 2079  fixed 169 in 2 tier(s)  shipped calls 206
+  tier 1: 93 curated, 27 background
+  tier 2: 121 curated, 48 background
+harness OK: shipped calls = fixed + score >= 24.1
+per-protein ranks -> /home/sutripa/EffectorHunt/data/benchmark/predictions/roc_curves/effectorhunt_scores.tsv
+curve: 376 points -> /home/sutripa/EffectorHunt/data/benchmark/predictions/roc_curves/effectorhunt_roc.tsv
+AUC 0.932   partial AUC to 5% background (normalised) 0.591   share of background axis covered by real scores 93%
+  (written: fixed tiers ordered by score; with fixed tiers tied: AUC 0.932, pAUC 0.594)
+
+AT EFFECTORHUNT'S BACKGROUND RATE (<= 51/2000): 155/212 = 73.1% (rank >= T0:24.1, 51 background calls)
+EffectorHunt 155/212; only EffectorHunt 0, only this tool 0; exact McNemar p = 1
+== 4. effectR regex + HMM (regex calls first, ordered by its own HMM score; then HMM swept)
+positives 212  background 2000  scored 1891  fixed 89 in 1 tier(s)  shipped calls 145
+  tier 1: 73 curated, 16 background
+HARNESS FAIL 3: calls are not a threshold on this score (lowest called 0.4, highest uncalled 24.5); no curve
+effectR curve refused (the rebuilt HMM does not reproduce the
+Table 2 calls); effectR regex + HMM stays a point.
+== 5. figure
+/home/sutripa/.local/lib/python3.10/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+note: /home/sutripa/EffectorHunt/data/benchmark/predictions/roc_curves/effectr_roc.tsv not found; effectR (regex + HMM) drawn as a point
+harness OK: Table 2 reproduced; every curve passes through its tool's shipped setting
+  EffectorHunt             AUC 0.932  pAUC(5%) 0.591
+  EffectorO                AUC 0.892  pAUC(5%) 0.326
+  EffectorP 3.0            AUC 0.824  pAUC(5%) 0.168
+  effectR (regex + HMM)    point only
+  effectR (regex only)     point only
+wrote /home/sutripa/EffectorHunt/paper/figures/roc_full/roc_full.{pdf,png,tif} and /home/sutripa/EffectorHunt/paper/figures/roc_full/auc_table.tsv (170 x 120 mm)
+== 6. paired bootstrap: 95% CIs for AUC, pAUC and the differences
+proteins 2212: 212 positives, 2000 background; tools: EffectorHunt, EffectorO, EffectorP 3.0
+harness OK  EffectorHunt   AUC 0.9319  pAUC 0.5906  (matches auc_table)
+harness OK  EffectorO      AUC 0.8917  pAUC 0.3260  (matches auc_table)
+harness OK  EffectorP 3.0  AUC 0.8238  pAUC 0.1675  (matches auc_table)
+
+2000 paired stratified bootstrap replicates, seed 20261113 -> /home/sutripa/EffectorHunt/data/benchmark/predictions/roc_curves/auc_ci.tsv
+
+  comparison  |  metric  |  estimate  |  ci_low  |  ci_high  |  p_two_sided
+  EffectorHunt  |  AUC  |  0.9319  |  0.9071  |  0.9539  |  
+  EffectorHunt  |  pAUC_5pct  |  0.5906  |  0.5029  |  0.6742  |  
+  EffectorO  |  AUC  |  0.8917  |  0.8679  |  0.9138  |  
+  EffectorO  |  pAUC_5pct  |  0.3260  |  0.2605  |  0.3964  |  
+  EffectorP 3.0  |  AUC  |  0.8238  |  0.7955  |  0.8514  |  
+  EffectorP 3.0  |  pAUC_5pct  |  0.1675  |  0.1164  |  0.2262  |  
+  EffectorHunt - EffectorO  |  AUC  |  0.0402  |  0.0175  |  0.0623  |  0.001
+  EffectorHunt - EffectorO  |  pAUC_5pct  |  0.2647  |  0.1688  |  0.3597  |  < 5e-04
+  EffectorHunt - EffectorP 3.0  |  AUC  |  0.1081  |  0.0777  |  0.1387  |  < 5e-04
+  EffectorHunt - EffectorP 3.0  |  pAUC_5pct  |  0.4231  |  0.3332  |  0.5155  |  < 5e-04
+done: /home/sutripa/EffectorHunt/paper/figures/roc_full/roc_full.png, /home/sutripa/EffectorHunt/data/benchmark/predictions/roc_curves/auc_ci.tsv

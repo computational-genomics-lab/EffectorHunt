@@ -133,6 +133,7 @@ def main():
     ap.add_argument("--eh", help="EffectorHunt call ids, for the paired test at matched background rate")
     ap.add_argument("--eh-bg", type=int, default=51, help="EffectorHunt background calls (default 51 of 2000)")
     ap.add_argument("--out", default="roc_curve.tsv")
+    ap.add_argument("--scores-out", help="also write id, label, tier, score, rank per protein (for roc_bootstrap.py)")
     a = ap.parse_args()
 
     if a.hmmer_tblout:
@@ -223,6 +224,13 @@ def main():
     within = bool(tiers) and not a.tied_fixed
     R = {i: (T[i], S.get(i, -inf) if (T[i] == 0 or within) else inf) for i in lab}
     pts, best, auc, pauc = sweep(R)
+    if a.scores_out:   # the exact ranks the curve was swept on, one row per labelled protein
+        order = {t: n for n, t in enumerate(sorted(set(R.values())))}
+        with open(a.scores_out, "w") as fh:
+            fh.write("id\tlabel\ttier\tscore\trank\n")
+            for i in sorted(lab):
+                fh.write(f"{i}\t{int(i in pos)}\t{R[i][0]}\t{R[i][1]:g}\t{order[R[i]]}\n")
+        print(f"per-protein ranks -> {a.scores_out}")
     if tiers:   # report the other convention too, so the choice is visible
         R_alt = {i: (T[i], S.get(i, -inf) if (T[i] == 0 or not within) else inf) for i in lab}
         _, _, auc_alt, pauc_alt = sweep(R_alt)

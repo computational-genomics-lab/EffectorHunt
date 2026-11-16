@@ -38,16 +38,16 @@ command -v hmmsearch >/dev/null || { echo "hmmsearch not on PATH (conda activate
 
 echo "== 1. EffectorO (own probability; every protein scored)"
 $S --scores effectoro212.csv --id-col 2 --score-col 5 --called effectoro212.ids \
-   --expect-tp 189 --expect-bg 493 $COMMON --out "$CURVES/effectoro_roc.tsv"
+   --expect-tp 189 --expect-bg 493 $COMMON --out "$CURVES/effectoro_roc.tsv" --scores-out "$CURVES/effectoro_scores.tsv"
 
 echo "== 2. EffectorP 3.0 (effector probability; 1 - non-effector probability where none is printed)"
 $S --scores effectorp212.tsv --score-col 2 --score-col 3 --complement-col 4 --called effectorp212.ids \
-   --expect-tp 185 --expect-bg 716 $COMMON --out "$CURVES/effectorp_roc.tsv"
+   --expect-tp 185 --expect-bg 716 $COMMON --out "$CURVES/effectorp_roc.tsv" --scores-out "$CURVES/effectorp_scores.tsv"
 
 echo "== 3. EffectorHunt (strict RxLR, then RxLR family, each ordered by WY score; then WY swept)"
 hmmsearch --noali --max -E 1e10 --domE 1e10 --cpu 8 --tblout "$CURVES/wy212.tbl" "$WY_HMM" "$FASTA" > /dev/null
 $S --scores "$CURVES/wy212.tbl" --hmmer-tblout --allow-unscored --fixed "$EH_STRICT" --fixed "$EH_RXLR" \
-   --called "$PRED/eh212_rxlrwy.ids" --expect-tp 155 --expect-bg 51 $COMMON --out "$CURVES/effectorhunt_roc.tsv"
+   --called "$PRED/eh212_rxlrwy.ids" --expect-tp 155 --expect-bg 51 $COMMON --out "$CURVES/effectorhunt_roc.tsv" --scores-out "$CURVES/effectorhunt_scores.tsv"
 
 echo "== 4. effectR regex + HMM (regex calls first, ordered by its own HMM score; then HMM swept)"
 rm -f "$CURVES/effectr_roc.tsv"
@@ -64,4 +64,8 @@ fi
 echo "== 5. figure"
 python3 "$REPO/scripts/roc_full_curves.py" "$CURVES" "$OUT"
 cp "$OUT/auc_table.tsv" "$CURVES/"
-echo "done: $OUT/roc_full.png"
+echo "== 6. paired bootstrap: 95% CIs for AUC, pAUC and the differences"
+python3 "$REPO/scripts/roc_bootstrap.py" --check "$CURVES/auc_table.tsv" --out "$CURVES/auc_ci.tsv" \
+  "EffectorHunt=$CURVES/effectorhunt_scores.tsv" "EffectorO=$CURVES/effectoro_scores.tsv" \
+  "EffectorP 3.0=$CURVES/effectorp_scores.tsv"
+echo "done: $OUT/roc_full.png, $CURVES/auc_ci.tsv"

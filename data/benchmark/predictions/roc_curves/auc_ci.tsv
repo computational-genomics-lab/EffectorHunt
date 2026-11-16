@@ -1,0 +1,11 @@
+comparison	metric	estimate	ci_low	ci_high	p_two_sided
+EffectorHunt	AUC	0.9319	0.9071	0.9539	
+EffectorHunt	pAUC_5pct	0.5906	0.5029	0.6742	
+EffectorO	AUC	0.8917	0.8679	0.9138	
+EffectorO	pAUC_5pct	0.3260	0.2605	0.3964	
+EffectorP 3.0	AUC	0.8238	0.7955	0.8514	
+EffectorP 3.0	pAUC_5pct	0.1675	0.1164	0.2262	
+EffectorHunt - EffectorO	AUC	0.0402	0.0175	0.0623	0.001
+EffectorHunt - EffectorO	pAUC_5pct	0.2647	0.1688	0.3597	< 5e-04
+EffectorHunt - EffectorP 3.0	AUC	0.1081	0.0777	0.1387	< 5e-04
+EffectorHunt - EffectorP 3.0	pAUC_5pct	0.4231	0.3332	0.5155	< 5e-04
