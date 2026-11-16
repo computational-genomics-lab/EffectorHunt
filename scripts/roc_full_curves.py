@@ -105,18 +105,37 @@ def harness(curve_dir):
             curves[t] = dict(pts=pts, auc=auc_upto(pts), pauc=auc_upto(pts, PAUC_MAX) / PAUC_MAX)
         elif path:
             print(f"note: {path} not found; {t} drawn as a point")
+    ci_path = os.path.join(curve_dir, "auc_ci.tsv")
+    if os.path.exists(ci_path):
+        with open(ci_path) as fh:
+            hd = fh.readline().rstrip("\n").split("\t")
+            ci = {(r["comparison"], r["metric"]): r for r in (dict(zip(hd, l.rstrip("\n").split("\t"))) for l in fh)}
+        for t, cv in curves.items():
+            for key, m in (("auc", "AUC"), ("pauc", "pAUC_5pct")):
+                r = ci.get((t, m))
+                if r is None or r["estimate"] != f"{cv[key]:.4f}":
+                    print(f"note: auc_ci.tsv does not match the {t} curve; CIs not drawn (re-run roc_bootstrap.py)")
+                    break
+                cv[key + "_ci"] = (float(r["ci_low"]), float(r["ci_high"]))
     print("harness OK: Table 2 reproduced; every curve passes through its tool's shipped setting")
     return rows, curves
 
 
 def draw_curve(ax, pts, color, xmax=100):
     """Solid where the tool's score was swept; dashed across tied blocks."""
+    runs = []                                   # consecutive segments of one style -> one polyline
     for (k0, f0, _), (k1, f1, seg) in zip(pts, pts[1:]):
-        x0, x1 = 100 * f0 / N_BG, 100 * f1 / N_BG
-        if x0 > xmax:
+        if 100 * f0 / N_BG > xmax:
             break
-        ax.plot([x0, x1], [100 * k0 / N_POS, 100 * k1 / N_POS], color=color, solid_capstyle="butt",
-                lw=1.5 if seg == "scored" else 1.0, ls="-" if seg == "scored" else (0, (3, 2)), zorder=3)
+        st = seg == "scored"
+        if runs and runs[-1][0] == st:
+            runs[-1][1].append((f1, k1))
+        else:
+            runs.append((st, [(f0, k0), (f1, k1)]))
+    for st, xy in runs:
+        ax.plot([100 * f / N_BG for f, _ in xy], [100 * k / N_POS for _, k in xy], color=color,
+                lw=1.5 if st else 1.0, ls="-" if st else (0, (3, 2)), solid_joinstyle="miter",
+                solid_capstyle="butt", zorder=3)
 
 
 def draw_point(ax, r, c, err=True):
@@ -193,13 +212,13 @@ def main():
     fig.canvas.draw()
     rend = fig.canvas.get_renderer()
     fw = fig.get_window_extent(rend).width
-    cols = [2, 44, 74, 88, 106]      # mm: tool | shipped setting | AUC | pAUC | curve source
+    cols = [2, 37, 60, 88, 116]      # mm: tool | default setting | AUC | pAUC | curve source
     y0 = 34.0
-    heads = ["Tool", "Shipped: sens. | bg", "AUC", f"pAUC ≤{PAUC_MAX:.0%}", "Curve from"]
+    heads = ["Tool", "Default: sens. | bg", "AUC (95% CI)", f"pAUC ≤{PAUC_MAX:.0%} (95% CI)", "Curve from"]
     for x, h in zip(cols, heads):
         fig.text(x / W, y0 / H, h, fontsize=6.5, color=INK2, weight="bold", va="center")
-    src = {"EffectorHunt": "motif tiers, each ordered by WY score; WY swept", "EffectorO": "own probability",
-           "EffectorP 3.0": "own probability; 1 − p(non-effector) where absent",
+    src = {"EffectorHunt": "motif tiers by WY score, then WY swept", "EffectorO": "own probability",
+           "EffectorP 3.0": "own probability; 1 − p(non-effector) if absent",
            "effectR (regex + HMM)": "own HMM rebuilt single-threaded; regex calls first",
            "effectR (regex only)": "no score: point only"}
     for i, (t, c) in enumerate(TOOLS.items()):
@@ -212,14 +231,19 @@ def main():
         r = rows[t]
         fig.text(cols[1] / W, y / H, f"{r['sens']:.1f}%  |  {r['fpr']:.2f}%", fontsize=6.5, va="center")
         cv = curves.get(t)
-        fig.text(cols[2] / W, y / H, f"{cv['auc']:.3f}" if cv else "–", fontsize=6.5, va="center")
-        fig.text(cols[3] / W, y / H, f"{cv['pauc']:.3f}" if cv else "–", fontsize=6.5, va="center")
-        nocurve = {"effectR (regex + HMM)": "HMM not reproducible: point only",
+        val = lambda k: (f"{cv[k]:.3f}" + (f" ({cv[k + '_ci'][0]:.3f}–{cv[k + '_ci'][1]:.3f})"
+                                             if k + "_ci" in cv else "")) if cv else "–"
+        fig.text(cols[2] / W, y / H, val("auc"), fontsize=6.5, va="center")
+        fig.text(cols[3] / W, y / H, val("pauc"), fontsize=6.5, va="center")
+        nocurve = {"effectR (regex + HMM)": "HMM rebuilt each run: point only",
                    "effectR (regex only)": "no score: point only"}
         fig.text(cols[4] / W, y / H, src[t] if cv else nocurve.get(t, "curve file missing"),
                  fontsize=6.0, va="center", color=INK2)
-    fig.text(cols[0] / W, 4.5 / H, "Solid: the tool's own score swept.  Dashed: tied calls with no score "
+    fig.text(cols[0] / W, 7.4 / H, "Solid: the tool's own score swept.  Dashed: tied calls with no score "
              "(yes/no rules at the start, unscored proteins at the end), drawn straight as in standard ROC.",
+             fontsize=6.0, color=INK2, va="center")
+    fig.text(cols[0] / W, 3.6 / H, "Markers: each tool's default setting (Table 2); crosses in b: Wilson 95% CIs.  "
+             "AUC/pAUC CIs: 2,000 paired, stratified bootstrap replicates.",
              fontsize=6.0, color=INK2, va="center")
 
     os.makedirs(outdir, exist_ok=True)

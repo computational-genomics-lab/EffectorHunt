@@ -68,4 +68,6 @@ echo "== 6. paired bootstrap: 95% CIs for AUC, pAUC and the differences"
 python3 "$REPO/scripts/roc_bootstrap.py" --check "$CURVES/auc_table.tsv" --out "$CURVES/auc_ci.tsv" \
   "EffectorHunt=$CURVES/effectorhunt_scores.tsv" "EffectorO=$CURVES/effectoro_scores.tsv" \
   "EffectorP 3.0=$CURVES/effectorp_scores.tsv"
+echo "== 7. figure again, with the bootstrap CIs"
+python3 "$REPO/scripts/roc_full_curves.py" "$CURVES" "$OUT"
 echo "done: $OUT/roc_full.png, $CURVES/auc_ci.tsv"

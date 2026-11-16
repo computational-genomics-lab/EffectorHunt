@@ -67,4 +67,15 @@ harness OK  EffectorP 3.0  AUC 0.8238  pAUC 0.1675  (matches auc_table)
   EffectorHunt - EffectorO  |  pAUC_5pct  |  0.2647  |  0.1688  |  0.3597  |  < 5e-04
   EffectorHunt - EffectorP 3.0  |  AUC  |  0.1081  |  0.0777  |  0.1387  |  < 5e-04
   EffectorHunt - EffectorP 3.0  |  pAUC_5pct  |  0.4231  |  0.3332  |  0.5155  |  < 5e-04
+== 7. figure again, with the bootstrap CIs
+/home/sutripa/.local/lib/python3.10/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+note: /home/sutripa/EffectorHunt/data/benchmark/predictions/roc_curves/effectr_roc.tsv not found; effectR (regex + HMM) drawn as a point
+harness OK: Table 2 reproduced; every curve passes through its tool's shipped setting
+  EffectorHunt             AUC 0.932  pAUC(5%) 0.591
+  EffectorO                AUC 0.892  pAUC(5%) 0.326
+  EffectorP 3.0            AUC 0.824  pAUC(5%) 0.168
+  effectR (regex + HMM)    point only
+  effectR (regex only)     point only
+wrote /home/sutripa/EffectorHunt/paper/figures/roc_full/roc_full.{pdf,png,tif} and /home/sutripa/EffectorHunt/paper/figures/roc_full/auc_table.tsv (170 x 120 mm)
 done: /home/sutripa/EffectorHunt/paper/figures/roc_full/roc_full.png, /home/sutripa/EffectorHunt/data/benchmark/predictions/roc_curves/auc_ci.tsv

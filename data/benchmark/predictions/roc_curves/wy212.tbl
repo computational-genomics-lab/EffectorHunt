@@ -4021,5 +4021,5 @@ shuffled_823_HaRxL85_rep3            -          WY_r3                PF16810.9  
 # Target file:     /home/sutripa/eh_final/bench212/benchmark212.faa
 # Option settings: hmmsearch --tblout /home/sutripa/EffectorHunt/data/benchmark/predictions/roc_curves/wy212.tbl --noali -E 1e10 --domE 1e10 --max --cpu 8 /home/sutripa/EffectorHunt/models/WY_domain.hmm /home/sutripa/eh_final/bench212/benchmark212.faa 
 # Current dir:     /home/sutripa/eh_final/bench212
-# Date:            Mon Nov 16 11:38:33 2026
+# Date:            Mon Nov 16 12:53:42 2026
 # [ok]
