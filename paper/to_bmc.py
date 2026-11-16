@@ -172,12 +172,14 @@ require a separate licence for commercial use.
 
 ABBREVIATIONS = [
     ("aa", "amino acids"),
+    ("AUC", "area under the ROC curve"),
     ("CI", "confidence interval"),
     ("CRN", "Crinkler"),
     ("FP", "false positive"),
     ("GA", "gathering threshold"),
     ("HMM", "hidden Markov model"),
     ("ORF", "open reading frame"),
+    ("ROC", "receiver operating characteristic"),
     ("SD", "standard deviation"),
 ]
 
