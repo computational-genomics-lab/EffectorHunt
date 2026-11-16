@@ -13,7 +13,7 @@ Checks
      against batch_summary.tsv / effectorhunt_results.tsv of eh_rerun_20261030
   B  numbers quoted in the text (ratios, deltas vs published, ranges) recomputed from the runs
   C  data/results_summary.tsv section genomes2026 against the runs (figures are drawn from it)
-  D  hygiene: stale strings, provisional ROC numbers, Section/Table cross-references,
+  D  hygiene: stale strings, ROC values against auc_ci.tsv, Section/Table cross-references,
      citation keys missing from the .bib, [[placeholders]] still open
 Exit status = number of FAIL lines (0 = clean). WARN and INFO never fail the audit.
 """
@@ -306,13 +306,21 @@ else:
 print("\n== D  hygiene")
 for s, why in [("supplied by the authors", "P. melonis is public now (WB, GCA_042257365.1)"),
                ("available from the corresponding author on request", "every assembly is public"),
-               ("| local |", "draft P. melonis row"), ("6-14 times", "corrected range is 5.6-13.7"),
+               ("| local |", "draft P. melonis row"), ("6-14 times", "corrected range is 5.6-13.6"),
                ("mattered only where one assembly was fragmented", "contradicted by the P. capsici row of Table 5 (patch_integrate E1)"),
                ("was stable across assembly versions of the same isolate;", "contradicted by Table 5 (patch_integrate E3)")]:
     say("FAIL" if norm(s) in MDN else "PASS", f"stale text absent: '{s}'", why if norm(s) in MDN else "")
-for s in ["0.931", "0.565", "0.892", "0.326", "pAUC"]:
-    if s in md:
-        say("WARN", f"provisional full-ROC value '{s}' in the manuscript", "full ROC curves are not final (roc-full-curves-2026-11-05)")
+ci_path = os.path.join(os.path.dirname(a.summary) or ".", "benchmark", "predictions", "roc_curves", "auc_ci.tsv")
+if os.path.exists(ci_path):          # Supplementary Figure S8: every quoted AUC / pAUC value and interval
+    f3 = lambda x: f"{float(x):.3f}"
+    with open(ci_path) as fh:
+        for r in csv.DictReader(fh, delimiter="\t"):
+            e, lo, hi = f3(r["estimate"]), f3(r["ci_low"]), f3(r["ci_high"])
+            present(f"ROC {r['comparison']} {r['metric']}", [f"{e} ({lo}-{hi})", f"{e} (95% CI {lo}-{hi})"])
+    say("FAIL" if "Full ROC curves on the 212-effector benchmark" not in MDN else "PASS",
+        "Supplementary Figure S8 legend describes the full-ROC figure")
+else:
+    say("SKIP", "ROC values (Supplementary Figure S8)", f"{ci_path} not found")
 heads = set(re.findall(r"^#+\s+(\d+(?:\.\d+)+)\b", md, flags=re.M))
 cited = set()
 for m in re.finditer(r"Sections?\s+((?:\d+\.\d+(?:\.\d+)*)(?:\s*(?:,|and|-|–)\s*\d+\.\d+(?:\.\d+)*)*)", md):
@@ -336,7 +344,7 @@ say("WARN" if ph else "PASS", f"open placeholders: {len(ph)}", ", ".join(ph))
 if "Claims made without a citation" in md:
     say("WARN", "internal appendix 'Claims made without a citation' still in the manuscript", "remove before submission")
 say("INFO", "Implementation describes Loop 1 / frozen model library (Fig. 2)",
-    "found" if re.search(r"Loop 1|frozen (model )?(library|registry)", md, flags=re.I) else "NOT found -- Fig. 2 shows it, the text should too")
+    "found" if re.search(r"Loop 1|model library built once|frozen (model )?(library|registry)", md, flags=re.I) else "NOT found -- Fig. 2 shows it, the text should too")
 
 print(f"\nSUMMARY  " + "  ".join(f"{k} {v}" for k, v in OUT.items()))
 sys.exit(OUT["FAIL"])

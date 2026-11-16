@@ -206,6 +206,19 @@ def main() -> int:
             shutil.copy2(tmp / f"roc_space.{ext}", DIRS["add"] / f"FigS8.{ext}")
         shutil.rmtree(tmp)
         print("  s8     -> additional/FigS8 (roc_space_figure.py)")
+        # 2026-11-16: Supplementary Figure S8 is the full-ROC figure (scripts/make_full_roc.sh ->
+        # paper/figures/roc_full/, AUC and pAUC with bootstrap CIs). It needs the comparator
+        # outputs in ~/eh_final/bench212 and hmmsearch, so it is not redrawn here: the committed
+        # files replace the roc_space output copied above.
+        import pathlib as _pl, shutil as _sh
+        _rf = _pl.Path(__file__).resolve().parents[1] / "paper" / "figures" / "roc_full"
+        _n = 0
+        for _ext in ("png", "pdf", "tif"):
+            if (_rf / f"roc_full.{_ext}").exists():
+                _sh.copy2(_rf / f"roc_full.{_ext}", DIRS["add"] / f"FigS8.{_ext}")
+                _n += 1
+        print(f"  s8     -> additional/FigS8 replaced by paper/figures/roc_full ({_n} files)" if _n else
+              "!! Fig. S8: paper/figures/roc_full/roc_full.* not found - run scripts/make_full_roc.sh")
 
     print(f"\nBMC figure check (max {MAX_W_MM:.0f} x {MAX_H_MM:.0f} mm; font floor {FLOOR} pt)")
     print(f"{'file':7s} {'w mm':>6s} {'h mm':>6s} {'min pt':>7s} {'printed':>8s}  issues")

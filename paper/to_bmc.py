@@ -226,8 +226,8 @@ ADDITIONAL_FILES = """\
 Figures S1–S8 and Tables S1a, S1b, S2 and S3: class sensitivity against
 database size (S1), secretome fraction and RxLR ratio by input type on the same assembly (S2), classification runtime (S3), pairwise tool complementarity (S4),
 class counts across eight assemblies (S5), the training-set leakage control (S6),
-the RxLR window-width sweep (S7), the ROC-space comparison with comparator
-curves (S8), assemblies and all class counts for every genome run (S1a), RxLR evidence by
+the RxLR window-width sweep (S7), full ROC curves with bootstrap confidence
+intervals (S8), assemblies and all class counts for every genome run (S1a), RxLR evidence by
 group (S1b), per-model CRN comparison on *P. infestans* (S2), and
 CRN architecture precision on *P. sorghi* (S3).
 

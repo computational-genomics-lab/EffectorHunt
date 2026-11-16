@@ -361,6 +361,30 @@ the tool's own calls. Areas under the curves are not compared, because
 EffectorHunt combines motif rules with per-model thresholds and has no single
 score to sweep.
 
+Sweeping each tool's own score gives complete receiver operating characteristic
+(ROC) curves (Supplementary Figure S8). The area under the curve (AUC) is 0.932
+(95% CI 0.907–0.954) for EffectorHunt, 0.892 (0.868–0.914) for EffectorO and
+0.824 (0.795–0.851) for EffectorP 3.0; EffectorHunt exceeds EffectorO by 0.040
+(0.018–0.062) and EffectorP 3.0 by 0.108 (0.078–0.139). The tools differ most
+at the low background rates that matter at genome scale: the partial AUC up to
+5% background, normalised to 0–1, is 0.591 (0.503–0.674) for EffectorHunt
+against 0.326 (0.261–0.396) and 0.168 (0.116–0.226), differences of 0.265
+(0.169–0.360) and 0.423 (0.333–0.515). Confidence intervals are percentile
+intervals from 2,000 bootstrap replicates that resample effectors and
+background proteins separately and score all three tools on each resample
+(`scripts/roc_bootstrap.py`). They treat proteins as independent, so homology
+among the curated effectors is likely to make them too narrow; the AUC
+difference from EffectorO, whose lower bound is 0.018, is the result most
+exposed to this. EffectorHunt has no single score. Its curve ranks `RXLR` motif
+calls first, then calls by the relaxed RxLR-family motif classes, each ordered
+by WY-domain bit score, and then lowers the WY threshold; it therefore passes
+through the default setting by construction, and proteins without a WY score
+(7% of the background axis) are tied and drawn as straight lines. effectR is
+shown at its two reported operating points only: it rebuilds its HMM from its
+own regular-expression hits on every run and retains no per-protein score, and
+a deterministic single-threaded rebuild on the same input recovered 112 rather
+than 114 of the 212 effectors.
+
 Precision on a benchmark is fixed by its composition — here 212 effectors in
 2,212 real proteins, 9.6% — and a genome search will not share it. Because each
 tool's recall and background rate are measured separately, the precision they
@@ -916,24 +940,27 @@ beyond the shipped RxLR family, of which **none** carries HMM
 support, against 23.8% for the family itself. A window width cannot be
 calibrated on a curated set.
 
-**Supplementary Figure S8.** ROC-space comparison on the 212-effector
-benchmark. Sensitivity on 212 curated RxLR effectors against false-positive
-rate on 2,000 secreted background proteins; bars are Wilson 95% intervals.
-(**a**) Each tool at its shipped setting, with curves sweeping EffectorO's and
-EffectorP 3.0's own effector probabilities; below the lowest probability a tool
-reports, no curve is drawn. (**b**) The low-background region enlarged. The
-vertical line marks EffectorHunt's background rate (51/2,000), at which
-EffectorO recovers 75/212 (35.4%) and EffectorP 3.0 35/212 (16.5%), against
-155/212 (73.1%) for EffectorHunt. No tool lies in the shaded region, where it
-would be both more sensitive than EffectorHunt and make fewer background calls.
-Nine background proteins score exactly 0.5 in EffectorO and are not called by
-it, so its curve passes 189/502 at that cutoff; Table 2 uses the tool's own
-calls (493). Shuffled decoys are not used as negatives (main text, "The
-shuffled-decoy control is invalid for composition-based classifiers").
-EffectorHunt has no single score to sweep, so it is shown as a point and no
-area under the curve is reported.
-
----
+**Supplementary Figure S8.** Full ROC curves on the 212-effector benchmark.
+Sensitivity on the 212 curated RxLR effectors against the false-positive rate
+on the 2,000 secreted background proteins; shuffled decoys are not used as
+negatives. **a** The whole ROC space. **b** The region up to 5% background,
+where the tools differ. Solid lines sweep a tool's own score: EffectorO's
+effector probability; EffectorP 3.0's effector probability, or one minus its
+non-effector probability where no effector probability is printed; for
+EffectorHunt, `RXLR` motif calls and then the relaxed RxLR-family motif calls,
+each ordered by WY-domain bit score, followed by the WY threshold. Dashed
+segments join proteins to which a tool gives no score; they are tied and drawn
+straight, the standard ROC treatment of ties. Markers show the default settings
+of Table 2, with Wilson 95% confidence intervals in **b**; the vertical line
+marks EffectorHunt's background rate. EffectorO gives nine background proteins
+a probability of exactly 0.5, its cutoff, without calling them, so its marker
+(493 background calls) lies within a tied step of its curve that ends at 502.
+effectR is shown as points because it rebuilds its HMM on every run and reports
+no per-protein score. The key gives the area under each curve and the partial
+area up to 5% background (normalised to 0–1), with 95% confidence intervals
+from 2,000 paired, stratified bootstrap replicates. A curve is drawn only after
+`scripts/roc_curve_check.py` reproduces that tool's Table 2 calls from its
+scores; the figure is regenerated by `scripts/make_full_roc.sh`.
 
 # Supplementary tables
 
