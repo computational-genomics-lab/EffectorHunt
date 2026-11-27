@@ -1,0 +1,328 @@
+{
+ "_comment": [
+  "Expected results for data/testdata/test_genome.fna. Checked by",
+  "scripts/selftest_check.py. Generated and verified with EMBOSS getorf 6.6",
+  "and HMMER 3.4 using EffectorHunt's own threshold flags from",
+  "effectorhunt/hmm.py threshold_flags() and the shipped config/models.yaml.",
+  "",
+  "HARD expectations depend only on getorf, hmmsearch and the shipped models,",
+  "so they are asserted exactly. SOFT expectations depend on SignalP, TMHMM",
+  "and EffectorP versions, so they are reported and only loosely bounded -",
+  "a soft miss is a warning, not a failure.",
+  "",
+  "This file encodes a SMOKE TEST. It is not a benchmark and no accuracy",
+  "figure may be quoted from it: see data/testdata/README.md."
+ ],
+ "effectorhunt_version_built_against": "0.8.0",
+ "classes_to_request": [
+  "EFFECTORS",
+  "RXLR",
+  "RXLR_NOEER",
+  "RXLR_LIKE",
+  "CRN",
+  "CRN_NTERM",
+  "WY",
+  "WY_STRICT"
+ ],
+ "hard": {
+  "n_orfs": 45,
+  "n_planted_proteins": 9,
+  "planted_proteins_recovered_exactly": 9,
+  "hmm_class_totals": {
+   "RXLR": 3,
+   "CRN": 2,
+   "CRN_NTERM": 2,
+   "WY": 5,
+   "WY_STRICT": 2
+  },
+  "unplanted_orfs_with_any_hmm_hit": 0,
+  "per_protein": {
+   "PvRXLR15": {
+    "getorf_id": "testcontig_1_1",
+    "hmm_classes": [
+     "RXLR",
+     "WY"
+    ],
+    "hmm_evidence": {
+     "RXLR": [
+      {
+       "model": "RXLR_PF16810",
+       "score": 69.3,
+       "evalue": "1.10e-21",
+       "dom_ievalue": "1.30e-21"
+      }
+     ],
+     "WY": [
+      {
+       "model": "WY_domain",
+       "score": 32.1,
+       "evalue": "3.20e-10",
+       "dom_ievalue": "3.90e-10"
+      }
+     ]
+    },
+    "motif_RxLR_pos": [
+     46
+    ],
+    "motif_dEER_pos": [
+     73
+    ],
+    "motif_LFLAK_pos": [],
+    "is_negative_control": false
+   },
+   "HaRxL75": {
+    "getorf_id": "testcontig_1_21",
+    "hmm_classes": [
+     "RXLR",
+     "WY"
+    ],
+    "hmm_evidence": {
+     "RXLR": [
+      {
+       "model": "RXLR_PF16810",
+       "score": 26.5,
+       "evalue": "1.70e-08",
+       "dom_ievalue": "2.00e-08"
+      }
+     ],
+     "WY": [
+      {
+       "model": "WY_domain",
+       "score": 22.9,
+       "evalue": "2.10e-07",
+       "dom_ievalue": "2.60e-07"
+      }
+     ]
+    },
+    "motif_RxLR_pos": [
+     50
+    ],
+    "motif_dEER_pos": [
+     55,
+     65
+    ],
+    "motif_LFLAK_pos": [],
+    "is_negative_control": false
+   },
+   "HaRxL13": {
+    "getorf_id": "testcontig_1_6",
+    "hmm_classes": [
+     "RXLR",
+     "WY"
+    ],
+    "hmm_evidence": {
+     "RXLR": [
+      {
+       "model": "RXLR_PF16810",
+       "score": 61.5,
+       "evalue": "2.90e-19",
+       "dom_ievalue": "3.40e-19"
+      }
+     ],
+     "WY": [
+      {
+       "model": "WY_domain",
+       "score": 19.7,
+       "evalue": "2.10e-06",
+       "dom_ievalue": "9.00e-06"
+      }
+     ]
+    },
+    "motif_RxLR_pos": [
+     48
+    ],
+    "motif_dEER_pos": [],
+    "motif_LFLAK_pos": [],
+    "is_negative_control": false
+   },
+   "HaRxL6": {
+    "getorf_id": "testcontig_1_15",
+    "hmm_classes": [
+     "WY",
+     "WY_STRICT"
+    ],
+    "hmm_evidence": {
+     "WY": [
+      {
+       "model": "WY_domain",
+       "score": 62.5,
+       "evalue": "1.30e-19",
+       "dom_ievalue": "2.30e-19"
+      }
+     ],
+     "WY_STRICT": [
+      {
+       "model": "WY_domain_strict",
+       "score": 62.5,
+       "evalue": "1.30e-19",
+       "dom_ievalue": "2.30e-19"
+      }
+     ]
+    },
+    "motif_RxLR_pos": [],
+    "motif_dEER_pos": [],
+    "motif_LFLAK_pos": [],
+    "is_negative_control": false
+   },
+   "HaRxL106": {
+    "getorf_id": "testcontig_1_11",
+    "hmm_classes": [
+     "WY",
+     "WY_STRICT"
+    ],
+    "hmm_evidence": {
+     "WY": [
+      {
+       "model": "WY_domain",
+       "score": 48.1,
+       "evalue": "3.50e-15",
+       "dom_ievalue": "8.70e-15"
+      }
+     ],
+     "WY_STRICT": [
+      {
+       "model": "WY_domain_strict",
+       "score": 48.1,
+       "evalue": "3.50e-15",
+       "dom_ievalue": "8.70e-15"
+      }
+     ]
+    },
+    "motif_RxLR_pos": [
+     41
+    ],
+    "motif_dEER_pos": [
+     51
+    ],
+    "motif_LFLAK_pos": [],
+    "is_negative_control": false
+   },
+   "PsG_134605": {
+    "getorf_id": "testcontig_2_18",
+    "hmm_classes": [
+     "CRN",
+     "CRN_NTERM"
+    ],
+    "hmm_evidence": {
+     "CRN": [
+      {
+       "model": "CRN_PF20147",
+       "score": 97.9,
+       "evalue": "1.30e-30",
+       "dom_ievalue": "1.60e-30"
+      },
+      {
+       "model": "CRN_128_sharp",
+       "score": 215.5,
+       "evalue": "6.80e-66",
+       "dom_ievalue": "7.50e-66"
+      },
+      {
+       "model": "CRN_nterm",
+       "score": 90.4,
+       "evalue": "1.30e-28",
+       "dom_ievalue": "2.50e-28"
+      }
+     ],
+     "CRN_NTERM": [
+      {
+       "model": "CRN_nterm_strict",
+       "score": 90.4,
+       "evalue": "1.30e-28",
+       "dom_ievalue": "2.50e-28"
+      }
+     ]
+    },
+    "motif_RxLR_pos": [],
+    "motif_dEER_pos": [],
+    "motif_LFLAK_pos": [
+     47
+    ],
+    "is_negative_control": false
+   },
+   "PITG_22968": {
+    "getorf_id": "testcontig_2_4",
+    "hmm_classes": [
+     "CRN",
+     "CRN_NTERM"
+    ],
+    "hmm_evidence": {
+     "CRN": [
+      {
+       "model": "CRN_PF20147",
+       "score": 80.5,
+       "evalue": "3.40e-25",
+       "dom_ievalue": "5.20e-25"
+      },
+      {
+       "model": "CRN_128_sharp",
+       "score": 174.0,
+       "evalue": "2.70e-53",
+       "dom_ievalue": "3.10e-53"
+      },
+      {
+       "model": "CRN_nterm",
+       "score": 92.4,
+       "evalue": "3.20e-29",
+       "dom_ievalue": "5.30e-29"
+      }
+     ],
+     "CRN_NTERM": [
+      {
+       "model": "CRN_nterm_strict",
+       "score": 92.4,
+       "evalue": "3.20e-29",
+       "dom_ievalue": "5.30e-29"
+      }
+     ]
+    },
+    "motif_RxLR_pos": [],
+    "motif_dEER_pos": [],
+    "motif_LFLAK_pos": [
+     47
+    ],
+    "is_negative_control": false
+   },
+   "scaffold_69_ORF437003_fr5": {
+    "getorf_id": "testcontig_2_11",
+    "hmm_classes": [],
+    "hmm_evidence": {},
+    "motif_RxLR_pos": [],
+    "motif_dEER_pos": [],
+    "motif_LFLAK_pos": [],
+    "is_negative_control": true
+   },
+   "shuffled_292_HaRxL29_rep2": {
+    "getorf_id": "testcontig_2_6",
+    "hmm_classes": [],
+    "hmm_evidence": {},
+    "motif_RxLR_pos": [],
+    "motif_dEER_pos": [],
+    "motif_LFLAK_pos": [],
+    "is_negative_control": true
+   }
+  }
+ },
+ "soft": {
+  "min_secreted_planted_effectors": 4,
+  "n_planted_effectors": 7,
+  "effectorp_min_coverage_of_secretome": 0.95,
+  "effectorp_min_effector_calls": 1,
+  "note": "SignalP 5 gives no SP call to a known minority of curated RxLRs (see docs/VALIDATION.md), so not all seven planted effectors are expected to reach the secretome."
+ },
+ "required_outputs": [
+  "all_orfs.faa",
+  "id_map.tsv",
+  "secretome.faa",
+  "effectors.faa",
+  "calls_signalp.tsv",
+  "calls_tm.tsv",
+  "calls_effectorp.tsv",
+  "effectorhunt_results.tsv",
+  "summary.json",
+  "report.html",
+  "stage1_secretome.json",
+  "stage2_effectors.json",
+  "stage3_classify.json"
+ ]
+}

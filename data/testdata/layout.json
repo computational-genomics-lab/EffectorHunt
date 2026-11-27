@@ -1,0 +1,74 @@
+[
+ {
+  "protein": "PvRXLR15",
+  "contig": "testcontig_1",
+  "strand": "+",
+  "length_aa": 136,
+  "source": "data/benchmark/positives212.faa",
+  "role": "RXLR: PF16810 69.3 bits + RxLR and dEER motifs"
+ },
+ {
+  "protein": "HaRxL75",
+  "contig": "testcontig_1",
+  "strand": "-",
+  "length_aa": 115,
+  "source": "data/benchmark/positives212.faa",
+  "role": "RXLR: weakest PF16810 hit kept above the 12.5-bit cutoff (26.5 bits)"
+ },
+ {
+  "protein": "HaRxL13",
+  "contig": "testcontig_1",
+  "strand": "+",
+  "length_aa": 148,
+  "source": "data/benchmark/positives212.faa",
+  "role": "RXLR with no dEER: exercises RXLR_NOEER"
+ },
+ {
+  "protein": "HaRxL6",
+  "contig": "testcontig_1",
+  "strand": "-",
+  "length_aa": 171,
+  "source": "data/benchmark/positives212.faa",
+  "role": "WY and WY_STRICT, no RxLR motif: WY must stand on its own"
+ },
+ {
+  "protein": "HaRxL106",
+  "contig": "testcontig_1",
+  "strand": "+",
+  "length_aa": 285,
+  "source": "data/benchmark/positives212.faa",
+  "role": "WY_STRICT plus RxLR/dEER motifs: multi-class provenance in one row"
+ },
+ {
+  "protein": "PsG_134605",
+  "contig": "testcontig_2",
+  "strand": "-",
+  "length_aa": 146,
+  "source": "data/validation/crn_haas2009/crn_pos_PsG.faa",
+  "role": "CRN: P. sojae, LxLFLAK at 47, CRN_nterm 90.4 bits"
+ },
+ {
+  "protein": "PITG_22968",
+  "contig": "testcontig_2",
+  "strand": "+",
+  "length_aa": 139,
+  "source": "data/validation/crn_haas2009/crn_pos_PITG.faa",
+  "role": "CRN: P. infestans, second species for the same class"
+ },
+ {
+  "protein": "scaffold_69_ORF437003_fr5",
+  "contig": "testcontig_2",
+  "strand": "-",
+  "length_aa": 91,
+  "source": "data/benchmark/bg.negative.faa",
+  "role": "NEGATIVE CONTROL: background secreted protein, no class expected"
+ },
+ {
+  "protein": "shuffled_292_HaRxL29_rep2",
+  "contig": "testcontig_2",
+  "strand": "+",
+  "length_aa": 175,
+  "source": "data/benchmark/decoys212.faa",
+  "role": "NEGATIVE CONTROL: shuffled effector, no class expected"
+ }
+]

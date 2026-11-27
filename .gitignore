@@ -58,6 +58,16 @@ calls_*.tsv
 !models/*.training.faa
 !data/**
 
+# The licensed-software rules at the top of this file (signalp*, tmhmm*) are
+# path-agnostic, so they also matched the test suite's fixtures -
+# tests/fixtures/signalp5_*.signalp5 and tmhmm2_short.tmhmm. Those are a few
+# hundred bytes of tab-separated text written to the published output formats,
+# not licensed software, and tests/test_secretome_formats.py cannot run without
+# them. Until these negations existed a fresh clone failed 11 tests - the first
+# thing a new user is told to run.
+!tests/fixtures/
+!tests/fixtures/**
+
 # ---------------------------------------------------------------------------
 # Python / editors
 # ---------------------------------------------------------------------------

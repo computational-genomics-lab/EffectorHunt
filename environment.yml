@@ -8,6 +8,13 @@ dependencies:
   - emboss>=6.6          # getorf, transeq
   - hmmer>=3.3           # hmmsearch, hmmbuild, hmmpress
   - effectorp=3.0        # EffectorP 3.0
+  - openjdk>=11          # REQUIRED BY EffectorP: it classifies by calling
+                         # `java -cp <its own dir>/weka-3-8-4/weka.jar`. Without
+                         # a JRE every run dies in stage 2, after SignalP and
+                         # TMHMM have already taken the best part of an hour.
+  - unzip                # EffectorP ships its WEKA jar as weka-3-8-4.zip and
+                         # resolves it beside EffectorP.py; it must be unpacked
+                         # there. scripts/install_effectorp.sh does this.
   - cd-hit>=4.8          # build-model: clustering
   - mafft>=7.5           # build-model: MSA (default)
   - clustalw>=2.1        # build-model: MSA (what your original pipeline used)

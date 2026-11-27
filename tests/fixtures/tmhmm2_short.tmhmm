@@ -1,0 +1,6 @@
+sp_clean	len=210	ExpAA=0.42	First60=0.31	PredHel=0	Topology=o
+sp_tm_in_sp	len=215	ExpAA=21.88	First60=21.44	PredHel=1	Topology=i5-27o
+sp_tm_real	len=320	ExpAA=43.17	First60=20.03	PredHel=2	Topology=i5-24o150-172i
+sp_nocs	len=180	ExpAA=19.90	First60=19.44	PredHel=1	Topology=i3-25o
+no_sp_no_tm	len=140	ExpAA=0.10	First60=0.05	PredHel=0	Topology=o
+no_sp_tm	len=400	ExpAA=66.20	First60=1.12	PredHel=3	Topology=o80-102i190-212o300-322i

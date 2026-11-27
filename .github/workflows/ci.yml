@@ -1,0 +1,71 @@
+name: tests
+
+# Everything here runs WITHOUT SignalP, TMHMM, EffectorP or HMMER: the parsers
+# are tested against recorded-format fixtures, and the shipped configs and test
+# data are checked against each other. The end-to-end check that does need
+# those tools is scripts/selftest.sh, which cannot run on a hosted runner
+# because SignalP and TMHMM are licence-gated.
+#
+# What this is actually guarding against, from experience in this repository:
+#   * a config/models.yaml that parses in review and not at run time
+#   * README commands and class names drifting from the installed CLI
+#   * data/testdata and its expected.json drifting apart, which would make
+#     scripts/selftest.sh fail on a correct installation
+#   * tests/fixtures being excluded by .gitignore again, which silently took
+#     11 tests out of a fresh clone
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.8", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: The test fixtures must be present
+        # They are gitignored by the licensed-software rules unless the
+        # negations in .gitignore are kept. A fresh clone without them fails
+        # 11 tests, so check it explicitly rather than reading it off a
+        # confusing pytest failure.
+        run: |
+          for f in tests/fixtures/signalp5_euk_summary.signalp5 \
+                   tests/fixtures/signalp5_gramneg_summary.signalp5 \
+                   tests/fixtures/tmhmm2_short.tmhmm \
+                   tests/fixtures/deeptmhmm.gff3 \
+                   tests/fixtures/effectorp3_real_output.txt; do
+            test -f "$f" || { echo "missing $f - check the !tests/fixtures/** negations in .gitignore"; exit 1; }
+          done
+
+      - name: Unit tests
+        run: python -m pytest -q
+
+      - name: The example genome must be present and regenerate identically
+        run: |
+          test -f data/testdata/test_genome.fna \
+            || { echo "data/testdata/test_genome.fna is missing - is it caught by the *.fna rule in .gitignore?"; exit 1; }
+          python3 data/testdata/make_test_genome.py /tmp/regen
+          diff -q /tmp/regen/test_genome.fna data/testdata/test_genome.fna
+          diff -q /tmp/regen/test_proteins.faa data/testdata/test_proteins.faa
+
+      - name: README matches the installed CLI
+        run: python3 scripts/check_readme.py
+
+      - name: The doctor runs and reports (it is allowed to find tools missing)
+        run: python3 scripts/eh_doctor.py --no-run-effectorp || true

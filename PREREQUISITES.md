@@ -4,8 +4,11 @@ EffectorHunt itself is `pip install`-able. Three of its dependencies are not,
 because DTU and SBC distribute them under an academic licence that requires you
 to fill in a registration form. You only need to do this once.
 
-Run `effectorhunt --check-tools -i dummy.fna -o /tmp/x` at any point to see
-exactly which pieces are reachable.
+Run `python3 scripts/eh_doctor.py` at any point to see exactly which pieces are
+reachable, what is wrong with the ones that are not, and how to fix each. It
+runs EffectorP for real on two sequences rather than trusting `which`, because
+the commonest EffectorP problem is a broken layout rather than a missing file.
+`effectorhunt --check-tools -i dummy.fna -o /tmp/x` is the lower-level version.
 
 ---
 
@@ -21,11 +24,63 @@ conda activate effectorhunt
 | EMBOSS `getorf` / `transeq` | ORF calling + translation | `bioconda::emboss` |
 | HMMER 3 `hmmsearch` | RXLR / CRN / WYL / custom classification | `bioconda::hmmer` |
 | EffectorP 3.0 | effector vs non-effector | `bioconda::effectorp` |
+| a Java runtime | EffectorP's WEKA classifier | `conda-forge::openjdk` |
 | pybiolib (DeepTMHMM) | free SP + TM fallback | `pip install pybiolib` |
 
-If `bioconda::effectorp` is unavailable for your platform, install manually
-from <https://github.com/JanaSperschneider/EffectorP-3.0> and point
-`tools.effectorp` in `config.yaml` at `EffectorP.py`.
+### EffectorP 3.0 — read this before installing it by hand
+
+```bash
+bash scripts/install_effectorp.sh --write-config
+```
+
+That does the whole job: fetches EffectorP 3.0, unzips its bundled WEKA, checks
+the layout, runs it on two sequences to prove it classifies, and writes the
+path into your config. Use it unless you have a reason not to.
+
+Installing EffectorP by hand goes wrong in three ways, and none of them
+produces a message that names EffectorP, EffectorHunt or your config file:
+
+1. **The bundled WEKA is never unzipped.** EffectorP resolves its classifier
+   jar relative to its own file — `<directory of EffectorP.py>/weka-3-8-4/weka.jar`
+   — and ships it as `weka-3-8-4.zip`. Unzipping it *in that same directory* is
+   a required install step:
+
+   ```bash
+   cd /path/to/EffectorP-3.0 && unzip weka-3-8-4.zip
+   ```
+
+   Skip it and every run dies in stage 2 with
+   `Path to WEKA software does not exist!`
+
+2. **`EffectorP.py` is copied or symlinked onto `PATH`.** It resolves
+   `functions.py`, 18 `TrainingData_*` directories and the WEKA jar beside its
+   own file, so a lone copy in `/usr/local/bin` is found by `--check-tools`,
+   runs, and then fails. Point `tools.effectorp` at the script **inside its own
+   install directory**:
+
+   ```yaml
+   tools:
+     effectorp: /home/you/tools/EffectorP-3.0/EffectorP.py
+   ```
+
+   Do not try to fix this with a symlink — whether that works depends on your
+   Python version, because it turns on whether `sys.path[0]` is resolved
+   through symlinks.
+
+3. **Java is missing.** EffectorP classifies by calling
+   `java -cp .../weka.jar`. A conda environment built before `openjdk` was
+   added to `environment.yml` can satisfy every other dependency and still
+   fail here:
+
+   ```bash
+   conda install -c conda-forge openjdk     # inside your environment
+   sudo apt-get install default-jre         # system-wide
+   ```
+
+Find an existing install with `find $HOME -name weka.jar 2>/dev/null`, or run
+`python3 scripts/eh_doctor.py`, which searches for EffectorP, reports which of
+the three you have, repairs the first with `--fix`, and proves the result works
+by running it.
 
 ---
 

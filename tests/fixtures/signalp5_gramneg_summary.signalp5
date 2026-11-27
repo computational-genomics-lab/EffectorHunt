@@ -1,0 +1,6 @@
+# SignalP-5.0	Organism: gram-	Timestamp: 20260921080000
+# ID	Prediction	SP(Sec/SPI)	TAT(Tat/SPI)	LIPO(Sec/SPII)	OTHER	CS Position
+classical	SP(Sec/SPI)	0.9812	0.0051	0.0092	0.0045	CS pos: 24-25. AQA-EF. Pr: 0.8451
+tat_sp	TAT(Tat/SPI)	0.0143	0.9611	0.0121	0.0125	CS pos: 33-34. AFA-QP. Pr: 0.7218
+lipo_sp	LIPO(Sec/SPII)	0.0088	0.0074	0.9762	0.0076	CS pos: 18-19. LAG-CS. Pr: 0.8803
+other	OTHER	0.0011	0.0008	0.0014	0.9967	
