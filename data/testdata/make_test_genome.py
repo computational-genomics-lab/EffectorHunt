@@ -159,11 +159,21 @@ def main() -> int:
     for parts in contigs.values():
         parts.append(filler(rng, 400))
 
+    # The contig NAME (first token) must stay stable: getorf derives every ORF
+    # identifier from it, and data/testdata/expected.json stores those.
+    DESC = {
+        "testcontig_1": ("EffectorHunt example contig 1 | 5 curated oomycete RxLR/WY "
+                         "effectors (Phytophthora, Hyaloperonospora, Plasmopara) "
+                         "in synthetic flanking DNA | smoke test, not a real assembly"),
+        "testcontig_2": ("EffectorHunt example contig 2 | 2 Phytophthora CRN effectors "
+                         "(P. sojae, P. infestans) + 2 negative controls "
+                         "in synthetic flanking DNA | smoke test, not a real assembly"),
+    }
     genome = outdir / "test_genome.fna"
     with open(genome, "w") as fh:
         for cname, parts in contigs.items():
             dna = "".join(parts)
-            fh.write(f">{cname} EffectorHunt synthetic test contig - not a real genome\n")
+            fh.write(f">{cname} {DESC[cname]}\n")
             for i in range(0, len(dna), 70):
                 fh.write(dna[i:i + 70] + "\n")
 

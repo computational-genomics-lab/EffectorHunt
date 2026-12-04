@@ -44,26 +44,68 @@ Most effector tools answer **"is this an effector?"** EffectorHunt answers **"wh
 
 ```bash
 # 1 · install
-git clone https://github.com/computational-genomics-lab/EffectorHunt.git
+git clone https://github.com/dasdeepbendu12-dev/EffectorHunt.git
 cd EffectorHunt
 pip install -e .
 effectorhunt --version          # → 0.8.0
 
 # 2 · point it at your third-party tools (see PREREQUISITES.md)
 cp config/config.example.yaml config/config.yaml
-$EDITOR config/config.yaml      # signalp, tmhmm, effectorp, getorf, hmmsearch
+python3 scripts/eh_doctor.py --fix     # finds them and fills the file in for you
+$EDITOR config/config.yaml             # check what it wrote; see the block below
 
 # 3 · check it works, on the example genome shipped with the repo
 bash scripts/selftest.sh -c config/config.yaml
 
-# 4 · run
+# 4 · run it on your own assembly
 effectorhunt predict \
-  -i genome.fna \
+  -i /path/to/your_assembly.fna \
   -o results/ \
   -c config/config.yaml \
   -t 16 \
   --classes EFFECTORS RXLR RXLR_NOEER RXLR_LIKE CRN CRN_NTERM WY WY_STRICT
 ```
+
+<details>
+<summary><b>What step 2 has to fill in — every key, with a real value</b></summary>
+
+Leaving a key blank is not neutral: EffectorHunt falls back to `PATH`, and for EffectorP that fallback is what fails. Find each path with `which <tool>`, or let `eh_doctor.py --fix` do it.
+
+```yaml
+tools:
+  # free, from conda — absolute paths
+  getorf:    /home/you/miniconda3/envs/effectorhunt/bin/getorf
+  hmmsearch: /home/you/miniconda3/envs/effectorhunt/bin/hmmsearch
+  transeq:                                  # only with params.find 2 or 3
+
+  # academic licence (PREREQUISITES.md)
+  tmhmm:     /opt/tmhmm-2.0c/bin/tmhmm
+  signalp:                                  # LEAVE BLANK — see below
+
+  # EffectorP: the script INSIDE its install directory, never a copy on PATH
+  effectorp: /home/you/tools/EffectorP-3.0/EffectorP.py
+
+  mafft:     /usr/bin/mafft                 # build-model only
+  cd-hit:    /usr/bin/cd-hit                # build-model only
+```
+
+Two keys behave unlike the rest, and both have bitten people:
+
+- **`signalp` must stay blank.** SignalP 5.0 locates its own data files relative to how it was invoked, so an absolute path makes it search `<dir><dir>/signalp` and fail. EffectorHunt calls it by bare name, which is correct. Just make sure `signalp` is on your `PATH`.
+- **`effectorp` must be the script inside its own install directory.** EffectorP resolves `functions.py`, its `TrainingData_*` folders and `weka-3-8-4/weka.jar` beside its own file. A copy at `/usr/local/bin/EffectorP.py` passes the tool probe, runs, and then dies in stage 2 with:
+
+  ```
+  Path to WEKA software does not exist!
+  ```
+
+  That message names neither EffectorHunt nor your config file, and it appears only after SignalP and TMHMM have already run — 20–60 minutes into a real genome. Locate the right path with `find $HOME -name weka.jar 2>/dev/null`, or run `bash scripts/install_effectorp.sh --write-config`.
+
+Verify before trusting it — this runs EffectorP for real on two sequences rather than checking that a file exists:
+
+```bash
+python3 scripts/eh_doctor.py
+```
+</details>
 
 > [!IMPORTANT]
 > **Run step 3 before your first real genome.** `scripts/selftest.sh` runs all three stages on [`data/testdata/test_genome.fna`](data/testdata/README.md) — an example assembly of 2 contigs and 9,991 bp carrying 9 known proteins — and checks the output against a stored expectation. It takes about two minutes and ends in `SELFTEST PASSED`, or a table naming the component that failed.
