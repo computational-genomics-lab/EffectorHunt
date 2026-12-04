@@ -15,9 +15,16 @@ So the region is chosen by evidence. This script locates the repository's own
 curated P. sojae CRN proteins (data/validation/crn_haas2009/crn_pos_PsG.faa,
 from Haas et al. 2009 Supplementary Table 10) inside the assembly by exact
 peptide matching against all six translation frames, then keeps the window
-holding the most distinct curated proteins. The result is a real genomic
+holding the most distinct curated proteins. That window is finally trimmed to
+the anchors it found plus --pad of flanking DNA on each side, so no anchored
+gene is left cut in half by a region edge. The result is a real genomic
 sequence, with real gene density, repeats and intergenic DNA, that provably
 contains published effectors.
+
+Counts are reported two ways. Curated CRNs include near-identical paralogs, so
+one genomic locus can match seeds from several curated proteins; the number of
+loci is therefore the honest count of effector genes in the region, and the
+number of curated proteins matched is an upper bound on it.
 
 Pure standard library, so it runs anywhere the assembly is. It needs no
 EffectorHunt tools: it does not predict anything, it only finds and cuts.
@@ -95,7 +102,16 @@ def main() -> int:
     ap.add_argument("--anchors", type=Path, default=DEFAULT_ANCHORS,
                     help="curated proteins to locate (default: the repo's P. sojae CRNs)")
     ap.add_argument("--window", type=int, default=300_000,
-                    help="region length in bp (default 300000)")
+                    help="window length in bp used to choose the region "
+                         "(default 300000); the region itself is then trimmed "
+                         "to the anchors plus --pad")
+    ap.add_argument("--pad", type=int, default=25_000,
+                    help="minimum flanking DNA kept beyond the outermost "
+                         "anchor, so no effector gene is cut by a region edge "
+                         "(default 25000)")
+    ap.add_argument("--locus-gap", type=int, default=5_000,
+                    help="anchors closer together than this are reported as "
+                         "one locus (default 5000)")
     ap.add_argument("--seed-len", type=int, default=24,
                     help="peptide seed length (default 24)")
     ap.add_argument("--seeds-per-protein", type=int, default=2)
@@ -176,11 +192,63 @@ def main() -> int:
             key = (len(members), -start)
             if best is None or key > (best[0], -best[2]):
                 best = (len(members), scaf, start, end, members)
-    n, scaf, start, end, members = best
-    print(f"\nbest window: {scaf}:{start:,}-{end:,} "
-          f"({end - start:,} bp) with {n} distinct curated proteins")
+    n, scaf, start, end, _m = best
+    scaf_len = lengths[scaf]
+    hv = sorted(hits[scaf])
+
+    def members_in(lo: int, hi: int) -> dict[str, int]:
+        """protein -> 5'-most seed offset, for seeds inside [lo, hi)."""
+        out: dict[str, int] = {}
+        for q, p, _s, _f in hv:
+            if lo <= q < hi and (p not in out or q < out[p]):
+                out[p] = q
+        return out
+
+    # Re-cut the region so every anchor keeps at least --pad of flanking DNA.
+    # The window maximiser happily puts its edge in the middle of a cluster; an
+    # anchor 400 bp from the edge means that gene is cut in half, and a
+    # truncated ORF is not the effector the example claims to contain.
+    max_len = a.window + 4 * a.pad
+    members = members_in(start, end)
+    for _ in range(5):
+        lo = min(members.values()) - a.pad
+        hi = max(members.values()) + a.seed_len * 3 + a.pad
+        new_start, new_end = max(0, lo), min(scaf_len, hi)
+        if new_end - new_start > max_len:
+            break
+        grown = members_in(new_start, new_end)
+        if (new_start, new_end) == (start, end) and grown == members:
+            break
+        start, end, members = new_start, new_end, grown
+    n = len(members)
+
+    # Anchors still close to an edge, if the length cap stopped the growth.
+    # The scaffold's own ends do not count: a gene near them is not truncated
+    # by this script, it is where the assembly stops.
+    clipped = sorted(p for p, q in members.items()
+                     if (start > 0 and q - start < a.pad)
+                     or (end < scaf_len and end - q < a.pad))
+
+    # Distinct loci. P. sojae CRNs sit in tandem arrays and the curated set
+    # holds near-identical paralogs, so several curated proteins can match one
+    # locus: a protein count alone overstates how many genes are in the region.
+    loci: list[list[str]] = []
+    last = -(10 ** 9)
+    for p, q in sorted(members.items(), key=lambda kv: kv[1]):
+        if loci and q - last <= a.locus_gap:
+            loci[-1].append(p)
+        else:
+            loci.append([p])
+        last = q
+
+    print(f"\nregion: {scaf}:{start + 1:,}-{end:,} ({end - start:,} bp)")
+    print(f"  {n} distinct curated proteins at {len(loci)} loci "
+          f"(anchors within {a.locus_gap:,} bp counted as one locus)")
     for p, q in sorted(members.items(), key=lambda kv: kv[1]):
         print(f"    {p:14s} at +{q - start:,} in the region")
+    if clipped:
+        print(f"  !! within {a.pad:,} bp of a region edge, gene may be "
+              f"truncated: {', '.join(clipped)}")
 
     # ------------------------------------------------------------- extract
     seq = None
@@ -195,7 +263,7 @@ def main() -> int:
     out_fna = a.outdir / "psojae_region.fna"
     header = (f"{scaf}_{start + 1}_{end} Phytophthora sojae "
               f"{acc} | region {scaf}:{start + 1}-{end} | "
-              f"{n} curated CRN effectors from Haas 2009 | "
+              f"{n} curated CRN effectors from Haas 2009 at {len(loci)} loci | "
               f"real genomic sequence, example input for EffectorHunt")
     with open(out_fna, "w") as fh:
         fh.write(f">{header}\n")
@@ -216,13 +284,27 @@ def main() -> int:
         "n_percent": round(100 * seq.count("N") / max(1, len(seq)), 2),
         "anchor_file": str(a.anchors.relative_to(REPO)) if a.anchors.is_relative_to(REPO) else str(a.anchors),
         "anchor_seed_len_aa": a.seed_len,
+        "pad_bp": a.pad,
+        "locus_gap_bp": a.locus_gap,
         "curated_proteins_in_region": {p: q - start for p, q in sorted(members.items(), key=lambda kv: kv[1])},
+        "loci": [{"proteins": grp,
+                  "first_anchor_offset": members[grp[0]] - start,
+                  "last_anchor_offset": members[grp[-1]] - start}
+                 for grp in loci],
+        "n_curated_proteins": n,
+        "n_loci": len(loci),
+        "anchors_near_edge": clipped,
         "record_name": header.split()[0],
         "note": ("Region chosen as the window containing the most distinct "
                  "curated P. sojae CRN proteins, located by exact peptide "
-                 "match in all six frames. Expected EffectorHunt output is "
-                 "NOT in this file: generate it with getorf and hmmsearch on "
-                 "this region."),
+                 "match in all six frames, then trimmed to those anchors plus "
+                 "pad_bp of flanking DNA so no anchored gene is cut by an "
+                 "edge. Several curated proteins can match one locus because "
+                 "the curated CRNs include near-identical paralogs, so n_loci "
+                 "is the honest count of effector loci, not "
+                 "n_curated_proteins. Expected EffectorHunt output is NOT in "
+                 "this file: generate it with getorf and hmmsearch on this "
+                 "region."),
     }
     (a.outdir / "psojae_region.json").write_text(json.dumps(prov, indent=1) + "\n")
 

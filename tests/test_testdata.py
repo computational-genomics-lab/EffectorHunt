@@ -195,3 +195,72 @@ def test_generator_reproduces_the_shipped_files(tmp_path):
         assert (tmp_path / fn).read_text() == (TD / fn).read_text(), (
             f"{fn} regenerated differently from the committed copy - either the "
             f"generator or the committed file has changed")
+
+
+# --------------------------------------------------------------------------
+# make_real_example.py: the region it cuts must not end in the middle of an
+# anchored effector gene. The window maximiser on its own will do exactly
+# that whenever the densest cluster sits at a window edge, which is how the
+# first P. sojae region came out with seven anchors 400 bp from its end.
+
+REAL_GENERATOR = TD / "make_real_example.py"
+ANCHOR_FAA = REPO / "data" / "validation" / "crn_haas2009" / "crn_pos_PsG.faa"
+
+
+def test_real_example_keeps_flanking_dna_around_every_anchor(tmp_path):
+    if not ANCHOR_FAA.exists():
+        pytest.skip("curated anchor file not present in this checkout")
+    import random
+
+    window, pad = 20_000, 2_000
+    prots = [(n, s.strip().rstrip("*")) for n, s in read_fasta(ANCHOR_FAA)]
+    seeds = []
+    for name, seq in prots:
+        if len(seq) < 48:
+            continue
+        i = int(len(seq) * 0.45)
+        s = seq[i:i + 24]
+        if len(s) == 24 and set(s) <= set(CODON):
+            seeds.append((name, "".join(CODON[c] for c in s)))
+        if len(seeds) == 4:
+            break
+    assert len(seeds) == 4, "not enough clean anchor seeds to build the case"
+
+    # One anchor at 10,000, then three packed just inside pos + window - 2,000,
+    # i.e. right against the edge of the window the maximiser will choose.
+    rng = random.Random(7)
+    scaf = [rng.choice("ACGT") for _ in range(60_000)]
+    for (_n, cds), at in zip(seeds, (10_000, 27_500, 27_620, 27_740)):
+        scaf[at:at + len(cds)] = list(cds)
+    genome = tmp_path / "standin.fna"
+    genome.write_text(">NW_test.1 stand-in\n" + "\n".join(
+        "".join(scaf[i:i + 70]) for i in range(0, len(scaf), 70)) + "\n")
+
+    out = tmp_path / "real"
+    r = subprocess.run([sys.executable, str(REAL_GENERATOR), str(genome),
+                        str(out), "--window", str(window), "--pad", str(pad)],
+                       capture_output=True, text=True)
+    assert r.returncode == 0, f"extractor failed: {r.stderr[-2000:]}"
+
+    prov = json.loads((out / "psojae_region.json").read_text())
+    offsets = prov["curated_proteins_in_region"]
+    assert len(offsets) >= 2, f"expected several anchors, got {offsets}"
+    assert prov["anchors_near_edge"] == [], (
+        f"anchors left against a region edge: {prov['anchors_near_edge']}")
+
+    start, end = prov["region_start_1based"] - 1, prov["region_end"]
+    length = prov["region_length"]
+    for name, off in offsets.items():
+        if start > 0:
+            assert off >= pad, f"{name} is only {off} bp from the region start"
+        if end < prov["scaffold_length"]:
+            assert length - off >= pad, (
+                f"{name} is only {length - off} bp from the region end")
+
+    assert 1 <= prov["n_loci"] <= prov["n_curated_proteins"]
+
+    seq = "".join(l.strip() for l in (out / "psojae_region.fna").read_text()
+                  .splitlines() if not l.startswith(">"))
+    assert len(seq) == length
+    import hashlib
+    assert hashlib.md5(seq.encode()).hexdigest() == prov["region_md5"]
