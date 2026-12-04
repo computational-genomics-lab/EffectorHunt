@@ -1,0 +1,66 @@
+{
+ "source_file": "GCF_000149755.1_P.sojae_V3.0_genomic.fna",
+ "source_md5": "a3a55236d2a20ce45436247c4a056063",
+ "assembly_accession_from_filename": "GCF_000149755.1_P.sojae_V3.0",
+ "scaffold": "NW_009258122.1",
+ "scaffold_length": 3549547,
+ "region_start_1based": 2536995,
+ "region_end": 2682303,
+ "region_length": 145309,
+ "region_md5": "2a8c42d3fef1d56e56854261353a90b8",
+ "gc_percent": 53.14,
+ "n_percent": 0.07,
+ "anchor_file": "data/validation/crn_haas2009/crn_pos_PsG.faa",
+ "anchor_seed_len_aa": 24,
+ "pad_bp": 25000,
+ "locus_gap_bp": 5000,
+ "curated_proteins_in_region": {
+  "PsG_144583": 25000,
+  "PsG_143952": 25144,
+  "PsG_125578": 25222,
+  "PsG_131185": 25309,
+  "PsG_143819": 25390,
+  "PsG_136714": 25516,
+  "PsG_139425": 25649,
+  "PsG_126853": 27105,
+  "PsG_144670": 27216,
+  "PsG_131290": 27456,
+  "PsG_141914": 117623,
+  "PsG_142770": 119565,
+  "PsG_126709": 120144,
+  "PsG_159137": 120237
+ },
+ "loci": [
+  {
+   "proteins": [
+    "PsG_144583",
+    "PsG_143952",
+    "PsG_125578",
+    "PsG_131185",
+    "PsG_143819",
+    "PsG_136714",
+    "PsG_139425",
+    "PsG_126853",
+    "PsG_144670",
+    "PsG_131290"
+   ],
+   "first_anchor_offset": 25000,
+   "last_anchor_offset": 27456
+  },
+  {
+   "proteins": [
+    "PsG_141914",
+    "PsG_142770",
+    "PsG_126709",
+    "PsG_159137"
+   ],
+   "first_anchor_offset": 117623,
+   "last_anchor_offset": 120237
+  }
+ ],
+ "n_curated_proteins": 14,
+ "n_loci": 2,
+ "anchors_near_edge": [],
+ "record_name": "NW_009258122.1_2536995_2682303",
+ "note": "Region chosen as the window containing the most distinct curated P. sojae CRN proteins, located by exact peptide match in all six frames, then trimmed to those anchors plus pad_bp of flanking DNA so no anchored gene is cut by an edge. Several curated proteins can match one locus because the curated CRNs include near-identical paralogs, so n_loci is the honest count of effector loci, not n_curated_proteins. Expected EffectorHunt output is NOT in this file: generate it with getorf and hmmsearch on this region."
+}

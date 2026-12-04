@@ -112,3 +112,15 @@ paper/figures/roc_space/
 # run logs of the iteration test
 analyses/iteration_test/*.log
 .Rhistory
+
+# ---------------------------------------------------------------------------
+# Source assemblies for the realistic example input. These are large (the
+# P. sojae V3.0 assembly is 80 MB) and already public; the accession and md5
+# of the one a region was cut from are recorded in
+# data/testdata/real/psojae_region.json, so the region stays reproducible
+# without the assembly being repository content. Keep the extracted region,
+# never the assembly. These rules come after the "!data/**" negation above,
+# and in gitignore the last matching rule wins.
+data/testdata/real/*_genomic.fna
+data/testdata/real/GCA_*
+data/testdata/real/GCF_*
