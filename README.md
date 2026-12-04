@@ -53,7 +53,10 @@ effectorhunt --version          # → 0.8.0
 cp config/config.example.yaml config/config.yaml
 $EDITOR config/config.yaml      # signalp, tmhmm, effectorp, getorf, hmmsearch
 
-# 3 · run
+# 3 · check it works, on the example genome shipped with the repo
+bash scripts/selftest.sh -c config/config.yaml
+
+# 4 · run
 effectorhunt predict \
   -i genome.fna \
   -o results/ \
@@ -61,6 +64,13 @@ effectorhunt predict \
   -t 16 \
   --classes EFFECTORS RXLR RXLR_NOEER RXLR_LIKE CRN CRN_NTERM WY WY_STRICT
 ```
+
+> [!IMPORTANT]
+> **Run step 3 before your first real genome.** `scripts/selftest.sh` runs all three stages on [`data/testdata/test_genome.fna`](data/testdata/README.md) — an example assembly of 2 contigs and 9,991 bp carrying 9 known proteins — and checks the output against a stored expectation. It takes about two minutes and ends in `SELFTEST PASSED`, or a table naming the component that failed.
+>
+> The reason is the cost ordering: on a real genome SignalP and TMHMM run for 20–60 minutes *before* EffectorP is reached, so a misconfigured EffectorP surfaces an hour into the run. The example genome surfaces it in minute two. If anything is missing or broken, `python3 scripts/eh_doctor.py` reports every tool with its path and its problem, and `--fix` repairs what it can.
+>
+> The example genome is a plumbing check, **not** a benchmark — some of its planted sequences are in EffectorHunt's own training data, so no accuracy figure may be quoted from it. The leakage-controlled benchmark is `data/benchmark/`.
 
 > [!TIP]
 > **File extensions are the switch.** `.fna` / `.fa` → treated as a genome, six-frame ORFs called with `getorf`. `.faa` → treated as a proteome, `getorf` skipped. A protein FASTA named `.fa` will be translated as nucleotide and give you hundreds of thousands of nonsense "ORFs" — symlink it to `.faa` first.
@@ -379,9 +389,13 @@ The benchmark gain was real and entirely in-sample: iteration was learning the t
 | SignalP **or** Phobius | SignalP 5.0b | stage 1 |
 | TMHMM **or** DeepTMHMM | TMHMM 2.0 | stage 1 |
 | EffectorP | 3.0 | stage 2 |
+| **Java runtime** | OpenJDK 11 | stage 2 — EffectorP calls `java` |
 | MAFFT | 7.490 | model building only |
 | CD-HIT | — | model building only |
 | PyYAML | — | — |
+
+> [!WARNING]
+> **EffectorP needs two things that are easy to miss.** It resolves its WEKA classifier jar relative to its own file — `<directory of EffectorP.py>/weka-3-8-4/weka.jar` — and ships that jar zipped, so `unzip weka-3-8-4.zip` inside the install directory is a required step. It also invokes `java`, which no conda recipe here installs for you. A copy of `EffectorP.py` placed on `PATH` is found by the tool probe, runs, and then fails in stage 2, because `functions.py`, the `TrainingData_*` directories and the jar all live beside the real script. `bash scripts/install_effectorp.sh --write-config` does the whole job and verifies it classifies; `python3 scripts/eh_doctor.py` diagnoses an existing install. There is no `effectorp` package in bioconda.
 
 > [!WARNING]
 > **SignalP 5.0, TMHMM 2.0 and Phobius are distributed under academic licences and require a separate licence for commercial use.** They are not redistributed here. EffectorHunt itself is MIT with no restrictions. See [`PREREQUISITES.md`](PREREQUISITES.md).
@@ -432,11 +446,16 @@ EffectorHunt/
 ├── models/                  # frozen HMMs + PROVENANCE.md
 ├── data/
 │   ├── benchmark/           # positives212 · decoys212 · background · predictions
+│   ├── testdata/            # example genome + expected result for the self-test
 │   └── validation/          # WY and CRN calibration sets
 ├── docs/                    # RUNBOOK · BENCHMARK_PROTOCOL · TWO_LOOP_ARCHITECTURE · VALIDATION
 ├── scripts/                 # every figure, table and statistic
+│   ├── install.sh           # clone → verified installation, one command
+│   ├── install_effectorp.sh # EffectorP 3.0 with its WEKA unpacked, verified
+│   ├── eh_doctor.py         # what is installed, what is broken, how to fix it
+│   └── selftest.sh          # the whole pipeline on the example genome
 ├── analyses/iteration_test/ # the pre-registered iteration experiment
-├── tests/                   # 150 tests
+├── tests/                   # 161 tests
 └── PREREQUISITES.md
 ```
 
@@ -444,9 +463,14 @@ EffectorHunt/
 
 ## 🩺 Troubleshooting
 
+**First, run `python3 scripts/eh_doctor.py`.** It reports every external tool with its path and its problem, runs EffectorP on two probe sequences rather than trusting `which`, and `--fix` repairs what it can and writes a config from the paths it verified. Then `bash scripts/selftest.sh` tells you which stage is at fault, on the example genome, in two minutes.
+
 | Symptom | Cause | Fix |
 |---|---|---|
 | `effectorhunt: command not found` | `~/.local/bin` not on `PATH`, or `PYTHONNOUSERSITE=1` is set | `export PATH=$HOME/.local/bin:$PATH` |
+| `Path to WEKA software does not exist!` in stage 2 | EffectorP's bundled `weka-3-8-4.zip` was never unzipped, or `EffectorP.py` was copied onto `PATH` away from its install directory | `bash scripts/install_effectorp.sh --write-config` |
+| Stage 2 fails mentioning Java | No JRE — EffectorP classifies by calling `java` | `conda install -c conda-forge openjdk`, or `apt-get install default-jre` |
+| `conda env create` stops with `ResolvePackageNotFound` | A dependency is missing from your channels | The message lists them; EffectorP is deliberately not in `environment.yml` — see `PREREQUISITES.md` |
 | Stage 2 fails mentioning WEKA or Java | Config not passed, or the EffectorP path moved | Add `-c`; check the `effectorp:` path exists |
 | `MISS <tool>` in the probe block | Binary not on `PATH` in a non-interactive shell | Put its absolute path in the config under `tools:` — except `signalp` |
 | Proteome run reports hundreds of thousands of "ORFs" | File ended `.fa`/`.fasta`, treated as nucleotide | Symlink it as `.faa`, re-run into a fresh `-o` |

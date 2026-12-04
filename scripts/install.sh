@@ -64,14 +64,35 @@ if [[ $USE_CONDA == 1 ]]; then
     eval "$(conda shell.bash hook)" 2>/dev/null || \
       fail "could not initialise conda in this shell. Activate your environment
    yourself and re-run with --no-conda."
+    CONDA_LOG="$(mktemp)"
     if conda env list | awk '{print $1}' | grep -qx "$ENV_NAME"; then
       note "environment '$ENV_NAME' already exists, updating it"
-      conda env update -n "$ENV_NAME" -f environment.yml --prune \
-        || fail "conda env update failed"
+      conda env update -n "$ENV_NAME" -f environment.yml --prune 2>&1 \
+        | tee "$CONDA_LOG"; CONDA_RC=${PIPESTATUS[0]}
     else
-      conda env create -n "$ENV_NAME" -f environment.yml \
-        || fail "conda env create failed"
+      conda env create -n "$ENV_NAME" -f environment.yml 2>&1 \
+        | tee "$CONDA_LOG"; CONDA_RC=${PIPESTATUS[0]}
     fi
+
+    if [[ ${CONDA_RC:-1} -ne 0 ]]; then
+      echo
+      note "conda could not build the environment."
+      if grep -q "ResolvePackageNotFound\|PackagesNotFoundError" "$CONDA_LOG"; then
+        note "These packages were not found in the configured channels:"
+        grep -A20 "ResolvePackageNotFound\|PackagesNotFoundError" "$CONDA_LOG" \
+          | grep -E '^\s+-\s' | sed 's/^/     /'
+        note "environment.yml asks for conda-forge, bioconda and defaults;"
+        note "check that ~/.condarc is not overriding them."
+      fi
+      rm -f "$CONDA_LOG"
+      echo
+      note "This need not stop you. If this machine already has python3,"
+      note "EMBOSS, HMMER and a JRE, set up against the current python:"
+      note "     bash scripts/install.sh --no-conda"
+      fail "stopping rather than installing into the wrong environment"
+    fi
+    rm -f "$CONDA_LOG"
+
     conda activate "$ENV_NAME" || fail "could not activate '$ENV_NAME'"
     note "active environment: ${CONDA_PREFIX:-unknown}"
   fi

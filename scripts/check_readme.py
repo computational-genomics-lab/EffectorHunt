@@ -24,7 +24,9 @@ SUBS = {"secretome", "effectors", "classify", "predict", "status", "build-model"
 
 
 def help_text(sub: str) -> str:
-    r = subprocess.run(["effectorhunt", sub, "-h"], capture_output=True, text=True)
+    """`effectorhunt <sub> -h`, or the top-level help when sub is empty."""
+    cmd = ["effectorhunt"] + ([sub] if sub else []) + ["-h"]
+    r = subprocess.run(cmd, capture_output=True, text=True)
     return r.stdout + r.stderr
 
 
@@ -65,6 +67,15 @@ def main() -> int:
         tok = c.split()
         sub = tok[1] if len(tok) > 1 and tok[1] in SUBS else None
         if sub is None:
+            # A top-level invocation with no subcommand - `effectorhunt
+            # --version`, `effectorhunt -h` - is legitimate, so check its flags
+            # against the top-level help instead of rejecting it.
+            if len(tok) > 1 and tok[1].startswith("-"):
+                h = helps.setdefault("", help_text(""))
+                for fl in re.findall(r"(?<!\S)(--[a-z][a-z0-9-]*)", c):
+                    if fl not in h:
+                        bad.append(f"unknown top-level flag {fl}: {c}")
+                continue
             bad.append(f"no subcommand: {c}")
             continue
         h = helps.setdefault(sub, help_text(sub))

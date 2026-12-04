@@ -23,11 +23,16 @@ conda activate effectorhunt
 |---|---|---|
 | EMBOSS `getorf` / `transeq` | ORF calling + translation | `bioconda::emboss` |
 | HMMER 3 `hmmsearch` | RXLR / CRN / WYL / custom classification | `bioconda::hmmer` |
-| EffectorP 3.0 | effector vs non-effector | `bioconda::effectorp` |
+| EffectorP 3.0 | effector vs non-effector | `scripts/install_effectorp.sh` — **not in bioconda** |
 | a Java runtime | EffectorP's WEKA classifier | `conda-forge::openjdk` |
 | pybiolib (DeepTMHMM) | free SP + TM fallback | `pip install pybiolib` |
 
 ### EffectorP 3.0 — read this before installing it by hand
+
+There is no `effectorp` package in bioconda, so EffectorP is not part of
+`environment.yml` and `conda env create` will not supply it. The only conda
+build of 3.0 is `predector::effectorp3`, which arranges the tool differently
+from the upstream release. Install it from upstream instead:
 
 ```bash
 bash scripts/install_effectorp.sh --write-config

@@ -26,7 +26,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.8", "3.12"]
+        # pyproject declares requires-python >= 3.8, but the hosted runners are
+        # ubuntu-26.04 and actions/setup-python has no 3.8 build for it
+        # ("The version '3.8' with architecture 'x64' was not found"). Versions
+        # past end-of-life are not built for new runner images, so 3.9 and 3.10
+        # are likely unavailable too - the lab server's own 3.10 cannot be
+        # exercised here. 3.12 is confirmed present on this image. Add more
+        # versions only after checking the run actually provisions them.
+        python-version: ["3.12"]
     steps:
       - uses: actions/checkout@v4
 

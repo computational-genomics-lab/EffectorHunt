@@ -7,7 +7,14 @@ dependencies:
   - python=3.10
   - emboss>=6.6          # getorf, transeq
   - hmmer>=3.3           # hmmsearch, hmmbuild, hmmpress
-  - effectorp=3.0        # EffectorP 3.0
+  # EffectorP 3.0 is deliberately NOT listed here. There is no `effectorp`
+  # package in bioconda, so `- effectorp=3.0` made `conda env create` fail with
+  # ResolvePackageNotFound on every machine. The only conda build of 3.0 is
+  # `predector::effectorp3`, which lays the tool out differently from the
+  # upstream release EffectorHunt expects. Install it with
+  #   bash scripts/install_effectorp.sh --write-config
+  # which fetches the upstream release, unpacks its bundled WEKA, and proves it
+  # classifies before reporting success.
   - openjdk>=11          # REQUIRED BY EffectorP: it classifies by calling
                          # `java -cp <its own dir>/weka-3-8-4/weka.jar`. Without
                          # a JRE every run dies in stage 2, after SignalP and
