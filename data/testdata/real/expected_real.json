@@ -1,0 +1,95 @@
+{
+ "_comment": [
+  "Expected EffectorHunt output for the real P. sojae example region.",
+  "HARD checks depend only on the committed region, EMBOSS getorf and the",
+  "HMM models shipped in this repository, so they are exact and must match",
+  "on any installation. SOFT checks depend on SignalP, TMHMM and EffectorP,",
+  "whose versions and licences differ between installations; they are",
+  "reported as warnings, never failures.",
+  "Regenerate with scripts/check_real_example.py --write after deliberately",
+  "changing a model or a getorf parameter, never to silence a failure."
+ ],
+ "input": {
+  "file": "data/testdata/real/psojae_region.fna",
+  "region_md5": "2a8c42d3fef1d56e56854261353a90b8",
+  "region_length": 145309,
+  "scaffold": "NW_009258122.1",
+  "source_accession": "GCF_000149755.1_P.sojae_V3.0"
+ },
+ "getorf": {
+  "minsize": 90,
+  "find": 1,
+  "table": 0,
+  "n_orfs": 878
+ },
+ "hard": {
+  "hmm_hits": {
+   "CRN_PF20147": {
+    "threshold": "--cut_ga",
+    "n_orfs": 7
+   },
+   "128_CRN_model": {
+    "threshold": "-E 1e-5 --domE 1e-3",
+    "n_orfs": 7
+   },
+   "pfam_128_CRN_model": {
+    "threshold": "-E 1e-5 --domE 1e-3",
+    "n_orfs": 7
+   },
+   "CRN_nterm": {
+    "threshold": "-E 1e-5 --domE 1e-3",
+    "n_orfs": 7
+   },
+   "RxLR_PF16810": {
+    "threshold": "--cut_ga",
+    "n_orfs": 0
+   },
+   "WYL_PF18488": {
+    "threshold": "--cut_ga",
+    "n_orfs": 0
+   },
+   "WY_domain": {
+    "threshold": "-E 1e-5 --domE 1e-3",
+    "n_orfs": 0
+   }
+  },
+  "all_crn_models_agree_on_the_same_orfs": true,
+  "crn_positive_orfs": {
+   "NW_009258122.1_2536995_2682303_68": [
+    24803,
+    25654
+   ],
+   "NW_009258122.1_2536995_2682303_72": [
+    26746,
+    27795
+   ],
+   "NW_009258122.1_2536995_2682303_513": [
+    118538,
+    117360
+   ],
+   "NW_009258122.1_2536995_2682303_507": [
+    120501,
+    119299
+   ],
+   "NW_009258122.1_2536995_2682303_498": [
+    123587,
+    122379
+   ],
+   "NW_009258122.1_2536995_2682303_493": [
+    125515,
+    124334
+   ],
+   "NW_009258122.1_2536995_2682303_487": [
+    127457,
+    126276
+   ]
+  },
+  "note": "Zero RxLR and zero WY hits is the expected result, not a failure: the region was selected on curated CRN anchors from Haas 2009 Supplementary Table 10, so it is a CRN locus pair."
+ },
+ "soft": {
+  "_status": "NOT YET MEASURED - needs a run with SignalP, TMHMM and EffectorP",
+  "secretome_size": null,
+  "effectorp_positive": null,
+  "final_class_counts": null
+ }
+}

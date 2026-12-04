@@ -205,6 +205,27 @@ def test_generator_reproduces_the_shipped_files(tmp_path):
 
 REAL_GENERATOR = TD / "make_real_example.py"
 ANCHOR_FAA = REPO / "data" / "validation" / "crn_haas2009" / "crn_pos_PsG.faa"
+REAL_CHECK = REPO / "scripts" / "check_real_example.py"
+REAL_REGION = TD / "real" / "psojae_region.fna"
+
+
+def test_real_example_matches_its_expected_output():
+    """getorf + the shipped HMMs on the committed P. sojae region.
+
+    Needs EMBOSS and HMMER but no licensed tool, so it runs on a real
+    installation and skips in CI rather than failing there.
+    """
+    import shutil
+    if not REAL_REGION.exists():
+        pytest.skip("real example region not present in this checkout")
+    for tool in ("getorf", "hmmsearch"):
+        if not shutil.which(tool):
+            pytest.skip(f"{tool} not on PATH")
+    r = subprocess.run([sys.executable, str(REAL_CHECK)],
+                       capture_output=True, text=True)
+    assert r.returncode == 0, (
+        f"the real example no longer matches expected_real.json:\n"
+        f"{r.stdout[-3000:]}\n{r.stderr[-1000:]}")
 
 
 def test_real_example_keeps_flanking_dna_around_every_anchor(tmp_path):
