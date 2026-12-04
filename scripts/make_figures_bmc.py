@@ -128,6 +128,25 @@ REPORT: list[dict] = []
 DIRS: dict[str, Path] = {}
 
 
+def _flatten_tiff(path):
+    """Rewrite a TIFF as RGB on white, keeping its dpi and LZW compression.
+
+    The header of this file says the main figures are RGB, but matplotlib
+    hands TIFF off to PIL with an alpha channel, so they come out RGBA. The
+    alpha is fully opaque, so nothing looks wrong on screen - and then an RGBA
+    TIFF reaches a journal's production system, which is where alpha channels
+    cause trouble. Flatten at the point of writing instead of afterwards.
+    """
+    from PIL import Image
+    with Image.open(path) as im:
+        if im.mode != "RGBA":
+            return
+        dpi = im.info.get("dpi", (600, 600))
+        flat = Image.new("RGB", im.size, "white")
+        flat.paste(im, mask=im.getchannel("A"))
+    flat.save(path, format="TIFF", compression="tiff_lzw", dpi=dpi)
+
+
 def bmc_save(fig, out, name):
     """Replacement for make_figures.save()."""
     key = CURRENT[0]
@@ -137,8 +156,9 @@ def bmc_save(fig, out, name):
     if main:
         d = DIRS["main"]
         fig.savefig(d / f"{stem}.pdf")
-        fig.savefig(d / f"{stem}.tif", dpi=600,
+        fig.savefig(d / f"{stem}.tif", dpi=600, facecolor="white",
                     pil_kwargs={"compression": "tiff_lzw"})
+        _flatten_tiff(d / f"{stem}.tif")
         fig.savefig(d / f"{stem}.png", dpi=300)  # preview only, not uploaded
     else:
         d = DIRS["add"]

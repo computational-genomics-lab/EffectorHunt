@@ -1,0 +1,55 @@
+cff-version: 1.2.0
+message: "If you use EffectorHunt, please cite the software using these metadata."
+title: "EffectorHunt"
+abstract: >-
+  Staged, class-aware prediction of oomycete effectors from genome assemblies.
+  EffectorHunt predicts a secretome, applies EffectorP 3.0, and independently
+  classifies RxLR, CRN, WY and user-defined motif classes with calibrated,
+  independently validated detection thresholds.
+type: software
+version: "0.8.0"
+license: MIT
+repository-code: "https://github.com/computational-genomics-lab/EffectorHunt"
+url: "https://github.com/computational-genomics-lab/EffectorHunt"
+keywords:
+  - oomycete
+  - effector prediction
+  - RxLR
+  - Crinkler
+  - WY domain
+  - profile hidden Markov model
+  - threshold calibration
+authors:
+  - given-names: Deepbendu
+    family-names: Das
+    affiliation: >-
+      Structural Biology and Bioinformatics Division, CSIR-Indian Institute of
+      Chemical Biology, Kolkata, India
+  - given-names: Sucheta
+    family-names: Tripathy
+    affiliation: >-
+      Structural Biology and Bioinformatics Division, CSIR-Indian Institute of
+      Chemical Biology, Kolkata, India
+
+# TO COMPLETE BEFORE SUBMISSION / RELEASE
+#
+#   1. The third author on the manuscript is still [[co-author]]. Add them here
+#      in manuscript order, so the paper and the software credit agree.
+#   2. Add ORCID identifiers, e.g.  orcid: "https://orcid.org/0000-0000-0000-0000"
+#   3. On the Zenodo release, add:   doi: "10.5281/zenodo.XXXXXXX"
+#      and  date-released: YYYY-MM-DD
+#   4. On acceptance, add the paper as the preferred citation:
+#
+#      preferred-citation:
+#        type: article
+#        title: "EffectorHunt: staged, independently validated prediction of
+#                oomycete effector classes from genome assemblies"
+#        authors: [ ... same list ... ]
+#        journal: "BMC Bioinformatics"
+#        year: YYYY
+#        volume: "NN"
+#        start: NNN
+#        doi: "10.1186/..."
+#
+#      It is deliberately absent until the paper is accepted: a CITATION.cff
+#      that names a journal for an unpublished manuscript misstates the record.

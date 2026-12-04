@@ -44,7 +44,7 @@ Most effector tools answer **"is this an effector?"** EffectorHunt answers **"wh
 
 ```bash
 # 1 · install
-git clone https://github.com/dasdeepbendu12-dev/EffectorHunt.git
+git clone https://github.com/computational-genomics-lab/EffectorHunt.git
 cd EffectorHunt
 pip install -e .
 effectorhunt --version          # → 0.8.0
