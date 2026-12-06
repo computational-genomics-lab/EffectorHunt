@@ -24,32 +24,32 @@
  },
  "hard": {
   "hmm_hits": {
+   "CRN_128_sharp": {
+    "threshold": "E<=1e-05",
+    "n_orfs": 7
+   },
    "CRN_PF20147": {
-    "threshold": "--cut_ga",
-    "n_orfs": 7
-   },
-   "128_CRN_model": {
-    "threshold": "-E 1e-5 --domE 1e-3",
-    "n_orfs": 7
-   },
-   "pfam_128_CRN_model": {
-    "threshold": "-E 1e-5 --domE 1e-3",
+    "threshold": "GA",
     "n_orfs": 7
    },
    "CRN_nterm": {
-    "threshold": "-E 1e-5 --domE 1e-3",
+    "threshold": "score>=57.5",
     "n_orfs": 7
    },
-   "RxLR_PF16810": {
-    "threshold": "--cut_ga",
-    "n_orfs": 0
+   "CRN_nterm_strict": {
+    "threshold": "score>=57.5",
+    "n_orfs": 7
    },
-   "WYL_PF18488": {
-    "threshold": "--cut_ga",
+   "RXLR_PF16810": {
+    "threshold": "score>=12.5",
     "n_orfs": 0
    },
    "WY_domain": {
-    "threshold": "-E 1e-5 --domE 1e-3",
+    "threshold": "E<=1e-05",
+    "n_orfs": 0
+   },
+   "WY_domain_strict": {
+    "threshold": "E<=1e-10",
     "n_orfs": 0
    }
   },
@@ -84,12 +84,35 @@
     126276
    ]
   },
-  "note": "Zero RxLR and zero WY hits is the expected result, not a failure: the region was selected on curated CRN anchors from Haas 2009 Supplementary Table 10, so it is a CRN locus pair."
+  "note": "Zero RxLR and zero WY hits is the expected result, not a failure: the region was selected on curated CRN anchors from Haas 2009 Supplementary Table 10, so it is a CRN locus pair.",
+  "registry": "config/models.yaml"
  },
  "soft": {
-  "_status": "NOT YET MEASURED - needs a run with SignalP, TMHMM and EffectorP",
-  "secretome_size": null,
-  "effectorp_positive": null,
-  "final_class_counts": null
+  "_comment": "Measured on one real installation with SignalP 5.0, TMHMM 2.0 and EffectorP 3.0. Versions and licences differ between installations, so these are a reference, never a pass/fail condition.",
+  "measured_on": "2026-12-04, aryabhatt1, EffectorHunt 0.8.0, mode=sensitive",
+  "stage1_secretome": {
+   "orfs": 878,
+   "with_signal_peptide": 22,
+   "secreted_after_tm_filter": 21
+  },
+  "stage2_effectorp": {
+   "input": 21,
+   "predicted_effectors": 6
+  },
+  "stage3_classes": {
+   "CRN": 7,
+   "EFFECTOR": 6
+  },
+  "motif_scan": {
+   "sequences": 878,
+   "satisfying_a_class_rule": 7,
+   "found_only_by_motif_not_by_hmm_or_effectorp": 0
+  },
+  "master_table": {
+   "rows": 11,
+   "columns": 49
+  },
+  "summary": "878 ORFs -> 21 secreted -> 6 EffectorP-positive; CRN=7 from the all-ORF HMM search, EFFECTOR=6; master table 11 rows.",
+  "note": "CRN=7 while only 21 ORFs are secreted is the point of the method: the CRN models are searched over all_orfs.faa, not over the secretome, so CRN effectors without a predicted signal peptide are still recovered. A secretome-first pipeline would lose them."
  }
 }
