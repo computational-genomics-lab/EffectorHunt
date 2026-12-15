@@ -5,7 +5,21 @@ not match the top entry here, that copy is not on the latest commit (`git pull`)
 
 ---
 
-## Unreleased - repository layout and ROC-space comparison (2026-10-07)
+## 0.8.0 — 2026-12-15 — first tagged release, archived on Zenodo
+
+Version submitted with the BMC Bioinformatics manuscript. It is the 0.8.0
+calibration below plus everything committed since, previously listed as
+"Unreleased":
+
+| area | change |
+|---|---|
+| first run | test genome, `scripts/selftest.sh`, `scripts/eh_doctor.py`, EffectorP/WEKA installer; test fixtures that `.gitignore` was hiding are tracked; CI fixed |
+| example | real *P. sojae* example region with expected output and a licence-free checker; source assemblies kept out of the repository |
+| thresholds | HMM thresholds read from the model registry; measured soft reference recorded |
+| ROC | full ROC curves with paired bootstrap 95% CIs (`scripts/roc_bootstrap.py`), Additional file 1, Fig. S8 |
+| repository | MIT `LICENSE`, `CITATION.cff`, URLs point at computational-genomics-lab/EffectorHunt; internal reference-usage appendix removed from the manuscript source |
+
+### Repository layout and ROC-space comparison (2026-10-07)
 
 | area | change |
 |---|---|
@@ -14,7 +28,7 @@ not match the top entry here, that copy is not on the latest commit (`git pull`)
 | figures | Fig. 3a draws those curves; the two-panel ROC-space figure is Additional file 1, Fig. S8, in the main-figure colours. Fig. 3 is 170 mm wide (BMC full width) |
 | manuscript | matched-rate result in Results and abstract; Table 2 background rates to two decimals; WY label provenance (Wood 2020 labels came from an effectR-built HMM); w/Y recovery difference stated as not significant; iteration paragraph and Discussion separate the in-sample WY gain from the held-out test |
 
-## 0.8.0 — calibrated release for the BMC Bioinformatics submission
+### Calibration since 0.6.0
 
 | area | change |
 |---|---|

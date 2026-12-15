@@ -43,7 +43,7 @@ On the server, confirm the working copy matches GitHub before running anything:
 ```bash
 cd ~/EffectorHunt
 git fetch -q origin && git status -sb | head -1    # want: ## main...origin/main
-python3 -m pytest -q                                # 150 tests
+python3 -m pytest -q                                # full test suite
 ```
 
 On any other machine, `git pull` (or a fresh `git clone`). Never copy files from

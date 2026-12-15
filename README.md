@@ -467,7 +467,7 @@ Every headline number in the paper regenerates from a script that **fails loudly
 | Figures 1, 3, 4 and S1–S8 | `scripts/make_figures.py`, `make_figures_bmc.py` |
 
 ```bash
-python -m pytest -q          # 150 tests
+python -m pytest -q          # full test suite
 ```
 
 Each run directory carries a manifest recording the versions of all eight external tools in the stack, so a run can be **reconstructed**, not approximately repeated.
