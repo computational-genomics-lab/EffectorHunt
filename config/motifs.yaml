@@ -223,9 +223,19 @@ classes:
   # (1,882,961 ORFs) RXLR_W100 returns 648 against the RXLR family's 579. The
   # 167 candidates it adds that the family does not already contain have
   # HMM or EffectorP support in 0 of 167 cases (0.0%). For comparison, on the
-  # same genome: canonical RXLR 117/181 supported (64.6%), RXLR_NOEER 64/481
-  # (13.3%), the whole family 137/579 (23.7%). Under even the weakest of those
-  # rates, 0/167 has probability ~4e-11. The additions are chance matches.
+  # same genome: canonical RXLR 118/181 supported (65.2%), RXLR_NOEER 65/481
+  # (13.5%), the whole family 138/579 (23.8%). Under even the weakest of those
+  # rates, 0/167 has probability of order 1e-11. The additions are chance
+  # matches.
+  #
+  # The corroboration figures above were restated 2026-12-30 from the 0.8.0
+  # rerun (data/results_summary.tsv, `window` and `motif` rows) and now agree
+  # with the manuscript. They had been carried over from the pre-WY-retrain
+  # run, which read 117/181, 64/481 and 137/579. The conclusion is unchanged:
+  # what moved was one hit per group, not the argument.
+  #
+  # Note for anyone quoting this: 0/167 is measured against HMM *or* EffectorP
+  # support. The manuscript states the narrower claim, HMM corroboration alone.
   #
   # On the 212-sequence benchmark the trade looked acceptable - widening 40->100
   # gave +12 true positives for +11 background, decoys 0 at every width - but

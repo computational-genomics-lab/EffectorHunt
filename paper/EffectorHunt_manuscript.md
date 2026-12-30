@@ -491,7 +491,7 @@ PvRXLR78, HaRxL83 and PvRXLR73 — carry `R.LR` at 43, 60 and 80 residues past
 the cleavage site, outside the canonical 40-residue window.
 
 None of the nine is threshold-limited. The highest PF16810 bit score across all
-nine is 2.1 and the highest WY score is 2.5, so no relaxation of any profile
+nine is 2.1 and the highest WY score is 1.5, so no relaxation of any profile
 threshold recovers any of them. They are invisible to profile evidence, not
 excluded by a cutoff.
 
