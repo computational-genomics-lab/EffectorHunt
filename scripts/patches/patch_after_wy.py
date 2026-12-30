@@ -191,9 +191,20 @@ e(MS, "3.5.5: motif counts on P. sorghi (698/392 included RXLR_W100)",
   "HMM or EffectorP support.",
   "(1,882,961 ORFs), 531 sequences satisfy a shipped class rule and 277 of them\n"
   "have no HMM or EffectorP support.")
-e(MS, "3.5.6: max WY score of the nine",
-  "nine is 2.1 and the highest WY score is 1.5,",
-  "nine is 2.1 and the highest WY score is 2.5,")
+# WITHDRAWN 2026-12-30. This edit was wrong and it is the origin of an error
+# that reached the submitted manuscript: it rewrote the max WY score of the
+# nine unrecovered effectors from 1.5 to 2.5. 1.5 was right. The shipped
+# post-retrain data/benchmark/invisible9/wy.tbl scores those nine at
+#   PvRXLR73 1.5, PvRXLR160 0.1, PvRXLR78 0.1, PvRXLR61 -0.7, HaRxL86 -0.7,
+#   PvRXLR124 -0.8, HaRxL84 -1.0, HaRxL83 -1.3, PvRXLR57 -1.7
+# so the maximum is 1.5, not 2.5. (PF16810's 2.1 on HaRxL83 was and is correct.)
+# The manuscript and the .docx were corrected back to 1.5 on 2026-12-30.
+# The argument is unaffected and slightly stronger: the claim is that no
+# relaxation of a profile threshold reaches any of the nine.
+# Do not reinstate this edit; rerunning it would reintroduce the error.
+# e(MS, "3.5.6: max WY score of the nine",
+#   "nine is 2.1 and the highest WY score is 1.5,",
+#   "nine is 2.1 and the highest WY score is 2.5,")
 e(MS, "3.5.6: corroboration is HMM support",
   "the 167 it adds, **none** — 0 of 167 — carries HMM or EffectorP corroboration.",
   "the 167 it adds, **none** — 0 of 167 — carries HMM corroboration.")

@@ -14,7 +14,8 @@ what is where, so nothing is lost when the server is reprovisioned.
 | `data/benchmark/` | `benchmark_all.faa`, ID lists, comparator outputs, timings |
 | `data/validation/` | curated sets: HaRxL, PvRXLR, Baxter annotations, WY and CRN holdouts |
 | `data/provenance/` | model training inputs (RXLR seed set, CRN alignment) |
-| `data/genomes/` | per-genome `summary.json` and batch summaries |
+| `data/genomes/` | empty of run artifacts since 2026-12-30; see its README. Published genome counts are in `data/results_summary.tsv` (`genomes2026` rows) |
+| `data/superseded/` | pre-retrain WY model and the pre-rerun genome summaries, kept for traceability only |
 | `tests/` | 120+ tests including shipped-config and oversized-ORF regressions |
 | `paper/` | manuscript draft and pre-submission checklist — **private only** |
 
@@ -24,7 +25,7 @@ Excluded for size or licensing. Back these up independently of git.
 
 | path | why excluded | recoverable? |
 |---|---|---|
-| `~/bench/eh*`, `~/eh_*` | run directories, GB-scale | yes — rerun, summaries are in `data/genomes/` |
+| `~/bench/eh*`, `~/eh_*` | run directories, GB-scale | yes — rerun; the published counts are aggregated in `data/results_summary.tsv` (`genomes2026` rows) |
 | `~/*/all_orfs.faa` | 100s of MB per genome | yes — rerun `getorf` |
 | `~/assemblies/*.fna` | large; public under accession | yes — `datasets download` |
 | `~/genomes/oomycetes/` | genome store: NCBI packages (+ .zip), `local/` (MD5SUMS, PROVENANCE.tsv), `orfs/` (standalone getorf, MD5SUMS) | yes — accessions below; all assemblies in the paper are public; `local/P_melonis.fa` is an earlier draft of *P. melonis* WB, kept for provenance |
