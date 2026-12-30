@@ -124,3 +124,7 @@ analyses/iteration_test/*.log
 data/testdata/real/*_genomic.fna
 data/testdata/real/GCA_*
 data/testdata/real/GCF_*
+
+# Manuscript draft - private, not redistributed
+paper/EffectorHunt_manuscript.md
+paper/CHECKLIST.md
