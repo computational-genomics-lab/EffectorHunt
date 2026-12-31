@@ -524,7 +524,7 @@ EffectorHunt/
 
 ## 📖 Citation
 
-> Das D, *et al.* **EffectorHunt: staged, independently validated prediction of oomycete effector classes from genome assemblies.** *BMC Bioinformatics* (submitted).
+> Das D, *et al.* **EffectorHunt: staged, independently validated prediction of oomycete effector classes from genome assemblies.** *BMC Bioinformatics* (to be submitted).
 
 <!-- Add the Zenodo DOI badge and BibTeX entry on release. -->
 
